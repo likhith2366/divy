@@ -1,0 +1,277 @@
+/* Asset Info Container */
+.asset-info-container {
+    min-height: 100vh;
+    background: #f8f9fa;
+    padding: 40px 20px;
+}
+
+.asset-info-wrapper {
+    max-width: 1200px;
+    margin: 0 auto;
+    background: white;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+}
+
+/* Hero Section with Overlay */
+.asset-hero-section {
+    position: relative;
+    width: 100%;
+    height: 450px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.hero-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    position: absolute;
+    top: 0;
+    left: 0;
+}
+
+.hero-overlay {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    padding: 40px;
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.8) 0%, rgba(0, 0, 0, 0.4) 70%, transparent 100%);
+    color: white;
+    text-align: left;
+}
+
+.hero-title {
+    font-size: 36px;
+    font-weight: 700;
+    margin: 0 0 12px 0;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+    text-align: left;
+}
+
+.hero-location {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 18px;
+    opacity: 0.95;
+}
+
+.hero-location i {
+    font-size: 20px;
+}
+
+/* Content Section */
+.asset-content-section {
+    padding: 40px;
+}
+
+/* Price Banner */
+.price-banner {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin-bottom: 40px;
+}
+
+.price-item {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 24px;
+    background: white;
+    border-radius: 12px;
+    border: 1px solid #e0e0e0;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.price-icon {
+    width: 48px;
+    height: 48px;
+    background: linear-gradient(135deg, rgb(117, 152, 180) 0%, rgb(43, 120, 162) 100%);
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.price-icon i {
+    font-size: 24px;
+    color: white;
+}
+
+.price-info {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.price-label {
+    font-size: 13px;
+    color: #666;
+    font-weight: 500;
+}
+
+.price-amount {
+    font-size: 22px;
+    font-weight: 700;
+    color: #1a1a1a;
+}
+
+/* Description Section */
+.description-section {
+    margin-bottom: 40px;
+}
+
+.section-title {
+    font-size: 22px;
+    font-weight: 700;
+    color: #1a1a1a;
+    margin-bottom: 16px;
+}
+
+.description-text {
+    font-size: 16px;
+    line-height: 1.7;
+    color: #333;
+    margin: 0;
+}
+
+/* Group Section */
+.group-section {
+    margin-bottom: 40px;
+    padding: 30px;
+    background: #f8f9fa;
+    border-radius: 16px;
+}
+
+.group-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+}
+
+.group-item {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.group-label {
+    font-size: 13px;
+    color: #666;
+    font-weight: 500;
+}
+
+.group-value {
+    font-size: 18px;
+    font-weight: 600;
+    color: #1a1a1a;
+}
+
+.status-active {
+    color: #10b981;
+}
+
+/* Action Buttons */
+.action-buttons {
+    display: flex;
+    gap: 16px;
+    max-width: 33%;
+}
+
+.btn-first-action,
+.btn-second-action,
+.btn-third-action {
+    padding: 16px 32px;
+    border-radius: 12px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    border: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+}
+
+.btn-first-action,
+.btn-third-action {
+    background: linear-gradient(135deg, rgb(117, 152, 180) 0%, rgb(43, 120, 162) 100%);
+    color: white;
+    flex: 0 0 auto;
+    min-width: 250px;
+}
+
+.btn-first-action:hover,
+.btn-third-action:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(43, 120, 162, 0.4);
+}
+
+.btn-second-action {
+    background: white;
+    color: #666;
+    border: 2px solid #e0e0e0;
+    flex: 0 0 auto;
+    min-width: 180px;
+}
+
+.btn-second-action:hover {
+    background: #f8f9fa;
+    border-color: rgb(43, 120, 162);
+    color: rgb(43, 120, 162);
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .asset-info-container {
+        padding: 20px 10px;
+    }
+
+    .asset-hero-section {
+        height: 300px;
+    }
+
+    .hero-overlay {
+        padding: 24px;
+    }
+
+    .hero-title {
+        font-size: 24px;
+    }
+
+    .hero-location {
+        font-size: 14px;
+    }
+
+    .asset-content-section {
+        padding: 24px;
+    }
+
+    .price-banner {
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+    }
+
+    .price-amount {
+        font-size: 20px;
+    }
+
+    .group-grid {
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+    }
+
+    .action-buttons {
+        flex-direction: column;
+        min-width: 100%;
+    }
+}

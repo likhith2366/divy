@@ -5,6 +5,7 @@ import LoginForm from './Components/LoginForm/LoginForm';
 import Register from './Components/Register/Register';
 import Profile from './Components/Profile/Profile';
 import AssetCreation from './Components/AssetCreation/AssetCreation';
+import AssetInfo from './Components/AssetInfo/AssetInfo';
 import LandingPage from './Pages/LandingPage';
 import React, { useState, useEffect } from "react";
 import Cookies from "js-cookie";
@@ -15,7 +16,7 @@ const ProtectedRoute = ({ isLoggedIn, children }) =>
 
 function App() {
   // Logged in state
-  const [isLoggedIn, setIsLoggedIn] = useState(false);
+  const [isLoggedIn, setIsLoggedIn] = useState(true);
   // loading initialized to true
   const [loading, setLoading] = useState(true);
 
@@ -61,6 +62,14 @@ function App() {
           element={
             <ProtectedRoute isLoggedIn={isLoggedIn}>
               <AssetCreation />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/assetinfo"
+          element={
+            <ProtectedRoute isLoggedIn={isLoggedIn}>
+              <AssetInfo />
             </ProtectedRoute>
           }
         />
