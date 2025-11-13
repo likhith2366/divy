@@ -1,12 +1,20 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import "./AssetCreation.css";
 // import Nav from '../Components/Nav/Nav';
 import axios from "axios";
+import Cookies from "js-cookie";
 
 // Asset Creation
 const AssetCreation = () => {
   // Submission Response
   const [responseMessage, setResponseMessage] = useState("");
+  const [isAuthenticated, setIsAuthenticated] = useState(false);
+
+  // Check authentication on component mount
+  useEffect(() => {
+    const token = Cookies.get('jwt_token');
+    setIsAuthenticated(!!token);
+  }, []);
 
   const [form, setForm] = useState({
     title: "",
@@ -57,18 +65,70 @@ const AssetCreation = () => {
     e.preventDefault();
 
     try {
-      const response = await axios.post("http://localhost:8000/users/create", form);
-      setResponseMessage("Data submitted successfully!");
-      // console.log(response.data); // Log the response from Django
+      // Get the JWT token from cookies
+      const token = Cookies.get('jwt_token');
+
+      if (!token) {
+        alert("Please log in to create an asset listing.");
+        return;
+      }
+
+      // Prepare the data for the API
+      const assetData = {
+        title: form.title,
+        description: form.description,
+        address: form.address,
+        asset_type: "REAL_ESTATE", // Default to real estate
+        total_price: parseFloat(form.price),
+        total_shares: parseInt(form.sharesAvailable),
+      };
+
+      const response = await axios.post(
+        "http://localhost:8001/api/marketplace/assets/create",
+        assetData,
+        {
+          headers: {
+            'Authorization': `Bearer ${token}`,
+            'Content-Type': 'application/json',
+          }
+        }
+      );
+
+      setResponseMessage("Asset created successfully!");
+      console.log(response.data);
+      
       if (response.status === 201) {
-        alert("You are registered!");
+        alert("Asset listing created successfully! It's now pending approval.");
+        // Reset form
+        setForm({
+          title: "",
+          description: "",
+          address: "",
+          price: "",
+          sharesAvailable: "",
+          propertyImage: null,
+          titleDocument: null,
+        });
       }
     } catch (error) {
-      setResponseMessage("Error submitting data.");
+      setResponseMessage("Error creating asset listing.");
       console.log("Error:", error);
-      alert(
-        "Cannot register. Either invalid information (username, email, and/or phone), or a user with same information could already exist"
-      );
+      console.log("Error response:", error.response?.data);
+      
+      if (error.response?.status === 401) {
+        alert("Please log in to create an asset listing.");
+      } else if (error.response?.data?.error) {
+        alert(`Error: ${error.response.data.error}`);
+      } else if (error.response?.data) {
+        // Show validation errors
+        const errors = error.response.data;
+        const errorMessages = Object.entries(errors).map(([field, messages]) => 
+          `${field}: ${Array.isArray(messages) ? messages.join(', ') : messages}`
+        ).join('\n');
+        alert(`Validation errors:\n${errorMessages}`);
+      } else {
+        alert("Failed to create asset listing. Please check your input and try again.");
+      }
     }
   };
 

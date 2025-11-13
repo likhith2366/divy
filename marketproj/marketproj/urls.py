@@ -19,7 +19,8 @@ from django.contrib import admin
 from django.urls import path, include
 
 urlpatterns = [
-    path("users/", include("users.urls")),
-    path("auth/", include("userauth.urls")),
+    path("api/users/", include("users.urls")),
+    path("api/auth/", include("userauth.urls")),
+    path("api/marketplace/", include("marketplace.urls")),
     path("admin/", admin.site.urls),
 ]

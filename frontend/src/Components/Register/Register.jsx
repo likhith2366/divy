@@ -41,7 +41,7 @@ const Register = () => {
     // POST Request
 
     try {
-      const response = await axios.post("http://localhost:8000/users/create", form);
+      const response = await axios.post("http://localhost:8001/api/users/create", form);
       setResponseMessage("Data submitted successfully!");
       // console.log(response.data); // Log the response from Django
 
@@ -51,9 +51,12 @@ const Register = () => {
     } catch (error) {
       setResponseMessage("Error submitting data.");
       console.log("Error:", error);
-      alert(
-        "Cannot register. Either invalid information (username, email, and/or phone), or a user with same information could already exist"
-      );
+      
+      // Show specific error message from backend
+      const errorMessage = error.response?.data?.error || 
+        "Cannot register. Either invalid information (username, email, and/or phone), or a user with same information could already exist";
+      
+      alert(errorMessage);
     }
 
     // on success navigate to dashboard (landing for now)
