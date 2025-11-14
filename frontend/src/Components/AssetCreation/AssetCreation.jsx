@@ -12,7 +12,7 @@ const AssetCreation = () => {
 
   // Check authentication on component mount
   useEffect(() => {
-    const token = Cookies.get('jwt_token');
+    const token = Cookies.get("jwt_token");
     setIsAuthenticated(!!token);
   }, []);
 
@@ -66,7 +66,7 @@ const AssetCreation = () => {
 
     try {
       // Get the JWT token from cookies
-      const token = Cookies.get('jwt_token');
+      const token = Cookies.get("jwt_token");
 
       if (!token) {
         alert("Please log in to create an asset listing.");
@@ -88,15 +88,15 @@ const AssetCreation = () => {
         assetData,
         {
           headers: {
-            'Authorization': `Bearer ${token}`,
-            'Content-Type': 'application/json',
-          }
+            Authorization: `Bearer ${token}`,
+            "Content-Type": "application/json",
+          },
         }
       );
 
       setResponseMessage("Asset created successfully!");
       console.log(response.data);
-      
+
       if (response.status === 201) {
         alert("Asset listing created successfully! It's now pending approval.");
         // Reset form
@@ -114,7 +114,7 @@ const AssetCreation = () => {
       setResponseMessage("Error creating asset listing.");
       console.log("Error:", error);
       console.log("Error response:", error.response?.data);
-      
+
       if (error.response?.status === 401) {
         alert("Please log in to create an asset listing.");
       } else if (error.response?.data?.error) {
@@ -122,9 +122,12 @@ const AssetCreation = () => {
       } else if (error.response?.data) {
         // Show validation errors
         const errors = error.response.data;
-        const errorMessages = Object.entries(errors).map(([field, messages]) => 
-          `${field}: ${Array.isArray(messages) ? messages.join(', ') : messages}`
-        ).join('\n');
+        const errorMessages = Object.entries(errors)
+          .map(
+            ([field, messages]) =>
+              `${field}: ${Array.isArray(messages) ? messages.join(", ") : messages}`
+          )
+          .join("\n");
         alert(`Validation errors:\n${errorMessages}`);
       } else {
         alert("Failed to create asset listing. Please check your input and try again.");

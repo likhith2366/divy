@@ -2,13 +2,13 @@ import React, { useState, useEffect } from "react";
 import "./Listings.css";
 import axios from "axios";
 
-const API_BASE_URL = 'http://localhost:8001/api';
+const API_BASE_URL = "http://localhost:8001/api";
 
 const Listings = () => {
   const [assets, setAssets] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
-  const [filter, setFilter] = useState('ALL'); // ALL, ACTIVE, PENDING
+  const [filter, setFilter] = useState("ALL"); // ALL, ACTIVE, PENDING
 
   useEffect(() => {
     fetchAssets();
@@ -21,25 +21,30 @@ const Listings = () => {
       setAssets(response.data);
       setError(null);
     } catch (error) {
-      console.error('Error fetching assets:', error);
-      setError('Failed to load listings');
+      console.error("Error fetching assets:", error);
+      setError("Failed to load listings");
     } finally {
       setLoading(false);
     }
   };
 
   const getFilteredAssets = () => {
-    if (filter === 'ALL') return assets;
-    return assets.filter(asset => asset.status === filter);
+    if (filter === "ALL") return assets;
+    return assets.filter((asset) => asset.status === filter);
   };
 
   const getStatusBadgeClass = (status) => {
     switch (status) {
-      case 'ACTIVE': return 'status-active';
-      case 'PENDING': return 'status-pending';
-      case 'SOLD_OUT': return 'status-sold-out';
-      case 'INACTIVE': return 'status-inactive';
-      default: return 'status-default';
+      case "ACTIVE":
+        return "status-active";
+      case "PENDING":
+        return "status-pending";
+      case "SOLD_OUT":
+        return "status-sold-out";
+      case "INACTIVE":
+        return "status-inactive";
+      default:
+        return "status-default";
     }
   };
 
@@ -75,37 +80,35 @@ const Listings = () => {
       {/* Header */}
       <div className="listings-header">
         <h1 className="listings-title">Asset Listings</h1>
-        <p className="listings-subtitle">
-          Browse and invest in fractional ownership opportunities
-        </p>
+        <p className="listings-subtitle">Browse and invest in fractional ownership opportunities</p>
       </div>
 
       {/* Filter Bar */}
       <div className="filter-bar">
         <div className="filter-buttons">
-          <button 
-            className={`filter-btn ${filter === 'ALL' ? 'active' : ''}`}
-            onClick={() => setFilter('ALL')}
+          <button
+            className={`filter-btn ${filter === "ALL" ? "active" : ""}`}
+            onClick={() => setFilter("ALL")}
           >
             All ({assets.length})
           </button>
-          <button 
-            className={`filter-btn ${filter === 'ACTIVE' ? 'active' : ''}`}
-            onClick={() => setFilter('ACTIVE')}
+          <button
+            className={`filter-btn ${filter === "ACTIVE" ? "active" : ""}`}
+            onClick={() => setFilter("ACTIVE")}
           >
-            Active ({assets.filter(a => a.status === 'ACTIVE').length})
+            Active ({assets.filter((a) => a.status === "ACTIVE").length})
           </button>
-          <button 
-            className={`filter-btn ${filter === 'PENDING' ? 'active' : ''}`}
-            onClick={() => setFilter('PENDING')}
+          <button
+            className={`filter-btn ${filter === "PENDING" ? "active" : ""}`}
+            onClick={() => setFilter("PENDING")}
           >
-            Pending ({assets.filter(a => a.status === 'PENDING').length})
+            Pending ({assets.filter((a) => a.status === "PENDING").length})
           </button>
-          <button 
-            className={`filter-btn ${filter === 'SOLD_OUT' ? 'active' : ''}`}
-            onClick={() => setFilter('SOLD_OUT')}
+          <button
+            className={`filter-btn ${filter === "SOLD_OUT" ? "active" : ""}`}
+            onClick={() => setFilter("SOLD_OUT")}
           >
-            Sold Out ({assets.filter(a => a.status === 'SOLD_OUT').length})
+            Sold Out ({assets.filter((a) => a.status === "SOLD_OUT").length})
           </button>
         </div>
       </div>
@@ -116,10 +119,9 @@ const Listings = () => {
           <div className="empty-icon">📝</div>
           <h3>No listings found</h3>
           <p>
-            {filter === 'ALL' 
-              ? "No assets have been created yet." 
-              : `No assets with status "${filter}" found.`
-            }
+            {filter === "ALL"
+              ? "No assets have been created yet."
+              : `No assets with status "${filter}" found.`}
           </p>
         </div>
       ) : (
@@ -136,7 +138,7 @@ const Listings = () => {
                   </div>
                 )}
                 <div className={`status-badge ${getStatusBadgeClass(asset.status)}`}>
-                  {asset.status.replace('_', ' ')}
+                  {asset.status.replace("_", " ")}
                 </div>
               </div>
 
@@ -158,7 +160,9 @@ const Listings = () => {
                   </div>
                   <div className="stat-item">
                     <span className="stat-label">Available Shares</span>
-                    <span className="stat-value">{asset.shares_available}/{asset.total_shares}</span>
+                    <span className="stat-value">
+                      {asset.shares_available}/{asset.total_shares}
+                    </span>
                   </div>
                   <div className="stat-item">
                     <span className="stat-label">Progress</span>
@@ -168,30 +172,26 @@ const Listings = () => {
 
                 {/* Progress Bar */}
                 <div className="progress-bar">
-                  <div 
-                    className="progress-fill" 
+                  <div
+                    className="progress-fill"
                     style={{ width: `${asset.completion_percentage}%` }}
                   ></div>
                 </div>
 
                 {/* Asset Actions */}
                 <div className="asset-actions">
-                  {asset.status === 'ACTIVE' && asset.shares_available > 0 ? (
-                    <button className="invest-button">
-                      Invest Now
-                    </button>
-                  ) : asset.status === 'PENDING' ? (
+                  {asset.status === "ACTIVE" && asset.shares_available > 0 ? (
+                    <button className="invest-button">Invest Now</button>
+                  ) : asset.status === "PENDING" ? (
                     <button className="pending-button" disabled>
                       Pending Approval
                     </button>
-                  ) : asset.status === 'SOLD_OUT' ? (
+                  ) : asset.status === "SOLD_OUT" ? (
                     <button className="sold-out-button" disabled>
                       Sold Out
                     </button>
                   ) : (
-                    <button className="view-button">
-                      View Details
-                    </button>
+                    <button className="view-button">View Details</button>
                   )}
                 </div>
 

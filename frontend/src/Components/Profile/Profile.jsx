@@ -5,14 +5,14 @@ import Cookies from "js-cookie";
 import axios from "axios";
 
 // API Configuration
-const API_BASE_URL = 'http://localhost:8001/api';
+const API_BASE_URL = "http://localhost:8001/api";
 
 // Connected to real backend API
 export const Profile = () => {
   const [activeTab, setActiveTab] = useState("overview");
   const [isLoggedIn, setIsLoggedIn] = useState(false);
   const [loading, setLoading] = useState(true);
-  
+
   // Real backend data
   const [userData, setUserData] = useState({
     name: "User",
@@ -24,47 +24,49 @@ export const Profile = () => {
     totalReturn: "+0.0%",
     activeInvestments: 0,
   });
-  
+
   const [wallet, setWallet] = useState(null);
   const [portfolio, setPortfolio] = useState([]);
   const [transactions, setTransactions] = useState([]);
-  
+
   // Modal states for wallet operations
   const [showDepositModal, setShowDepositModal] = useState(false);
   const [showWithdrawModal, setShowWithdrawModal] = useState(false);
-  const [amount, setAmount] = useState('');
+  const [amount, setAmount] = useState("");
 
   // Helper functions
   const getAuthHeaders = () => {
     const token = Cookies.get("jwt_token");
-    return token ? { 'Authorization': `Bearer ${token}` } : {};
+    return token ? { Authorization: `Bearer ${token}` } : {};
   };
 
   const fetchWalletData = async () => {
     try {
       const headers = getAuthHeaders();
-      
+
       const [walletRes, portfolioRes, transactionsRes] = await Promise.all([
         axios.get(`${API_BASE_URL}/marketplace/wallet/get`, { headers }),
         axios.get(`${API_BASE_URL}/marketplace/portfolio/get`, { headers }),
-        axios.get(`${API_BASE_URL}/marketplace/transactions/get`, { headers })
+        axios.get(`${API_BASE_URL}/marketplace/transactions/get`, { headers }),
       ]);
 
       setWallet(walletRes.data);
       setPortfolio(portfolioRes.data);
       setTransactions(transactionsRes.data);
-      
+
       // Calculate portfolio stats
-      const totalInvested = portfolioRes.data.reduce((sum, item) => sum + parseFloat(item.total_investment), 0);
-      setUserData(prev => ({
+      const totalInvested = portfolioRes.data.reduce(
+        (sum, item) => sum + parseFloat(item.total_investment),
+        0
+      );
+      setUserData((prev) => ({
         ...prev,
         totalInvested: `$${totalInvested.toFixed(2)}`,
         portfolioValue: `$${totalInvested.toFixed(2)}`, // In real app, this would be current market value
-        activeInvestments: portfolioRes.data.length
+        activeInvestments: portfolioRes.data.length,
       }));
-      
     } catch (error) {
-      console.error('Error fetching wallet data:', error);
+      console.error("Error fetching wallet data:", error);
     }
   };
 
@@ -76,14 +78,14 @@ export const Profile = () => {
         { amount: parseFloat(amount) },
         { headers }
       );
-      
+
       setShowDepositModal(false);
-      setAmount('');
+      setAmount("");
       fetchWalletData();
-      alert('Deposit successful!');
+      alert("Deposit successful!");
     } catch (error) {
-      console.error('Error depositing funds:', error);
-      alert(error.response?.data?.error || 'Failed to deposit funds');
+      console.error("Error depositing funds:", error);
+      alert(error.response?.data?.error || "Failed to deposit funds");
     }
   };
 
@@ -95,24 +97,24 @@ export const Profile = () => {
         { amount: parseFloat(amount) },
         { headers }
       );
-      
+
       setShowWithdrawModal(false);
-      setAmount('');
+      setAmount("");
       fetchWalletData();
-      alert('Withdrawal successful!');
+      alert("Withdrawal successful!");
     } catch (error) {
-      console.error('Error withdrawing funds:', error);
-      alert(error.response?.data?.error || 'Failed to withdraw funds');
+      console.error("Error withdrawing funds:", error);
+      alert(error.response?.data?.error || "Failed to withdraw funds");
     }
   };
 
   const formatDate = (dateString) => {
-    return new Date(dateString).toLocaleDateString('en-US', {
-      year: 'numeric',
-      month: 'short',
-      day: 'numeric',
-      hour: '2-digit',
-      minute: '2-digit'
+    return new Date(dateString).toLocaleDateString("en-US", {
+      year: "numeric",
+      month: "short",
+      day: "numeric",
+      hour: "2-digit",
+      minute: "2-digit",
     });
   };
 
@@ -127,7 +129,7 @@ export const Profile = () => {
       if (jwt_token || authToken) {
         try {
           setIsLoggedIn(true);
-          
+
           // Fetch user info
           if (jwt_token) {
             console.log("Token exists");
@@ -152,12 +154,11 @@ export const Profile = () => {
               }));
             }
           }
-          
+
           // Fetch wallet data if jwt_token exists
           if (jwt_token) {
             await fetchWalletData();
           }
-          
         } catch (error) {
           console.error("Error initializing profile:", error);
           setIsLoggedIn(false);
@@ -165,7 +166,7 @@ export const Profile = () => {
       } else {
         setIsLoggedIn(false);
       }
-      
+
       setLoading(false);
     };
 
@@ -203,18 +204,12 @@ export const Profile = () => {
             <div className="quick-stats">
               <div className="quick-stat-card">
                 <div className="quick-stat-label">Wallet Balance</div>
-                <div className="quick-stat-value">${wallet?.balance || '0.00'}</div>
+                <div className="quick-stat-value">${wallet?.balance || "0.00"}</div>
                 <div className="wallet-actions">
-                  <button 
-                    className="btn-deposit-small"
-                    onClick={() => setShowDepositModal(true)}
-                  >
+                  <button className="btn-deposit-small" onClick={() => setShowDepositModal(true)}>
                     Deposit
                   </button>
-                  <button 
-                    className="btn-withdraw-small"
-                    onClick={() => setShowWithdrawModal(true)}
-                  >
+                  <button className="btn-withdraw-small" onClick={() => setShowWithdrawModal(true)}>
                     Withdraw
                   </button>
                 </div>
@@ -302,16 +297,20 @@ export const Profile = () => {
                     {transactions.slice(0, 3).map((tx) => (
                       <div key={tx.id} className="activity-item">
                         <div className={`activity-badge ${tx.transaction_type.toLowerCase()}`}>
-                          {tx.transaction_type === "DEPOSIT" || tx.transaction_type === "ASSET_SALE" ? "↑" : "↓"}
+                          {tx.transaction_type === "DEPOSIT" || tx.transaction_type === "ASSET_SALE"
+                            ? "↑"
+                            : "↓"}
                         </div>
                         <div className="activity-details">
                           <div className="activity-name">
-                            {tx.description || tx.transaction_type.replace('_', ' ')}
+                            {tx.description || tx.transaction_type.replace("_", " ")}
                           </div>
                           <div className="activity-date">{formatDate(tx.created_at)}</div>
                         </div>
                         <div className="activity-amount">
-                          {(tx.transaction_type === "DEPOSIT" || tx.transaction_type === "ASSET_SALE") ? "+" : "-"}
+                          {tx.transaction_type === "DEPOSIT" || tx.transaction_type === "ASSET_SALE"
+                            ? "+"
+                            : "-"}
                           ${tx.amount}
                         </div>
                       </div>
@@ -333,7 +332,9 @@ export const Profile = () => {
                           <div className="performer-name">{inv.asset_title}</div>
                           <div className="performer-category">Real Estate</div>
                         </div>
-                        <div className="performer-return">{inv.ownership_percentage.toFixed(1)}% owned</div>
+                        <div className="performer-return">
+                          {inv.ownership_percentage.toFixed(1)}% owned
+                        </div>
                       </div>
                     ))}
                     {portfolio.length === 0 && (
@@ -372,11 +373,15 @@ export const Profile = () => {
                       </div>
                       <div className="investment-stat-item">
                         <div className="investment-stat-label">Ownership</div>
-                        <div className="investment-stat-value positive">{investment.ownership_percentage.toFixed(2)}%</div>
+                        <div className="investment-stat-value positive">
+                          {investment.ownership_percentage.toFixed(2)}%
+                        </div>
                       </div>
                       <div className="investment-stat-item">
                         <div className="investment-stat-label">Avg Price</div>
-                        <div className="investment-stat-value">${investment.purchase_price_per_share}</div>
+                        <div className="investment-stat-value">
+                          ${investment.purchase_price_per_share}
+                        </div>
                       </div>
                     </div>
                   ))}
@@ -388,24 +393,18 @@ export const Profile = () => {
           {activeTab === "wallet" && (
             <div>
               <h1 className="page-title">Wallet Management</h1>
-              
+
               <div className="wallet-section">
                 {/* Wallet Balance Card */}
                 <div className="wallet-balance-card">
-                  <div className="wallet-balance">${wallet?.balance || '0.00'}</div>
+                  <div className="wallet-balance">${wallet?.balance || "0.00"}</div>
                   <div className="wallet-balance-label">Available Balance</div>
-                  
+
                   <div className="wallet-actions">
-                    <button 
-                      className="wallet-btn"
-                      onClick={() => setShowDepositModal(true)}
-                    >
+                    <button className="wallet-btn" onClick={() => setShowDepositModal(true)}>
                       💰 Deposit Funds
                     </button>
-                    <button 
-                      className="wallet-btn"
-                      onClick={() => setShowWithdrawModal(true)}
-                    >
+                    <button className="wallet-btn" onClick={() => setShowWithdrawModal(true)}>
                       💸 Withdraw Funds
                     </button>
                   </div>
@@ -427,25 +426,32 @@ export const Profile = () => {
                 <div className="content-card">
                   <h2 className="card-title">Recent Wallet Activity</h2>
                   <div className="activity-list">
-                    {transactions.filter(tx => tx.transaction_type === 'DEPOSIT' || tx.transaction_type === 'WITHDRAWAL').slice(0, 5).map((tx) => (
-                      <div key={tx.id} className="activity-item">
-                        <div className={`activity-badge ${tx.transaction_type.toLowerCase()}`}>
-                          {tx.transaction_type === "DEPOSIT" ? "↑" : "↓"}
-                        </div>
-                        <div className="activity-details">
-                          <div className="activity-name">
-                            {tx.transaction_type === 'DEPOSIT' ? 'Deposit' : 'Withdrawal'}
+                    {transactions
+                      .filter(
+                        (tx) =>
+                          tx.transaction_type === "DEPOSIT" || tx.transaction_type === "WITHDRAWAL"
+                      )
+                      .slice(0, 5)
+                      .map((tx) => (
+                        <div key={tx.id} className="activity-item">
+                          <div className={`activity-badge ${tx.transaction_type.toLowerCase()}`}>
+                            {tx.transaction_type === "DEPOSIT" ? "↑" : "↓"}
                           </div>
-                          <div className="activity-date">{formatDate(tx.created_at)}</div>
+                          <div className="activity-details">
+                            <div className="activity-name">
+                              {tx.transaction_type === "DEPOSIT" ? "Deposit" : "Withdrawal"}
+                            </div>
+                            <div className="activity-date">{formatDate(tx.created_at)}</div>
+                          </div>
+                          <div className="activity-amount">
+                            {tx.transaction_type === "DEPOSIT" ? "+" : "-"}${tx.amount}
+                          </div>
                         </div>
-                        <div className="activity-amount">
-                          {tx.transaction_type === "DEPOSIT" ? "+" : "-"}${tx.amount}
-                        </div>
-                      </div>
-                    ))}
-                    {transactions.filter(tx => tx.transaction_type === 'DEPOSIT' || tx.transaction_type === 'WITHDRAWAL').length === 0 && (
-                      <div className="no-activity">No wallet transactions yet</div>
-                    )}
+                      ))}
+                    {transactions.filter(
+                      (tx) =>
+                        tx.transaction_type === "DEPOSIT" || tx.transaction_type === "WITHDRAWAL"
+                    ).length === 0 && <div className="no-activity">No wallet transactions yet</div>}
                   </div>
                 </div>
               </div>
@@ -471,17 +477,21 @@ export const Profile = () => {
                   {transactions.map((tx) => (
                     <div key={tx.id} className="table-data-row">
                       <div>
-                        <span className={`transaction-type-badge ${tx.transaction_type.toLowerCase()}`}>
-                          {tx.transaction_type.replace('_', ' ')}
+                        <span
+                          className={`transaction-type-badge ${tx.transaction_type.toLowerCase()}`}
+                        >
+                          {tx.transaction_type.replace("_", " ")}
                         </span>
                       </div>
                       <div className="col-span-2 transaction-asset">
-                        {tx.description || tx.transaction_type.replace('_', ' ')}
+                        {tx.description || tx.transaction_type.replace("_", " ")}
                         {tx.asset_title && <div className="asset-subtitle">{tx.asset_title}</div>}
                       </div>
                       <div className="transaction-amount">
                         ${tx.amount}
-                        {tx.shares_quantity && <div className="shares-info">{tx.shares_quantity} shares</div>}
+                        {tx.shares_quantity && (
+                          <div className="shares-info">{tx.shares_quantity} shares</div>
+                        )}
                       </div>
                       <div className="transaction-date">{formatDate(tx.created_at)}</div>
                       <div className="transaction-status">
@@ -571,18 +581,18 @@ export const Profile = () => {
               </label>
             </div>
             <div className="modal-actions">
-              <button 
+              <button
                 className="btn-primary"
                 onClick={handleDeposit}
                 disabled={!amount || parseFloat(amount) <= 0}
               >
                 Deposit
               </button>
-              <button 
+              <button
                 className="btn-secondary"
                 onClick={() => {
                   setShowDepositModal(false);
-                  setAmount('');
+                  setAmount("");
                 }}
               >
                 Cancel
@@ -598,7 +608,7 @@ export const Profile = () => {
           <div className="modal-content">
             <h3>Withdraw Funds</h3>
             <div className="modal-info">
-              <p>Available balance: ${wallet?.balance || '0.00'}</p>
+              <p>Available balance: ${wallet?.balance || "0.00"}</p>
             </div>
             <div className="modal-form">
               <label>
@@ -615,18 +625,22 @@ export const Profile = () => {
               </label>
             </div>
             <div className="modal-actions">
-              <button 
+              <button
                 className="btn-primary"
                 onClick={handleWithdraw}
-                disabled={!amount || parseFloat(amount) <= 0 || parseFloat(amount) > parseFloat(wallet?.balance || 0)}
+                disabled={
+                  !amount ||
+                  parseFloat(amount) <= 0 ||
+                  parseFloat(amount) > parseFloat(wallet?.balance || 0)
+                }
               >
                 Withdraw
               </button>
-              <button 
+              <button
                 className="btn-secondary"
                 onClick={() => {
                   setShowWithdrawModal(false);
-                  setAmount('');
+                  setAmount("");
                 }}
               >
                 Cancel

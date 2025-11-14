@@ -51,11 +51,12 @@ const Register = () => {
     } catch (error) {
       setResponseMessage("Error submitting data.");
       console.log("Error:", error);
-      
+
       // Show specific error message from backend
-      const errorMessage = error.response?.data?.error || 
+      const errorMessage =
+        error.response?.data?.error ||
         "Cannot register. Either invalid information (username, email, and/or phone), or a user with same information could already exist";
-      
+
       alert(errorMessage);
     }
 

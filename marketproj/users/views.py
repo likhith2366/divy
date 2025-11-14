@@ -13,26 +13,23 @@ from .models import User
 @api_view(["POST"])
 def create_user(request):
     # Check for existing users with same data
-    username = request.data.get('username')
-    email = request.data.get('email')
-    phone = request.data.get('phone')
-    
+    username = request.data.get("username")
+    email = request.data.get("email")
+    phone = request.data.get("phone")
+
     if User.objects.filter(username=username).exists():
         return Response(
-            {"error": "Username already exists"}, 
-            status=status.HTTP_400_BAD_REQUEST
+            {"error": "Username already exists"}, status=status.HTTP_400_BAD_REQUEST
         )
-    
+
     if User.objects.filter(email=email).exists():
         return Response(
-            {"error": "Email already exists"}, 
-            status=status.HTTP_400_BAD_REQUEST
+            {"error": "Email already exists"}, status=status.HTTP_400_BAD_REQUEST
         )
-    
+
     if User.objects.filter(phone=phone).exists():
         return Response(
-            {"error": "Phone number already exists"}, 
-            status=status.HTTP_400_BAD_REQUEST
+            {"error": "Phone number already exists"}, status=status.HTTP_400_BAD_REQUEST
         )
 
     user = UserSerializer(data=request.data)
@@ -40,13 +37,13 @@ def create_user(request):
     if user.is_valid():
         user.save()
         return Response(
-            {"message": "User created successfully", "user": user.data}, 
-            status=status.HTTP_201_CREATED
+            {"message": "User created successfully", "user": user.data},
+            status=status.HTTP_201_CREATED,
         )
     else:
         return Response(
-            {"error": "Invalid user data", "details": user.errors}, 
-            status=status.HTTP_400_BAD_REQUEST
+            {"error": "Invalid user data", "details": user.errors},
+            status=status.HTTP_400_BAD_REQUEST,
         )
 
 
