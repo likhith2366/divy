@@ -131,7 +131,7 @@ def deposit_funds(request):
             wallet, created = Wallet.objects.get_or_create(user=user)
 
             # Update balance
-            wallet.balance += float(amount)
+            wallet.balance = Decimal(wallet.balance) + Decimal(amount)
             wallet.save()
 
             # Create transaction record
@@ -147,8 +147,10 @@ def deposit_funds(request):
         serializer = WalletSerializer(wallet)
         return Response(serializer.data, status=status.HTTP_200_OK)
 
-    except (ValueError, TypeError):
+    except ValueError:
         return Response({"error": "Invalid amount"}, status=status.HTTP_400_BAD_REQUEST)
+    except TypeError:
+        return Response({"error": "Invalid Type"}, status=status.HTTP_400_BAD_REQUEST)
 
 
 @api_view(["POST"])
