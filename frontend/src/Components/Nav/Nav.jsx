@@ -1,5 +1,5 @@
-import React, { useEffect, useState } from "react";
-import { data, Link } from "react-router-dom";
+import React, { useEffect } from "react";
+import { Link } from "react-router-dom";
 import logo from "../Assets/divy-logo-t.png";
 import "./Nav.css";
 import { useNavigate } from "react-router-dom";
@@ -76,17 +76,18 @@ const Nav = ({ isLoggedIn, setIsLoggedIn }) => {
 
           {/* Create Listing - only when logged in */}
           {isLoggedIn && (
-            <Link to="/assetcreation" className="nav-link">
-              Create Listing
+            <Link to="/assetform" className="nav-link">
+              Create Listing (Elle)
             </Link>
           )}
 
-          {/* Groups - only when logged in */}
+          {/* Create Listing - only when logged in */}
           {isLoggedIn && (
-            <Link to="/groups" className="nav-link">
-              Groups
+            <Link to="/assetcreation" className="nav-link">
+              Create Listing (Srikar)
             </Link>
           )}
+
           {/* Auth Button */}
           <div className="nav-auth">
             {isLoggedIn ? (

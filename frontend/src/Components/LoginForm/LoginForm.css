@@ -115,3 +115,7 @@ button {
 .register-link p a:hover {
   text-decoration: underline;
 }
+.error {
+  color: rgb(89, 15, 15);
+  text-align: center;
+}
