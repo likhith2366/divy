@@ -75,8 +75,8 @@ function App() {
               }
             />
             <Route
-              // add asset description/:id later
-              path="/assetdescription"
+              // Connect trhough Asset's ID
+              path="/assetdescription/:id"
               element={
                 <ProtectedRoute isLoggedIn={isLoggedIn}>
                   <AssetDescription />

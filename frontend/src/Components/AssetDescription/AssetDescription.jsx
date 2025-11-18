@@ -5,13 +5,6 @@ import "./AssetDescription.css";
 
 // Temporarily hard coded for placement
 const mockAssetData = {
-  id: 1,
-  title: "Luxury Single Family Home",
-  address: "123 Main Street, New York, NY 10002",
-  description:
-    "This stunning 2-bedroom apartment features modern amenities, floor-to-ceiling windows with breathtaking city views, hardwood floors throughout, and a spacious balcony. Located in the heart of downtown, you'll have easy access to fine dining, shopping, and entertainment. The building offers 24/7 concierge service, a state-of-the-art fitness center, and a rooftop pool with panoramic views.",
-  price: 500000,
-  sqft: 1000,
   images: [
     "./images/temp-img.jpg",
     "./images/temp-img2.jpg",
@@ -26,7 +19,7 @@ const AssetDescription = () => {
   // Use navigate from previous data
   const { state } = useLocation();
 
-  // Local component state for asset data, usign mockAssetData temporarily
+  // Local component state for asset data, usign mockAssetData temporarily for images
   const [asset, setAsset] = useState(state?.asset || mockAssetData);
   const [error, setError] = useState("");
   // Carousel
@@ -34,20 +27,30 @@ const AssetDescription = () => {
 
   // API Call
   useEffect(() => {
+    // If naviagted through AssetCreation
+    if (state?.asset) {
+      setAsset(state.asset);
+      return;
+    }
+
+    // error handle
+    if (!id) return;
+
+    // backend navigation trhough id
     const fetchAsset = async () => {
       try {
-        const res = await axios.get(`http://localhost:8000/assets/${id}`);
+        const res = await axios.get(`http://localhost:8000/marketplace/assets/${id}`);
         setAsset(res.data);
       } catch (err) {
         console.error(err);
         setError("Asset not found.");
       }
     };
+    fetchAsset();
+    // rerun if state changes
+  }, [id, state]);
 
-    if (id) fetchAsset();
-  }, [id]);
-
-  // Carousel
+  // Carousel Effect
   useEffect(() => {
     if (!asset || !asset.images || asset.images.length === 0) return;
 
@@ -73,8 +76,8 @@ const AssetDescription = () => {
     <div className="asset-info-container">
       {error && <div className="error">{error}</div>}
       <div className="asset-info-wrapper">
-        {/* Hero Section with carousel Images */}
-        {/* Carousel Section */}
+
+        {/* Hero Section with Carousel Images */}
         <div className="carousel-container">
           <div
             className="carousel-track"
@@ -115,7 +118,7 @@ const AssetDescription = () => {
             {currentSlide + 1} / {asset.images.length}
           </div>
 
-          {/* Navigation Buttons */}
+          {/* Carousel Navigation Buttons */}
           <button onClick={prevSlide} className="carousel-nav carousel-prev">
             <svg
               width="24"
@@ -161,7 +164,7 @@ const AssetDescription = () => {
               </div>
               <div className="price-info">
                 <span className="price-label">HOA Fees</span>
-                <span className="price-amount">$200</span>
+                {/* <span className="price-amount">{asset.hoa}</span> */}
               </div>
             </div>
             <div className="price-item">
@@ -170,28 +173,28 @@ const AssetDescription = () => {
               </div>
               <div className="price-info">
                 <span className="price-label">Groups Created</span>
-                <span className="price-amount">2</span>
+                {/* <span className="price-amount">2</span> */}
               </div>
             </div>
           </div>
-          {/* Price Banner */}
+          {/* Details Banner */}
           <div className="price-banner">
             <div className="price-item">
               <div className="price-icon">
                 <i className="bi bi-currency-dollar"></i>
               </div>
-              <div className="price-info">
+              {/* <div className="price-info">
                 <span className="price-label">Bedrooms</span>
-                <span className="price-amount">2</span>
-              </div>
+                <span className="price-amount">{asset.bedrooms}</span>
+              </div> */}
             </div>
             <div className="price-item">
               <div className="price-icon">
                 <i className="bi bi-tag"></i>
               </div>
               <div className="price-info">
-                <span className="price-label">Bathrooms</span>
-                <span className="price-amount">2</span>
+                {/* <span className="price-label">Bathrooms</span>
+                <span className="price-amount">{asset.bathrooms}</span> */}
               </div>
             </div>
             <div className="price-item">
@@ -200,7 +203,7 @@ const AssetDescription = () => {
               </div>
               <div className="price-info">
                 <span className="price-label">Square Feet</span>
-                <span className="price-amount">{asset.sqft}</span>
+                {/* <span className="price-amount">{asset.sqft}</span> */}
               </div>
             </div>
           </div>

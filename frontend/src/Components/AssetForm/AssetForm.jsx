@@ -1,9 +1,11 @@
 import React, { useState } from "react";
 import "./AssetForm.css";
 import axios from "axios";
+import { useNavigate } from "react-router-dom";
 
 // Asset Creation
 const AssetForm = () => {
+  const navigate = useNavigate();
   // Submission Response
   const [responseMessage, setResponseMessage] = useState("");
 
@@ -62,10 +64,16 @@ const AssetForm = () => {
     e.preventDefault();
 
     try {
-      const response = await axios.post("http://localhost:8000/users/create", form);
+      const response = await axios.post("http://localhost:8000/users/marketplace/assets/create", form);
       setResponseMessage("Data submitted successfully!");
+      const newAsset = response.data;
+      if (newAsset?.id) {
+        navigate(`/assetdescription/${newAsset.id}`, {
+          state: { asset: newAsset },
+        });
+      }
       // console.log(response.data); // Log the response from Django
-    } catch (error) {
+      } catch (error) {
       setResponseMessage(
         "Cannot register. Either invalid information or the property already exists."
       );
