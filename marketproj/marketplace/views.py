@@ -131,7 +131,7 @@ def deposit_funds(request):
             wallet, created = Wallet.objects.get_or_create(user=user)
 
             # Update balance
-            wallet.balance += amount
+            wallet.balance += float(amount)
             wallet.save()
 
             # Create transaction record

@@ -37,7 +37,7 @@ def create_user(request):
     if user.is_valid():
         user.save()
         return Response(
-            {"message": "User created successfully", "user": user.data},
+            {"message": "User created successfully", **user.data},
             status=status.HTTP_201_CREATED,
         )
     else:
