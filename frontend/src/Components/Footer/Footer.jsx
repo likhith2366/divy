@@ -1,8 +1,6 @@
-import React, { useState } from "react";
 import { Link } from "react-router-dom";
 import logo from "../Assets/divy-logo-t.png";
 import "./Footer.css";
-import { useNavigate } from "react-router-dom";
 
 // Footer
 const Footer = () => {

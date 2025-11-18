@@ -27,6 +27,14 @@
 .App-link {
   color: #61dafb;
 }
+.layout {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+.content-container {
+  flex: 1;
+}
 
 @keyframes App-logo-spin {
   from {

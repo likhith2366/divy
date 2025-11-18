@@ -1,6 +1,6 @@
-import React, { useState } from "react";
+import { useState } from "react";
 import "./Register.css";
-import { Link, useNavigate } from "react-router-dom";
+import { Link } from "react-router-dom";
 // import { registerUser } from "api";
 import axios from "axios";
 
@@ -169,7 +169,8 @@ const Register = () => {
                         onChange={handleChange}
                     />
                 </div> */}
-
+        {/* Error */}
+        {responseMessage && <p className="error">{responseMessage}</p>}
         {/* Submit  */}
         <button type="submit">Create Account</button>
 
