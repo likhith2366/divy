@@ -64,7 +64,10 @@ const AssetForm = () => {
     e.preventDefault();
 
     try {
-      const response = await axios.post("http://localhost:8000/users/marketplace/assets/create", form);
+      const response = await axios.post(
+        "http://localhost:8000/users/marketplace/assets/create",
+        form
+      );
       setResponseMessage("Data submitted successfully!");
       const newAsset = response.data;
       if (newAsset?.id) {
@@ -73,7 +76,7 @@ const AssetForm = () => {
         });
       }
       // console.log(response.data); // Log the response from Django
-      } catch (error) {
+    } catch (error) {
       setResponseMessage(
         "Cannot register. Either invalid information or the property already exists."
       );

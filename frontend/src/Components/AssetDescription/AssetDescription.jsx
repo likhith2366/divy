@@ -76,7 +76,6 @@ const AssetDescription = () => {
     <div className="asset-info-container">
       {error && <div className="error">{error}</div>}
       <div className="asset-info-wrapper">
-
         {/* Hero Section with Carousel Images */}
         <div className="carousel-container">
           <div

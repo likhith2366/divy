@@ -37,6 +37,7 @@ ALLOWED_HOSTS = []
 INSTALLED_APPS = [
     "users.apps.UsersConfig",
     "userauth.apps.AuthConfig",
+    "marketplace.apps.MarketplaceConfig",
     "django.contrib.admin",
     "django.contrib.auth",
     "django.contrib.contenttypes",
@@ -60,6 +61,7 @@ MIDDLEWARE = [
 
 CORS_ALLOWED_ORIGINS = [
     "http://localhost:3000",  # React app's URL
+    "http://localhost:3001",  # React app's alternate URL
 ]
 
 ROOT_URLCONF = "marketproj.urls"

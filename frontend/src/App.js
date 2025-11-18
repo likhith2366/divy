@@ -7,6 +7,7 @@ import Register from "./Components/Register/Register";
 import Profile from "./Components/Profile/Profile";
 import AssetForm from "./Components/AssetForm/AssetForm";
 import AssetCreation from "./Components/AssetCreation/AssetCreation";
+import Listings from "./Components/Listings/Listings";
 import AssetDescription from "./Components/AssetDescription/AssetDescription";
 // import GroupList from "./Components/GroupList/GroupList";
 import LandingPage from "./Pages/LandingPage";
@@ -83,6 +84,7 @@ function App() {
                 </ProtectedRoute>
               }
             />
+            <Route path="/listings" element={<Listings />} />
             <Route
               // Connect trhough Asset's ID
               path="/assetdescription/:id"
