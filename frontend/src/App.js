@@ -5,6 +5,7 @@ import LoginForm from "./Components/LoginForm/LoginForm";
 import Register from "./Components/Register/Register";
 import Profile from "./Components/Profile/Profile";
 import AssetCreation from "./Components/AssetCreation/AssetCreation";
+import Listings from "./Components/Listings/Listings";
 import LandingPage from "./Pages/LandingPage";
 import React, { useState, useEffect } from "react";
 import Cookies from "js-cookie";
@@ -64,6 +65,7 @@ function App() {
             </ProtectedRoute>
           }
         />
+        <Route path="/listings" element={<Listings />} />
 
         {/* Catch-all */}
         <Route path="/landingpage" element={<Navigate to="/landingpage" replace />} />

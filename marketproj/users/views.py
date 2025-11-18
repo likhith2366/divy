@@ -12,15 +12,39 @@ from .models import User
 # CREATE user
 @api_view(["POST"])
 def create_user(request):
+    # Check for existing users with same data
+    username = request.data.get("username")
+    email = request.data.get("email")
+    phone = request.data.get("phone")
+
+    if User.objects.filter(username=username).exists():
+        return Response(
+            {"error": "Username already exists"}, status=status.HTTP_400_BAD_REQUEST
+        )
+
+    if User.objects.filter(email=email).exists():
+        return Response(
+            {"error": "Email already exists"}, status=status.HTTP_400_BAD_REQUEST
+        )
+
+    if User.objects.filter(phone=phone).exists():
+        return Response(
+            {"error": "Phone number already exists"}, status=status.HTTP_400_BAD_REQUEST
+        )
+
     user = UserSerializer(data=request.data)
 
-    # TODO: Add server-side validation, make sure its reflected on front-end
     if user.is_valid():
         user.save()
-        return Response(user.data, status=status.HTTP_201_CREATED)
+        return Response(
+            {"message": "User created successfully", **user.data},
+            status=status.HTTP_201_CREATED,
+        )
     else:
-        print("invalid user")
-        return Response(user.data, status=status.HTTP_304_NOT_MODIFIED)
+        return Response(
+            {"error": "Invalid user data", "details": user.errors},
+            status=status.HTTP_400_BAD_REQUEST,
+        )
 
 
 # READ user
