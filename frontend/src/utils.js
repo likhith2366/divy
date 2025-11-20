@@ -3,7 +3,7 @@ import { jwtDecode } from "jwt-decode";
 import Cookies from "js-cookie";
 
 // to get current user
-export const useAuthUser = () => { 
+export const useAuthUser = () => {
   return useMemo(() => {
     const token = Cookies.get("jwt_token");
 

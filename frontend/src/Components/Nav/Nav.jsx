@@ -19,7 +19,7 @@ const Nav = ({ isLoggedIn, setIsLoggedIn }) => {
     let jwt_token = Cookies.get("jwt_token");
 
     (async () => {
-      if(isJwtExpired(jwt_token)) {
+      if (isJwtExpired(jwt_token)) {
         setIsLoggedIn(false);
         return;
       } else {

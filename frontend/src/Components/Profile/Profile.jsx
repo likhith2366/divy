@@ -130,7 +130,7 @@ export const Profile = () => {
         try {
           setIsLoggedIn(true);
 
-          const response = await axios.get(`${API_BASE_URL}/users/get/${user.user_id}`,{});
+          const response = await axios.get(`${API_BASE_URL}/users/get/${user.user_id}`, {});
           if (response.status === 200) {
             const data = response.data;
             const dateObject = new Date(data["created_at"]);
@@ -138,7 +138,7 @@ export const Profile = () => {
               month: "long",
               year: "numeric",
             });
-            
+
             setUserData((prev) => ({
               ...prev,
               name: data["username"],
@@ -146,7 +146,7 @@ export const Profile = () => {
               email: data["email"],
               joinDate: formattedDate,
             }));
-            
+
             await fetchWalletData();
           }
         } catch (error) {
