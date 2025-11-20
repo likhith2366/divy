@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import logo from "../Assets/divy-logo-t.png";
 import "./Nav.css";
 import { useNavigate } from "react-router-dom";
+import { isJwtExpired } from "../../utils";
 import Cookies from "js-cookie";
 import axios from "axios";
 
@@ -17,30 +18,14 @@ const Nav = ({ isLoggedIn, setIsLoggedIn }) => {
 
     let jwt_token = Cookies.get("jwt_token");
 
-    if (jwt_token) {
-      (async () => {
-        // console.log(token)
-
-        // let token = JSON.parse(jwt_token)
-        try {
-          const response = await axios.post("http://localhost:8000/auth/user_info", {
-            jwt_token: jwt_token,
-          });
-
-          if (response.status === 200) {
-            console.log(response.data["message"]);
-          }
-
-          setIsLoggedIn(true);
-        } catch (error) {
-          // setResponseMessage('Error with navbar useEffect and jwt.');
-          console.log("Error:", error);
-          alert("Error with navbar useEffect and jwt.");
-        }
-      })();
-    } else {
-      setIsLoggedIn(false);
-    }
+    (async () => {
+      if(isJwtExpired(jwt_token)) {
+        setIsLoggedIn(false);
+        return;
+      } else {
+        setIsLoggedIn(true);
+      }
+    })();
   }, [isLoggedIn]);
 
   const handleLogout = () => {
