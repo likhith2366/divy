@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from "react";
 import "./Profile.css";
 import { Link, useNavigate } from "react-router-dom";
+import { useAuthUser } from "../../utils.js";
 import Cookies from "js-cookie";
 import axios from "axios";
 
@@ -9,6 +10,8 @@ const API_BASE_URL = "http://localhost:8000";
 
 // Connected to real backend API
 export const Profile = () => {
+  const user = useAuthUser();
+
   const [activeTab, setActiveTab] = useState("overview");
   const [isLoggedIn, setIsLoggedIn] = useState(false);
   const [loading, setLoading] = useState(true);
@@ -123,40 +126,27 @@ export const Profile = () => {
       console.log("profile useEffect");
       setLoading(true);
 
-      let jwt_token = Cookies.get("jwt_token");
-      let authToken = Cookies.get("authToken");
-
-      if (jwt_token || authToken) {
+      if (user) {
         try {
           setIsLoggedIn(true);
 
-          // Fetch user info
-          if (jwt_token) {
-            console.log("Token exists");
-            const response = await axios.post(`${API_BASE_URL}/auth/user_info`, {
-              jwt_token: jwt_token,
+          const response = await axios.get(`${API_BASE_URL}/users/get/${user.user_id}`, {});
+          if (response.status === 200) {
+            const data = response.data;
+            const dateObject = new Date(data["created_at"]);
+            const formattedDate = dateObject.toLocaleDateString("en-US", {
+              month: "long",
+              year: "numeric",
             });
 
-            if (response.status === 200) {
-              const data = response.data;
-              const dateObject = new Date(data["created_at"]);
-              const formattedDate = dateObject.toLocaleDateString("en-US", {
-                month: "long",
-                year: "numeric",
-              });
+            setUserData((prev) => ({
+              ...prev,
+              name: data["username"],
+              username: data["username"],
+              email: data["email"],
+              joinDate: formattedDate,
+            }));
 
-              setUserData((prev) => ({
-                ...prev,
-                name: data["username"],
-                username: data["username"],
-                email: data["email"],
-                joinDate: formattedDate,
-              }));
-            }
-          }
-
-          // Fetch wallet data if jwt_token exists
-          if (jwt_token) {
             await fetchWalletData();
           }
         } catch (error) {
