@@ -1,18 +1,25 @@
 import { Link } from "react-router-dom";
 import logo from "../Assets/divy-logo-t.png";
+import PropTypes from "prop-types";
 import Cookies from "js-cookie";
 import { useNavigate } from "react-router-dom";
 import "./Footer.css";
 
 // Footer
 const Footer = ({ isLoggedIn, setIsLoggedIn }) => {
-    const navigate = useNavigate();
+  const navigate = useNavigate();
 
-    const handleLogout = () => {
-      setIsLoggedIn(false);
-      Cookies.remove("jwt_token");
-      navigate("/landingpage");
-    };
+  // Prop Types
+  Footer.propTypes = {
+    isLoggedIn: PropTypes.bool.isRequired,
+    setIsLoggedIn: PropTypes.func.isRequired,
+  };
+
+  const handleLogout = () => {
+    setIsLoggedIn(false);
+    Cookies.remove("jwt_token");
+    navigate("/landingpage");
+  };
 
   return (
     <footer className="footer">

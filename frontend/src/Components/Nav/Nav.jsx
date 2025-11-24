@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import logo from "../Assets/divy-logo-t.png";
 import "./Nav.css";
 import { useNavigate } from "react-router-dom";
+import PropTypes from "prop-types";
 import { isJwtExpired } from "../../utils";
 import Cookies from "js-cookie";
 import axios from "axios";
@@ -11,7 +12,11 @@ import axios from "axios";
 const Nav = ({ isLoggedIn, setIsLoggedIn }) => {
   const navigate = useNavigate();
 
-  // const [responseMessage, setResponseMessage] = useState('');
+  // PropTypes
+  Nav.propTypes = {
+    isLoggedIn: PropTypes.bool.isRequired,
+    setIsLoggedIn: PropTypes.func.isRequired,
+  };
 
   useEffect(() => {
     console.log("navbar useEffect");
@@ -50,13 +55,21 @@ const Nav = ({ isLoggedIn, setIsLoggedIn }) => {
                 Profile ▾
               </Link>
               <div className="nav-dropdown-menu">
-                <Link to="/profile?tab=overview" className="dropdown-item">My Profile</Link>
-                <Link to="/profile?tab=groups" className="dropdown-item">My Groups</Link>
-                <Link to="/profile?tab=transactions" className="dropdown-item">Transactions</Link>
-                <Link to="/profile?tab=wallet" className="dropdown-item">Wallet</Link>
-              <button onClick={handleLogout} className="dropdown-item nav-logout-btn">
-                Logout
-              </button>
+                <Link to="/profile?tab=overview" className="dropdown-item">
+                  My Profile
+                </Link>
+                <Link to="/profile?tab=groups" className="dropdown-item">
+                  My Groups
+                </Link>
+                <Link to="/profile?tab=transactions" className="dropdown-item">
+                  Transactions
+                </Link>
+                <Link to="/profile?tab=wallet" className="dropdown-item">
+                  Wallet
+                </Link>
+                <button onClick={handleLogout} className="dropdown-item nav-logout-btn">
+                  Logout
+                </button>
               </div>
             </div>
           ) : (
@@ -70,10 +83,12 @@ const Nav = ({ isLoggedIn, setIsLoggedIn }) => {
             Listings
           </Link>
 
-          {/* Listings - always visible */}
-          <Link to="/grouplist" className="nav-link">
-            Groups
-          </Link>
+          {/* Group List - only when logged in */}
+          {isLoggedIn && (
+            <Link to="/grouplist" className="nav-link">
+              Groups
+            </Link>
+          )}
 
           {/* Create Listing - only when logged in */}
           {isLoggedIn && (

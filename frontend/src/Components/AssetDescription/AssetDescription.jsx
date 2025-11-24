@@ -228,7 +228,7 @@ const AssetDescription = () => {
               onClick={() => navigate("/grouplist")}
               // Later
               // onClick={() => navigate(`/groups?assetId=${id}`)}
-              >
+            >
               <i className="bi bi-people"></i>
               Join a Group
             </button>

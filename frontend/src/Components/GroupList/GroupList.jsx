@@ -1,21 +1,23 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
-import './GroupList.css';
+import PropTypes from "prop-types";
+import "./GroupList.css";
 
 const GroupList = () => {
-    const navigate = useNavigate();
+  const navigate = useNavigate();
 
   // START OF TEMP DATA FOR VISUAL
-  // Current listing details - will come from AssetDescription
-    const asset = {
-        id: 1,
-        title: "Luxury Midtown Penthouse",
-        address: "200 Park Avenue, New York, NY 10017",
-        total_price: 1200000,
-        created_at: "2025-10-10",
-        property_image: "./images/temp-img.jpg",
-        status: "Open",
-    };
+
+  // Current listing details
+  const asset = {
+    id: 1,
+    title: "Luxury Midtown Penthouse",
+    address: "200 Park Avenue, New York, NY 10017",
+    total_price: 1200000,
+    created_at: "2025-10-10",
+    property_image: "./images/temp-img.jpg",
+    status: "Open",
+  };
 
   // User's current groups (Right panel)
   const myGroups = [
@@ -101,10 +103,10 @@ const GroupList = () => {
       pricePerShare: 14000,
     },
   ];
-//   END OF TEMP DATA FOR VISUAL
+  //   END OF TEMP DATA FOR VISUAL
 
   // Initialize Selected Asset
-  // Selected asset details (from AssetDescription)
+  // Selected asset details (from current asset)
   const [selectedAsset, setSelectedAsset] = useState({
     listing: {
       assetId: asset.id,
@@ -116,15 +118,15 @@ const GroupList = () => {
       status: asset.status,
     },
 
-  //Existing groups (to be changed with groups schema)
+    //Groups (to be changed with groups model)
     group: {
-        id: null,
-        members: 0,
-        sharesAvailable: 0,
-        pricePerShare: 0,
-        totalSharesInGroup: 0,
-        myShares: 0,
-        isMyGroup: false,
+      id: null,
+      members: 0,
+      sharesAvailable: 0,
+      pricePerShare: 0,
+      totalSharesInGroup: 0,
+      myShares: 0,
+      isMyGroup: false,
     },
   });
 
@@ -220,14 +222,13 @@ const GroupList = () => {
   // Group Listings
   return (
     <div className="group-listings-container">
-
       {/* Left Column – My Groups */}
       <div className="left-column">
         <div className="column-header">
           <h2 className="column-title">My Groups</h2>
           <span className="count-badge">{myGroups.length}</span>
         </div>
-      {/* List of Current Groups w Info */}
+        {/* List of Current Groups w Info */}
         <div className="groups-list">
           {myGroups.map((groupInfo) => (
             <div key={groupInfo.id} className="my-group-card">
@@ -249,10 +250,7 @@ const GroupList = () => {
                 </div>
               </div>
               {/* View Details for one of Users' Groups */}
-              <button
-                className="view-group-btn"
-                onClick={() => handleViewDetails(groupInfo)}
-              >
+              <button className="view-group-btn" onClick={() => handleViewDetails(groupInfo)}>
                 View Details
               </button>
             </div>
@@ -264,11 +262,7 @@ const GroupList = () => {
       <div className="center-column">
         <div className="asset-display">
           <div className="asset-image-container">
-            <img
-              src={listing.imageUrl}
-              alt={listing.title}
-              className="asset-main-image"
-            />
+            <img src={listing.imageUrl} alt={listing.title} className="asset-main-image" />
             <div className="asset-overlay">
               <h1 className="asset-title">{listing.title}</h1>
               <div className="asset-location">
@@ -290,11 +284,7 @@ const GroupList = () => {
             <DetailCard
               icon="bi-tag"
               label="Price Per Share"
-              value={
-                group.pricePerShare
-                  ? `$${group.pricePerShare.toLocaleString()}`
-                  : "$0"
-              }
+              value={group.pricePerShare ? `$${group.pricePerShare.toLocaleString()}` : "$0"}
             />
             {/* Available shares for selected group */}
             <DetailCard
@@ -303,33 +293,20 @@ const GroupList = () => {
               value={group.sharesAvailable}
             />
             {/* Listing Posted */}
-            <DetailCard
-              icon="bi-calendar-event"
-              label="Posted"
-              value={listing.postedAt}
-            />
+            <DetailCard icon="bi-calendar-event" label="Posted" value={listing.postedAt} />
             {/* # of members for selected group */}
-            <DetailCard
-              icon="bi-people"
-              label="Members"
-              value={group.members}
-            />
+            <DetailCard icon="bi-people" label="Members" value={group.members} />
             {/* Shares */}
             <DetailCard
               icon="bi-graph-up"
               // Either show users shares (left panel) or total shares available (right panel)
               label={group.isMyGroup ? "Your Shares" : "Total Shares in Group"}
-              value={
-                group.isMyGroup ? group.myShares : group.totalSharesInGroup
-              }
+              value={group.isMyGroup ? group.myShares : group.totalSharesInGroup}
             />
           </div>
           {/* Join Group */}
           {!group.isMyGroup && group.id && (
-            <button
-              className="create-group-btn"
-              onClick={() => handleJoinGroup(group.id)}
-            >
+            <button className="create-group-btn" onClick={() => handleJoinGroup(group.id)}>
               <i className="bi bi-plus-circle"></i>
               Join Group
             </button>
@@ -373,10 +350,7 @@ const GroupList = () => {
                 </div>
               </div>
               {/* Access Details */}
-              <button
-                className="join-group-btn"
-                onClick={() => handleAvailableDetails(groupInfo)}
-              >
+              <button className="join-group-btn" onClick={() => handleAvailableDetails(groupInfo)}>
                 Group Details
               </button>
             </div>
@@ -384,10 +358,7 @@ const GroupList = () => {
 
           {/* Create Group Button */}
           <div className="available-group-card create-group-card">
-            <button
-              className="join-group-btn"
-              onClick={handleCreateGroupForAsset}
-            >
+            <button className="join-group-btn" onClick={handleCreateGroupForAsset}>
               <i className="bi bi-plus-circle"></i>
               Create Group
             </button>
@@ -410,6 +381,12 @@ const DetailCard = ({ icon, label, value }) => (
     </div>
   </div>
 );
+// Detailcard PropTypes
+DetailCard.propTypes = {
+  icon: PropTypes.string.isRequired,
+  label: PropTypes.string.isRequired,
+  value: PropTypes.oneOfType([PropTypes.string, PropTypes.number]).isRequired,
+};
 
 export default GroupList;
 
