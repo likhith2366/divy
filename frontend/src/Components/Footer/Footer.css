@@ -24,22 +24,28 @@
 }
 .footer-links {
   display: flex;
-  align-items: center;
-  justify-content: right;
 }
 
 .footer-link {
-  text-decoration: none;
-  color: #333;
-  font-size: 13px;
-  font-weight: 500;
-  transition: all 0.3s ease;
-  position: relative;
-  margin: 15px;
+    text-decoration: none;
+    color: #333;
+    font-size: 13px;
+    font-weight: 500;
+    transition: all 0.3s ease;
+    position: relative;
+    margin: 17px;
+    width: 68px;
 }
 
 .footer-link:hover {
   color: white;
+}
+
+.logout-btn {
+  background: none;
+  margin: 0 auto;
+  box-shadow: none;
+  text-align: left;
 }
 
 /* Responsive Design */

@@ -128,7 +128,8 @@
 
 /* File Upload */
 .file-upload-container {
-  position: relative;
+  position: absolute;
+  z-index: 2;
 }
 
 /* Submit Button */

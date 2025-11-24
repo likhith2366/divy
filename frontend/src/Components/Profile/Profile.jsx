@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from "react";
 import "./Profile.css";
-import { Link, useNavigate } from "react-router-dom";
+import { Link, useNavigate, useLocation } from "react-router-dom";
 import { useAuthUser } from "../../utils.js";
 import Cookies from "js-cookie";
 import axios from "axios";
@@ -11,6 +11,7 @@ const API_BASE_URL = "http://localhost:8000";
 // Connected to real backend API
 export const Profile = () => {
   const user = useAuthUser();
+  const location = useLocation();
 
   const [activeTab, setActiveTab] = useState("overview");
   const [isLoggedIn, setIsLoggedIn] = useState(false);
@@ -163,6 +164,15 @@ export const Profile = () => {
     initializeProfile();
   }, []);
 
+  useEffect(() => {
+    const params = new URLSearchParams(location.search);
+    const tab = params.get("tab");
+
+    if (tab) {
+      setActiveTab(tab);
+    }
+  }, [location.search]);
+
   return (
     <div className="profile-layout">
       <div className="profile-container">
@@ -220,10 +230,10 @@ export const Profile = () => {
               📊 Overview
             </button>
             <button
-              onClick={() => setActiveTab("investments")}
-              className={`nav-button ${activeTab === "investments" ? "active" : ""}`}
+              onClick={() => setActiveTab("groups")}
+              className={`nav-button ${activeTab === "groups" ? "active" : ""}`}
             >
-              💼 My Investments
+              💼 My Groups
             </button>
             <button
               onClick={() => setActiveTab("transactions")}
@@ -336,12 +346,12 @@ export const Profile = () => {
             </div>
           )}
 
-          {activeTab === "investments" && (
+          {activeTab === "groups" && (
             <div>
-              <h1 className="page-title">My Investments</h1>
+              <h1 className="page-title">My Groups</h1>
               {portfolio.length === 0 ? (
                 <div className="empty-state">
-                  <p>You haven't invested in any assets yet.</p>
+                  <p>You haven't joined any groups yet.</p>
                   <p>Start investing to build your portfolio!</p>
                 </div>
               ) : (

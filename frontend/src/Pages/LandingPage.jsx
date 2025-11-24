@@ -7,15 +7,16 @@ import Cta from "../Components/LandingPage/Cta";
 import Faq from "../Components/LandingPage/Faq";
 import "./LandingPage.css";
 
+
 // Login Form Component
-const LandingPage = () => {
+const LandingPage = ({ isLoggedIn }) => {
   return (
     <div className="landing-page">
       <HeroSection />
       <Features />
       <FeaturedList />
       <Testimonials />
-      <Cta />
+      {!isLoggedIn && <Cta />}
       <Faq />
     </div>
   );

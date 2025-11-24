@@ -45,9 +45,20 @@ const Nav = ({ isLoggedIn, setIsLoggedIn }) => {
         <div className="nav-links">
           {/* Home/Profile */}
           {isLoggedIn ? (
-            <Link to="/profile" className="nav-link">
-              Profile
-            </Link>
+            <div className="nav-dropdown">
+              <Link to="/profile" className="nav-link nav-dropdown-trigger">
+                Profile ▾
+              </Link>
+              <div className="nav-dropdown-menu">
+                <Link to="/profile?tab=overview" className="dropdown-item">My Profile</Link>
+                <Link to="/profile?tab=groups" className="dropdown-item">My Groups</Link>
+                <Link to="/profile?tab=transactions" className="dropdown-item">Transactions</Link>
+                <Link to="/profile?tab=wallet" className="dropdown-item">Wallet</Link>
+              <button onClick={handleLogout} className="dropdown-item nav-logout-btn">
+                Logout
+              </button>
+              </div>
+            </div>
           ) : (
             <Link to="/landingpage" className="nav-link">
               Home
@@ -57,6 +68,11 @@ const Nav = ({ isLoggedIn, setIsLoggedIn }) => {
           {/* Listings - always visible */}
           <Link to="/listings" className="nav-link">
             Listings
+          </Link>
+
+          {/* Listings - always visible */}
+          <Link to="/grouplist" className="nav-link">
+            Groups
           </Link>
 
           {/* Create Listing - only when logged in */}

@@ -9,7 +9,7 @@ import AssetForm from "./Components/AssetForm/AssetForm";
 import AssetCreation from "./Components/AssetCreation/AssetCreation";
 import Listings from "./Components/Listings/Listings";
 import AssetDescription from "./Components/AssetDescription/AssetDescription";
-// import GroupList from "./Components/GroupList/GroupList";
+import GroupList from "./Components/GroupList/GroupList";
 import LandingPage from "./Pages/LandingPage";
 import React, { useState, useEffect } from "react";
 import Cookies from "js-cookie";
@@ -57,7 +57,7 @@ function App() {
             />
             <Route path="/loginform" element={<LoginForm onLogin={handleLogin} />} />
             <Route path="/register" element={<Register />} />
-            <Route path="/landingpage" element={<LandingPage />} />
+            <Route path="/landingpage" element={<LandingPage isLoggedIn={isLoggedIn} />} />
 
             {/* Protected routes */}
             <Route
@@ -94,20 +94,20 @@ function App() {
                 </ProtectedRoute>
               }
             />
-            {/* <Route
+            <Route
               path="/grouplist"
               element={
                 <ProtectedRoute isLoggedIn={isLoggedIn}>
                   <GroupList />
                 </ProtectedRoute>
               }
-            /> */}
+            />
 
             {/* Catch-all */}
             <Route path="/landingpage" element={<Navigate to="/landingpage" replace />} />
           </Routes>
         </main>
-        <Footer />
+        <Footer isLoggedIn={isLoggedIn} setIsLoggedIn={setIsLoggedIn} />
       </div>
     </Router>
   );
