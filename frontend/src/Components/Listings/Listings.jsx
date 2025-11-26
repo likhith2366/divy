@@ -125,7 +125,7 @@ const Listings = () => {
           </p>
         </div>
       ) : (
-        <div className="assets-grid">
+        <div className="assets-grid" data-count={filteredAssets.length}>
           {filteredAssets.map((asset) => (
             <div key={asset.id} className="asset-card">
               {/* Asset Image Placeholder */}
@@ -148,15 +148,38 @@ const Listings = () => {
                 <p className="asset-address">{asset.address}</p>
                 <p className="asset-description">{asset.description}</p>
 
+                {/* Property Details */}
+                {asset.property_details && (
+                  <div className="property-details">
+                    <div className="property-specs">
+                      {asset.property_details.bedrooms && (
+                        <span className="spec-item">
+                          🏠 {asset.property_details.bedrooms} BR
+                        </span>
+                      )}
+                      {asset.property_details.bathrooms && (
+                        <span className="spec-item">
+                          🛁 {asset.property_details.bathrooms} BA
+                        </span>
+                      )}
+                      {asset.property_details.square_footage && (
+                        <span className="spec-item">
+                          📐 {asset.property_details.square_footage.toLocaleString()} sq ft
+                        </span>
+                      )}
+                    </div>
+                  </div>
+                )}
+
                 {/* Asset Stats */}
                 <div className="asset-stats">
                   <div className="stat-item">
                     <span className="stat-label">Total Value</span>
-                    <span className="stat-value">${asset.total_price}</span>
+                    <span className="stat-value">${asset.total_price?.toLocaleString()}</span>
                   </div>
                   <div className="stat-item">
                     <span className="stat-label">Price per Share</span>
-                    <span className="stat-value">${asset.price_per_share}</span>
+                    <span className="stat-value">${asset.price_per_share?.toLocaleString()}</span>
                   </div>
                   <div className="stat-item">
                     <span className="stat-label">Available Shares</span>

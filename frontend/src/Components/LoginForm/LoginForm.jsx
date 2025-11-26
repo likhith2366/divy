@@ -44,6 +44,22 @@ const LoginForm = ({ onLogin }) => {
           sameSite: "strict", // prevents CSRF
         });
 
+        // Store user_id and username for chat and other features
+        if (response.data.user_id) {
+          Cookies.set("user_id", response.data.user_id.toString(), {
+            expires: 1,
+            secure: true,
+            sameSite: "strict",
+          });
+        }
+        if (response.data.username) {
+          Cookies.set("username", response.data.username, {
+            expires: 1,
+            secure: true,
+            sameSite: "strict",
+          });
+        }
+
         onLogin();
         navigate("/profile");
       }

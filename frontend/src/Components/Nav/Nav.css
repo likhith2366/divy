@@ -6,7 +6,67 @@
   padding: 16px 40px;
   position: sticky;
   top: 0;
-  z-index: 2;
+  z-index: 1000;
+  transition: all 0.3s ease;
+}
+
+/* Dark Theme Nav (for landing page) */
+.nav.nav-dark {
+  background: rgba(10, 10, 15, 0.95);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: none;
+}
+
+.nav.nav-dark .nav-link {
+  color: #a0a0b0;
+}
+
+.nav.nav-dark .nav-link:hover {
+  color: #00f5d4;
+}
+
+.nav.nav-dark .nav-link::after {
+  background: linear-gradient(135deg, #00f5d4 0%, #7b61ff 100%);
+}
+
+.nav.nav-dark .nav-dropdown-trigger {
+  color: #a0a0b0;
+}
+
+.nav.nav-dark .nav-dropdown-menu {
+  background: #1a1a25;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.nav.nav-dark .dropdown-item {
+  color: #a0a0b0;
+}
+
+.nav.nav-dark .dropdown-item:hover {
+  background: rgba(0, 245, 212, 0.1);
+  color: #00f5d4;
+}
+
+.nav.nav-dark .nav-btn-login {
+  background: linear-gradient(135deg, #00f5d4 0%, #00bbf9 50%, #7b61ff 100%);
+  color: #0a0a0f;
+}
+
+.nav.nav-dark .nav-btn-register {
+  background: transparent;
+  color: #00f5d4;
+  border-color: #00f5d4;
+}
+
+.nav.nav-dark .nav-btn-register:hover {
+  background: rgba(0, 245, 212, 0.1);
+  color: #00f5d4;
+}
+
+.nav.nav-dark .nav-btn-logout {
+  background: linear-gradient(135deg, #00f5d4 0%, #7b61ff 100%);
+  color: #0a0a0f;
 }
 
 .nav-container {
@@ -146,6 +206,27 @@
 .nav-btn-logout:hover {
   transform: translateY(-2px);
   box-shadow: 0 4px 12px rgba(43, 120, 162, 0.3);
+}
+
+.nav-btn-register {
+  padding: 10px 24px;
+  margin: 15px 0 15px 0;
+  border-radius: 10px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-decoration: none;
+  display: inline-block;
+  background: transparent;
+  color: rgb(43, 120, 162);
+  border: 2px solid rgb(43, 120, 162);
+}
+
+.nav-btn-register:hover {
+  background: rgb(43, 120, 162);
+  color: white;
+  transform: translateY(-2px);
 }
 
 /* Responsive Design */

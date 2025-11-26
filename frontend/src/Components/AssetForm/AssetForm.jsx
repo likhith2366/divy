@@ -71,8 +71,8 @@ const AssetForm = () => {
       setResponseMessage("Data submitted successfully!");
       const newAsset = response.data;
       if (newAsset?.id) {
-        navigate(`/assetdescription/${newAsset.id}`, {
-          state: { asset: newAsset },
+        navigate('/properties', {
+          state: { message: 'Property listed successfully!' },
         });
       }
       // console.log(response.data); // Log the response from Django

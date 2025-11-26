@@ -41,6 +41,9 @@ class Asset(models.Model):
         max_length=20, choices=ASSET_STATUS_CHOICES, default="PENDING"
     )
 
+    # Property details (JSON field for flexible property information)
+    property_details = models.JSONField(blank=True, null=True, default=dict)
+
     # Images and documents
     property_image = models.CharField(
         max_length=500, blank=True, null=True
@@ -76,10 +79,87 @@ class Asset(models.Model):
             "shares_sold": self.shares_sold,
             "completion_percentage": self.completion_percentage,
             "status": self.status,
+            "property_details": self.property_details,
             "created_by": self.created_by.username,
+            "created_by_username": self.created_by.username,
             "created_at": self.created_at,
             "updated_at": self.updated_at,
         }
+
+
+class InvestmentGroup(models.Model):
+    GROUP_STATUS_CHOICES = [
+        ("ACTIVE", "Active"),
+        ("FUNDED", "Funded"),
+        ("CLOSED", "Closed"),
+        ("CANCELLED", "Cancelled"),
+    ]
+
+    id = models.AutoField(primary_key=True)
+    title = models.CharField(max_length=200)
+    description = models.TextField()
+
+    # Associated property
+    property = models.ForeignKey('Asset', on_delete=models.CASCADE, related_name="investment_groups")
+
+    # Group creator and financial details
+    creator = models.ForeignKey(User, on_delete=models.CASCADE, related_name="created_groups")
+    total_amount = models.DecimalField(max_digits=15, decimal_places=2)  # Property total value
+    creator_shares = models.IntegerField()  # How many shares creator is taking
+    total_shares_needed = models.IntegerField()  # Total shares needed to buy property
+    shares_filled = models.IntegerField(default=0)  # How many shares have been committed
+    price_per_share = models.DecimalField(max_digits=10, decimal_places=2)
+
+    # Status and dates
+    status = models.CharField(max_length=20, choices=GROUP_STATUS_CHOICES, default="ACTIVE")
+    created_at = models.DateTimeField(auto_now_add=True)
+    updated_at = models.DateTimeField(auto_now=True)
+
+    def __str__(self):
+        return self.title
+
+    def shares_remaining(self):
+        return self.total_shares_needed - self.shares_filled
+
+    def funding_percentage(self):
+        if self.total_shares_needed == 0:
+            return 0
+        return (self.shares_filled / self.total_shares_needed) * 100
+
+
+class GroupMember(models.Model):
+    MEMBER_STATUS_CHOICES = [
+        ("PENDING_PAYMENT", "Pending Payment"),
+        ("ACTIVE", "Active"),
+        ("INACTIVE", "Inactive"),
+    ]
+
+    id = models.AutoField(primary_key=True)
+    group = models.ForeignKey('InvestmentGroup', on_delete=models.CASCADE, related_name="members")
+    user = models.ForeignKey(User, on_delete=models.CASCADE, related_name="group_memberships")
+    shares_committed = models.IntegerField()
+    amount_paid = models.DecimalField(max_digits=15, decimal_places=2, default=0.00)
+    status = models.CharField(max_length=20, choices=MEMBER_STATUS_CHOICES, default="PENDING_PAYMENT")
+    joined_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        unique_together = [('group', 'user')]  # One user can join only one group per property
+
+    def __str__(self):
+        return f"{self.user.username} in {self.group.title}"
+
+
+class GroupMessage(models.Model):
+    id = models.AutoField(primary_key=True)
+    group = models.ForeignKey('InvestmentGroup', on_delete=models.CASCADE, related_name="messages")
+    sender = models.ForeignKey(User, on_delete=models.CASCADE, related_name="sent_messages")
+    message = models.TextField()
+    sent_at = models.DateTimeField(auto_now_add=True)
+    is_deleted_for_everyone = models.BooleanField(default=False)
+    deleted_for_users = models.ManyToManyField(User, blank=True, related_name="hidden_messages")
+
+    def __str__(self):
+        return f"{self.sender.username}: {self.message[:50]}"
 
 
 class Wallet(models.Model):
@@ -156,6 +236,7 @@ class Transaction(models.Model):
         ("ASSET_PURCHASE", "Asset Purchase"),
         ("ASSET_SALE", "Asset Sale"),
         ("TRANSFER", "Transfer"),
+        ("GROUP_INVESTMENT", "Group Investment"),
     ]
 
     TRANSACTION_STATUS_CHOICES = [
@@ -186,6 +267,15 @@ class Transaction(models.Model):
     shares_quantity = models.IntegerField(
         null=True, blank=True
     )  # For asset transactions
+
+    # Optional: related group for group investment transactions
+    investment_group = models.ForeignKey(
+        'InvestmentGroup',
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True,
+        related_name="transactions",
+    )
 
     # Additional details
     description = models.TextField(blank=True, null=True)

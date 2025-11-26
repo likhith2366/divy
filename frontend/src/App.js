@@ -8,16 +8,25 @@ import Profile from "./Components/Profile/Profile";
 import AssetForm from "./Components/AssetForm/AssetForm";
 import AssetCreation from "./Components/AssetCreation/AssetCreation";
 import Listings from "./Components/Listings/Listings";
+import PropertyListings from "./Components/PropertyListings";
+import PropertyListingForm from "./Components/PropertyListingForm";
 import AssetDescription from "./Components/AssetDescription/AssetDescription";
+import GroupsPage from "./Components/GroupsPage/GroupsPage";
 import GroupList from "./Components/GroupList/GroupList";
+import MyGroupsPage from "./Components/MyGroupsPage/MyGroupsPage";
 import LandingPage from "./Pages/LandingPage";
 import React, { useState, useEffect } from "react";
 import Cookies from "js-cookie";
 import "./App.css";
 
-// redirects unauthenticated users to "/landing"
-const ProtectedRoute = ({ isLoggedIn, children }) =>
-  isLoggedIn ? children : <Navigate to="/landingpage" replace />;
+// redirects unauthenticated users to login page with message
+const ProtectedRoute = ({ isLoggedIn, children }) => {
+  if (!isLoggedIn) {
+    // Redirect to login form - they need to log in to access this page
+    return <Navigate to="/loginform" replace state={{ message: "Please log in to access this page" }} />;
+  }
+  return children;
+};
 
 ProtectedRoute.propTypes = {
   isLoggedIn: PropTypes.bool.isRequired,
@@ -85,8 +94,16 @@ function App() {
               }
             />
             <Route path="/listings" element={<Listings />} />
+            <Route path="/properties" element={<PropertyListings />} />
             <Route
-              // Connect trhough Asset's ID
+              path="/list-property"
+              element={
+                <ProtectedRoute isLoggedIn={isLoggedIn}>
+                  <PropertyListingForm />
+                </ProtectedRoute>
+              }
+            />
+            <Route
               path="/assetdescription/:id"
               element={
                 <ProtectedRoute isLoggedIn={isLoggedIn}>
@@ -95,10 +112,26 @@ function App() {
               }
             />
             <Route
+              path="/groups/:propertyId"
+              element={
+                <ProtectedRoute isLoggedIn={isLoggedIn}>
+                  <GroupsPage />
+                </ProtectedRoute>
+              }
+            />
+            <Route
               path="/grouplist"
               element={
                 <ProtectedRoute isLoggedIn={isLoggedIn}>
                   <GroupList />
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="/my-groups"
+              element={
+                <ProtectedRoute isLoggedIn={isLoggedIn}>
+                  <MyGroupsPage />
                 </ProtectedRoute>
               }
             />

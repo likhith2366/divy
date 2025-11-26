@@ -22,6 +22,16 @@ const AssetCreation = () => {
     address: "",
     price: "",
     sharesAvailable: "",
+    // House-specific fields
+    propertyType: "",
+    bedrooms: "",
+    bathrooms: "",
+    squareFootage: "",
+    yearBuilt: "",
+    lotSize: "",
+    parkingSpaces: "",
+    propertyFeatures: [],
+    amenities: [],
     propertyImage: null,
     titleDocument: null,
   });
@@ -32,7 +42,26 @@ const AssetCreation = () => {
 
   // Updating of form
   const handleChange = (e) => {
-    setForm({ ...form, [e.target.name]: e.target.value });
+    const { name, value, type, checked } = e.target;
+    if (type === 'checkbox') {
+      if (name === 'propertyFeatures') {
+        setForm(prev => ({
+          ...prev,
+          propertyFeatures: checked
+            ? [...prev.propertyFeatures, value]
+            : prev.propertyFeatures.filter(feature => feature !== value)
+        }));
+      } else if (name === 'amenities') {
+        setForm(prev => ({
+          ...prev,
+          amenities: checked
+            ? [...prev.amenities, value]
+            : prev.amenities.filter(amenity => amenity !== value)
+        }));
+      }
+    } else {
+      setForm({ ...form, [name]: value });
+    }
   };
 
   // // Image Upload
@@ -81,6 +110,18 @@ const AssetCreation = () => {
         asset_type: "REAL_ESTATE", // Default to real estate
         total_price: parseFloat(form.price),
         total_shares: parseInt(form.sharesAvailable),
+        // House-specific data
+        property_details: {
+          property_type: form.propertyType,
+          bedrooms: parseInt(form.bedrooms),
+          bathrooms: parseFloat(form.bathrooms),
+          square_footage: parseInt(form.squareFootage),
+          year_built: parseInt(form.yearBuilt),
+          lot_size: form.lotSize,
+          parking_spaces: parseInt(form.parkingSpaces),
+          property_features: form.propertyFeatures,
+          amenities: form.amenities,
+        }
       };
 
       const response = await axios.post(
@@ -106,6 +147,15 @@ const AssetCreation = () => {
           address: "",
           price: "",
           sharesAvailable: "",
+          propertyType: "",
+          bedrooms: "",
+          bathrooms: "",
+          squareFootage: "",
+          yearBuilt: "",
+          lotSize: "",
+          parkingSpaces: "",
+          propertyFeatures: [],
+          amenities: [],
           propertyImage: null,
           titleDocument: null,
         });
@@ -147,117 +197,289 @@ const AssetCreation = () => {
 
         {/* Creation Form */}
         <form onSubmit={handleSubmit} className="create-asset-form">
-          <div className="form-columns">
-            {/* Left Column Fields */}
-            <div className="form-column">
-              {/* Title */}
-              <div className="input-create">
-                <label htmlFor="title" className="form-label">
-                  Asset Title <span className="required">*</span>
-                </label>
-                <input
-                  name="title"
-                  type="text"
-                  id="title"
-                  placeholder="e.g., Luxury Downtown Apartment"
-                  value={form.title}
-                  onChange={handleChange}
-                  className="create-field"
-                  required
-                />
-              </div>
-
-              {/* Address */}
-              <div className="input-create">
-                <label htmlFor="address" className="form-label">
-                  Address <span className="required">*</span>
-                </label>
-                <input
-                  name="address"
-                  type="text"
-                  id="address"
-                  placeholder="123 Main Street, City, State, ZIP"
-                  value={form.address}
-                  onChange={handleChange}
-                  className="create-field"
-                  required
-                />
-              </div>
-
-              {/* Price */}
-              <div className="input-create">
-                <label htmlFor="price" className="form-label">
-                  Total Price <span className="required">*</span>
-                </label>
-                <div className="input-with-icon">
-                  <span className="input-icon">$</span>
+          {/* Basic Information Section */}
+          <div className="form-section">
+            <h3 className="section-title">Basic Information</h3>
+            <div className="form-columns">
+              <div className="form-column">
+                <div className="input-create">
+                  <label htmlFor="title" className="form-label">
+                    Property Title <span className="required">*</span>
+                  </label>
                   <input
-                    name="price"
-                    type="number"
-                    id="price"
-                    placeholder="50000"
-                    value={form.price}
+                    name="title"
+                    type="text"
+                    id="title"
+                    placeholder="e.g., Modern 3BR Downtown Condo"
+                    value={form.title}
                     onChange={handleChange}
-                    className="create-field with-icon"
+                    className="create-field"
+                    required
+                  />
+                </div>
+
+                <div className="input-create">
+                  <label htmlFor="propertyType" className="form-label">
+                    Property Type <span className="required">*</span>
+                  </label>
+                  <select
+                    name="propertyType"
+                    id="propertyType"
+                    value={form.propertyType}
+                    onChange={handleChange}
+                    className="create-field"
+                    required
+                  >
+                    <option value="">Select Property Type</option>
+                    <option value="HOUSE">House</option>
+                    <option value="CONDO">Condo</option>
+                    <option value="TOWNHOUSE">Townhouse</option>
+                    <option value="APARTMENT">Apartment</option>
+                    <option value="LAND">Land</option>
+                    <option value="COMMERCIAL">Commercial</option>
+                  </select>
+                </div>
+
+                <div className="input-create">
+                  <label htmlFor="address" className="form-label">
+                    Address <span className="required">*</span>
+                  </label>
+                  <input
+                    name="address"
+                    type="text"
+                    id="address"
+                    placeholder="123 Main Street, City, State, ZIP"
+                    value={form.address}
+                    onChange={handleChange}
+                    className="create-field"
+                    required
+                  />
+                </div>
+              </div>
+
+              <div className="form-column">
+                <div className="input-create">
+                  <label htmlFor="price" className="form-label">
+                    Total Price <span className="required">*</span>
+                  </label>
+                  <div className="input-with-icon">
+                    <span className="input-icon">$</span>
+                    <input
+                      name="price"
+                      type="number"
+                      id="price"
+                      placeholder="500000"
+                      value={form.price}
+                      onChange={handleChange}
+                      className="create-field with-icon"
+                      required
+                    />
+                  </div>
+                </div>
+
+                <div className="input-create">
+                  <label htmlFor="sharesAvailable" className="form-label">
+                    Total Shares <span className="required">*</span>
+                  </label>
+                  <input
+                    name="sharesAvailable"
+                    type="number"
+                    id="sharesAvailable"
+                    placeholder="1000"
+                    value={form.sharesAvailable}
+                    onChange={handleChange}
+                    className="create-field"
+                    required
+                  />
+                </div>
+
+                <div className="input-create">
+                  <label htmlFor="description" className="form-label">
+                    Description <span className="required">*</span>
+                  </label>
+                  <textarea
+                    name="description"
+                    id="description"
+                    placeholder="Describe the property, neighborhood, and investment potential..."
+                    value={form.description}
+                    onChange={handleChange}
+                    className="form-textarea"
+                    rows="3"
                     required
                   />
                 </div>
               </div>
             </div>
+          </div>
 
-            {/* Right Column Fields */}
-            <div className="form-column">
-              {/* Description */}
-              <div className="input-create">
-                <label htmlFor="description" className="form-label">
-                  Description <span className="required">*</span>
-                </label>
-                <textarea
-                  name="description"
-                  id="description"
-                  placeholder="Provide a detailed description..."
-                  value={form.description}
-                  onChange={handleChange}
-                  className="form-textarea"
-                  rows="3"
-                  required
-                />
+          {/* Property Details Section */}
+          <div className="form-section">
+            <h3 className="section-title">Property Details</h3>
+            <div className="form-columns">
+              <div className="form-column">
+                <div className="input-create">
+                  <label htmlFor="bedrooms" className="form-label">
+                    Bedrooms
+                  </label>
+                  <input
+                    name="bedrooms"
+                    type="number"
+                    id="bedrooms"
+                    placeholder="3"
+                    value={form.bedrooms}
+                    onChange={handleChange}
+                    className="create-field"
+                  />
+                </div>
+
+                <div className="input-create">
+                  <label htmlFor="bathrooms" className="form-label">
+                    Bathrooms
+                  </label>
+                  <input
+                    name="bathrooms"
+                    type="number"
+                    step="0.5"
+                    id="bathrooms"
+                    placeholder="2.5"
+                    value={form.bathrooms}
+                    onChange={handleChange}
+                    className="create-field"
+                  />
+                </div>
+
+                <div className="input-create">
+                  <label htmlFor="squareFootage" className="form-label">
+                    Square Footage
+                  </label>
+                  <input
+                    name="squareFootage"
+                    type="number"
+                    id="squareFootage"
+                    placeholder="2000"
+                    value={form.squareFootage}
+                    onChange={handleChange}
+                    className="create-field"
+                  />
+                </div>
               </div>
 
-              {/* Shares Available */}
-              <div className="input-create">
-                <label htmlFor="sharesAvailable" className="form-label">
-                  Shares Available <span className="required">*</span>
-                </label>
-                <input
-                  name="sharesAvailable"
-                  type="number"
-                  id="sharesAvailable"
-                  placeholder="100"
-                  value={form.sharesAvailable}
-                  onChange={handleChange}
-                  className="create-field"
-                  required
-                />
+              <div className="form-column">
+                <div className="input-create">
+                  <label htmlFor="yearBuilt" className="form-label">
+                    Year Built
+                  </label>
+                  <input
+                    name="yearBuilt"
+                    type="number"
+                    id="yearBuilt"
+                    placeholder="2020"
+                    value={form.yearBuilt}
+                    onChange={handleChange}
+                    className="create-field"
+                  />
+                </div>
+
+                <div className="input-create">
+                  <label htmlFor="lotSize" className="form-label">
+                    Lot Size
+                  </label>
+                  <input
+                    name="lotSize"
+                    type="text"
+                    id="lotSize"
+                    placeholder="0.25 acres"
+                    value={form.lotSize}
+                    onChange={handleChange}
+                    className="create-field"
+                  />
+                </div>
+
+                <div className="input-create">
+                  <label htmlFor="parkingSpaces" className="form-label">
+                    Parking Spaces
+                  </label>
+                  <input
+                    name="parkingSpaces"
+                    type="number"
+                    id="parkingSpaces"
+                    placeholder="2"
+                    value={form.parkingSpaces}
+                    onChange={handleChange}
+                    className="create-field"
+                  />
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* Property Features Section */}
+          <div className="form-section">
+            <h3 className="section-title">Property Features</h3>
+            <div className="checkbox-grid">
+              <h4>Interior Features</h4>
+              <div className="checkbox-group">
+                {[
+                  'Hardwood Floors', 'Tile Floors', 'Carpet', 'Fireplace',
+                  'Walk-in Closet', 'Laundry Room', 'Dishwasher', 'Microwave',
+                  'Stainless Steel Appliances', 'Granite Countertops', 'Updated Kitchen',
+                  'Master Suite', 'Vaulted Ceilings', 'Crown Molding'
+                ].map(feature => (
+                  <label key={feature} className="checkbox-label">
+                    <input
+                      type="checkbox"
+                      name="propertyFeatures"
+                      value={feature}
+                      checked={form.propertyFeatures.includes(feature)}
+                      onChange={handleChange}
+                    />
+                    <span className="checkmark"></span>
+                    {feature}
+                  </label>
+                ))}
               </div>
 
-              {/* Property Image Upload
-                            <div className="input-create">
-                                <label htmlFor="propertyImage" className="form-label">
-                                    Property Image <span className="required">*</span>
-                                </label>
-                                <div className="file-upload-container">
-                                    <input
-                                        name="propertyImage"
-                                        type="file"
-                                        id="propertyImage"
-                                        onChange={handleImageUpload}
-                                        accept=".jpg,.jpeg,.png,.pdf"
-                                        className="file-input"
-                                        required
-                                    />
-                                </div>
-                            </div> */}
+              <h4>Exterior Features</h4>
+              <div className="checkbox-group">
+                {[
+                  'Garage', 'Carport', 'Driveway', 'Deck', 'Patio', 'Balcony',
+                  'Swimming Pool', 'Hot Tub', 'Garden', 'Landscaping', 'Fence',
+                  'Shed', 'Workshop', 'Greenhouse'
+                ].map(feature => (
+                  <label key={feature} className="checkbox-label">
+                    <input
+                      type="checkbox"
+                      name="propertyFeatures"
+                      value={feature}
+                      checked={form.propertyFeatures.includes(feature)}
+                      onChange={handleChange}
+                    />
+                    <span className="checkmark"></span>
+                    {feature}
+                  </label>
+                ))}
+              </div>
+
+              <h4>Amenities</h4>
+              <div className="checkbox-group">
+                {[
+                  'Gym/Fitness Center', 'Community Pool', 'Tennis Court', 'Playground',
+                  'Clubhouse', 'Security System', 'Elevator', 'Concierge', 'Doorman',
+                  'Valet Parking', 'Business Center', 'Rooftop Terrace', 'BBQ Area'
+                ].map(amenity => (
+                  <label key={amenity} className="checkbox-label">
+                    <input
+                      type="checkbox"
+                      name="amenities"
+                      value={amenity}
+                      checked={form.amenities.includes(amenity)}
+                      onChange={handleChange}
+                    />
+                    <span className="checkmark"></span>
+                    {amenity}
+                  </label>
+                ))}
+              </div>
             </div>
           </div>
 

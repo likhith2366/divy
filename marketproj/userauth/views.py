@@ -33,6 +33,8 @@ def login(request):
             {
                 "message": "Login successful",
                 "token": token,
+                "user_id": user.id,
+                "username": user.username,
             },
             status=status.HTTP_200_OK,
         )

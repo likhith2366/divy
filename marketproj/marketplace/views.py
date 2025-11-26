@@ -2,15 +2,20 @@ from rest_framework import status
 from rest_framework.response import Response
 from rest_framework.decorators import api_view
 from django.db import transaction
+
 from django.utils import timezone
 from decimal import Decimal
 
-from .models import Asset, Wallet, AssetOwnership, Transaction
+from .models import Asset, Wallet, AssetOwnership, Transaction, InvestmentGroup, GroupMember, GroupMessage
 from .utils import (
     AssetSerializer,
     WalletSerializer,
     AssetOwnershipSerializer,
     TransactionSerializer,
+    InvestmentGroupSerializer,
+    GroupMemberSerializer,
+    GroupMessageSerializer,
+    GroupCreationSerializer,
 )
 from users.models import User
 from userauth.jwtutils import jwt_required, get_user_from_request
@@ -465,3 +470,399 @@ def approve_asset(request, asset_id):
 
     except Asset.DoesNotExist:
         return Response({"error": "Asset not found"}, status=status.HTTP_404_NOT_FOUND)
+
+
+# ============ GROUP ENDPOINTS ============
+
+@api_view(["POST"])
+@jwt_required
+def create_group(request):
+    """Create a new investment group"""
+    user = request.user  # JWT decorator already authenticated and set request.user
+    if not user:
+        return Response(
+            {"error": "Invalid authentication"}, status=status.HTTP_401_UNAUTHORIZED
+        )
+
+    try:
+        with transaction.atomic():
+            property_id = request.data.get("property_id")
+            property_obj = Asset.objects.get(id=property_id)
+
+            shares_to_take_str = request.data.get("shares_to_take", "0")
+            shares_to_take = int(float(shares_to_take_str)) if shares_to_take_str else 0
+
+            # Validate shares
+            if shares_to_take <= 0:
+                return Response({"error": "You must take at least 1 share"}, status=status.HTTP_400_BAD_REQUEST)
+
+            if shares_to_take >= property_obj.total_shares:
+                return Response({"error": "You cannot take all available shares"}, status=status.HTTP_400_BAD_REQUEST)
+
+            # Create the group
+            group = InvestmentGroup.objects.create(
+                title=request.data.get("title"),
+                description=request.data.get("description"),
+                property=property_obj,
+                creator=user,
+                total_amount=property_obj.total_price,
+                creator_shares=shares_to_take,
+                total_shares_needed=property_obj.total_shares,
+                shares_filled=shares_to_take,
+                price_per_share=property_obj.price_per_share,
+            )
+
+            # Calculate investment amount
+            investment_amount = Decimal(shares_to_take) * property_obj.price_per_share
+
+            # Create pending transaction for group investment
+            pending_transaction = Transaction.objects.create(
+                user=user,
+                transaction_type="GROUP_INVESTMENT",
+                amount=investment_amount,
+                status="PENDING",
+                investment_group=group,
+                shares_quantity=shares_to_take,
+                description=f"Investment in group '{group.title}' for {shares_to_take} shares",
+                reference_id=f"group_{group.id}_creator"
+            )
+
+            # Add creator as a member with pending payment status
+            GroupMember.objects.create(
+                group=group,
+                user=user,
+                shares_committed=shares_to_take,
+                amount_paid=Decimal(0),  # Not paid yet
+                status="PENDING_PAYMENT"
+            )
+
+        serializer = InvestmentGroupSerializer(group)
+        print(f"Group created successfully: {group.title} with status: {group.status}")
+        return Response(serializer.data, status=status.HTTP_201_CREATED)
+
+    except Asset.DoesNotExist:
+        return Response({"error": "Property not found"}, status=status.HTTP_404_NOT_FOUND)
+    except ValueError as e:
+        print(f"Value error in create_group: {e}")
+        return Response({"error": "Invalid shares value"}, status=status.HTTP_400_BAD_REQUEST)
+    except Exception as e:
+        print(f"Unexpected error in create_group: {e}")
+        import traceback
+        traceback.print_exc()
+        return Response({"error": str(e)}, status=status.HTTP_500_INTERNAL_SERVER_ERROR)
+
+
+@api_view(["GET"])
+@jwt_required
+def get_my_groups(request):
+    """Get user's investment groups"""
+    user = request.user
+
+    groups = InvestmentGroup.objects.filter(
+        members__user=user
+    ).distinct().order_by("-created_at")
+
+    print(f"get_my_groups for user {user.username}: found {len(groups)} groups")
+    for group in groups:
+        members_data = []
+        for member in group.members.all():
+            members_data.append({
+                'user_id': member.user.id,
+                'status': member.status,
+                'username': member.user.username
+            })
+        print(f"Group '{group.title}': members = {members_data}")
+
+    serializer = InvestmentGroupSerializer(groups, many=True)
+    return Response(serializer.data)
+
+
+@api_view(["GET"])
+def get_property_groups(request, property_id):
+    """Get active groups for a specific property"""
+    try:
+        groups = InvestmentGroup.objects.filter(
+            property_id=property_id,
+            status="ACTIVE"
+        ).order_by("-created_at")
+
+        serializer = InvestmentGroupSerializer(groups, many=True)
+        return Response(serializer.data)
+
+    except Exception as e:
+        return Response({"error": str(e)}, status=status.HTTP_500_INTERNAL_SERVER_ERROR)
+
+
+@api_view(["POST"])
+@jwt_required
+def join_group(request, group_id):
+    """Join an investment group"""
+    user = request.user
+
+    try:
+        group = InvestmentGroup.objects.get(id=group_id)
+
+        shares_to_commit = min(10, group.shares_remaining())
+        investment_amount = Decimal(shares_to_commit) * group.price_per_share
+
+        # Create pending transaction for group investment
+        pending_transaction = Transaction.objects.create(
+            user=user,
+            transaction_type="GROUP_INVESTMENT",
+            amount=investment_amount,
+            status="PENDING",
+            investment_group=group,
+            shares_quantity=shares_to_commit,
+            description=f"Investment in group '{group.title}' for {shares_to_commit} shares",
+            reference_id=f"group_{group.id}_join"
+        )
+
+        member = GroupMember.objects.create(
+            group=group,
+            user=user,
+            shares_committed=shares_to_commit,
+            status="PENDING_PAYMENT"
+        )
+
+        # Don't update shares_filled until payment is approved
+        # group.shares_filled += shares_to_commit
+        # group.save()
+
+        serializer = GroupMemberSerializer(member)
+        return Response(serializer.data, status=status.HTTP_201_CREATED)
+
+    except InvestmentGroup.DoesNotExist:
+        return Response({"error": "Group not found"}, status=status.HTTP_404_NOT_FOUND)
+
+
+@api_view(["GET"])
+@jwt_required
+def get_group_messages(request, group_id):
+    """Get messages for a group"""
+    user = request.user
+
+    try:
+        group = InvestmentGroup.objects.get(id=group_id)
+
+        is_member = GroupMember.objects.filter(
+            group=group,
+            user=user,
+            status="ACTIVE"
+        ).exists()
+
+        if not is_member:
+            return Response(
+                {"error": "Access denied"}, status=status.HTTP_403_FORBIDDEN
+            )
+
+        # Get messages, excluding deleted ones
+        messages = GroupMessage.objects.filter(
+            group=group,
+            is_deleted_for_everyone=False  # Exclude messages deleted for everyone
+        ).exclude(
+            deleted_for_users=user  # Exclude messages deleted for this user
+        ).order_by("sent_at")
+        
+        serializer = GroupMessageSerializer(messages, many=True)
+        
+        # Add is_own field to each message
+        messages_data = serializer.data
+        for msg in messages_data:
+            msg['is_own'] = (msg['sender'] == user.id)
+        
+        return Response(messages_data)
+
+    except InvestmentGroup.DoesNotExist:
+        return Response({"error": "Group not found"}, status=status.HTTP_404_NOT_FOUND)
+
+
+@api_view(["POST"])
+@jwt_required
+def send_group_message(request, group_id):
+    """Send a message to a group"""
+    user = request.user
+
+    try:
+        group = InvestmentGroup.objects.get(id=group_id)
+
+        is_member = GroupMember.objects.filter(
+            group=group,
+            user=user,
+            status="ACTIVE"
+        ).exists()
+
+        if not is_member:
+            return Response(
+                {"error": "Access denied"}, status=status.HTTP_403_FORBIDDEN
+            )
+
+        message = GroupMessage.objects.create(
+            group=group,
+            sender=user,
+            message=request.data.get("message", "").strip()
+        )
+
+        serializer = GroupMessageSerializer(message)
+        return Response(serializer.data, status=status.HTTP_201_CREATED)
+
+    except InvestmentGroup.DoesNotExist:
+        return Response({"error": "Group not found"}, status=status.HTTP_404_NOT_FOUND)
+
+
+@api_view(["DELETE"])
+@jwt_required
+def delete_message(request, group_id, message_id):
+    """Delete a message - for me or for everyone"""
+    user = request.user
+    delete_type = request.query_params.get("type", "me")  # 'me' or 'everyone'
+
+    try:
+        group = InvestmentGroup.objects.get(id=group_id)
+        message = GroupMessage.objects.get(id=message_id, group=group)
+
+        # Check if user is a member
+        is_member = GroupMember.objects.filter(
+            group=group,
+            user=user,
+            status="ACTIVE"
+        ).exists()
+
+        if not is_member:
+            return Response(
+                {"error": "Access denied"}, status=status.HTTP_403_FORBIDDEN
+            )
+
+        if delete_type == "everyone":
+            # Only sender can delete for everyone
+            if message.sender != user:
+                return Response(
+                    {"error": "Only the sender can delete for everyone"},
+                    status=status.HTTP_403_FORBIDDEN
+                )
+            message.is_deleted_for_everyone = True
+            message.save()
+            return Response({"success": True, "message": "Message deleted for everyone"})
+        else:
+            # Delete for me only
+            message.deleted_for_users.add(user)
+            return Response({"success": True, "message": "Message deleted for you"})
+
+    except InvestmentGroup.DoesNotExist:
+        return Response({"error": "Group not found"}, status=status.HTTP_404_NOT_FOUND)
+    except GroupMessage.DoesNotExist:
+        return Response({"error": "Message not found"}, status=status.HTTP_404_NOT_FOUND)
+
+
+@api_view(["POST"])
+@jwt_required
+def clear_chat(request, group_id):
+    """Clear all messages for the current user"""
+    user = request.user
+
+    try:
+        group = InvestmentGroup.objects.get(id=group_id)
+
+        # Check if user is a member
+        is_member = GroupMember.objects.filter(
+            group=group,
+            user=user,
+            status="ACTIVE"
+        ).exists()
+
+        if not is_member:
+            return Response(
+                {"error": "Access denied"}, status=status.HTTP_403_FORBIDDEN
+            )
+
+        # Add all messages to user's hidden messages
+        messages = GroupMessage.objects.filter(group=group)
+        for message in messages:
+            message.deleted_for_users.add(user)
+
+        return Response({"success": True, "message": "Chat cleared for you"})
+
+    except InvestmentGroup.DoesNotExist:
+        return Response({"error": "Group not found"}, status=status.HTTP_404_NOT_FOUND)
+
+
+# ============ TRANSACTION APPROVAL ENDPOINTS ============
+
+@api_view(["POST"])
+@jwt_required
+def approve_transaction(request, transaction_id):
+    """Approve a pending transaction"""
+    user = request.user
+    print(f"Approving transaction {transaction_id} for user {user.username}")
+
+    try:
+        pending_transaction = Transaction.objects.get(id=transaction_id, user=user, status="PENDING")
+        print(f"Found transaction: {pending_transaction}, type: {pending_transaction.transaction_type}")
+
+        with transaction.atomic():
+            if pending_transaction.transaction_type == "GROUP_INVESTMENT" and pending_transaction.investment_group:
+                # Update transaction status
+                pending_transaction.status = "COMPLETED"
+                pending_transaction.completed_at = timezone.now()
+                pending_transaction.save()
+
+                # Update group member status to ACTIVE
+                try:
+                    group_member = GroupMember.objects.get(
+                        group=pending_transaction.investment_group,
+                        user=user,
+                        status="PENDING_PAYMENT"
+                    )
+                    print(f"Found group member: {group_member}, current status: {group_member.status}")
+                    group_member.status = "ACTIVE"
+                    group_member.amount_paid = pending_transaction.amount
+                    group_member.save()
+                    print(f"Updated group member status to: {group_member.status}")
+                except GroupMember.DoesNotExist:
+                    print(f"No PENDING_PAYMENT member found for user {user} in group {pending_transaction.investment_group}")
+                    return Response({"error": "Group membership not found"}, status=status.HTTP_404_NOT_FOUND)
+
+                # Update group's filled shares
+                pending_transaction.investment_group.shares_filled += pending_transaction.shares_quantity
+                pending_transaction.investment_group.save()
+
+                # Check if group is now fully funded
+                if pending_transaction.investment_group.shares_filled >= pending_transaction.investment_group.total_shares_needed:
+                    pending_transaction.investment_group.status = "FUNDED"
+                    pending_transaction.investment_group.save()
+
+            return Response({"success": True, "message": "Transaction approved successfully"})
+
+    except Transaction.DoesNotExist:
+        return Response({"error": "Transaction not found"}, status=status.HTTP_404_NOT_FOUND)
+    except Exception as e:
+        return Response({"error": str(e)}, status=status.HTTP_500_INTERNAL_SERVER_ERROR)
+
+
+@api_view(["POST"])
+@jwt_required
+def decline_transaction(request, transaction_id):
+    """Decline a pending transaction"""
+    user = request.user
+
+    try:
+        pending_transaction = Transaction.objects.get(id=transaction_id, user=user, status="PENDING")
+
+        with transaction.atomic():
+            # Update transaction status
+            pending_transaction.status = "CANCELLED"
+            pending_transaction.save()
+
+            if pending_transaction.transaction_type == "GROUP_INVESTMENT" and pending_transaction.investment_group:
+                # Remove the group member
+                GroupMember.objects.filter(
+                    group=pending_transaction.investment_group,
+                    user=user,
+                    status="PENDING_PAYMENT"
+                ).delete()
+
+        return Response({"success": True, "message": "Transaction declined successfully"})
+
+    except Transaction.DoesNotExist:
+        return Response({"error": "Transaction not found"}, status=status.HTTP_404_NOT_FOUND)
+    except Exception as e:
+        return Response({"error": str(e)}, status=status.HTTP_500_INTERNAL_SERVER_ERROR)

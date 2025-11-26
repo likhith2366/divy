@@ -1,4 +1,4 @@
-import { Link } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 import logo from "../Assets/divy-logo-t.png";
 import PropTypes from "prop-types";
 import Cookies from "js-cookie";
@@ -8,6 +8,11 @@ import "./Footer.css";
 // Footer
 const Footer = ({ isLoggedIn, setIsLoggedIn }) => {
   const navigate = useNavigate();
+  const location = useLocation();
+  
+  // Check if on landing page for dark theme
+  const isLandingPage = location.pathname === '/landingpage' || location.pathname === '/';
+  const isDarkTheme = isLandingPage && !isLoggedIn;
 
   // Prop Types
   Footer.propTypes = {
@@ -18,11 +23,13 @@ const Footer = ({ isLoggedIn, setIsLoggedIn }) => {
   const handleLogout = () => {
     setIsLoggedIn(false);
     Cookies.remove("jwt_token");
+    Cookies.remove("user_id");
+    Cookies.remove("username");
     navigate("/landingpage");
   };
 
   return (
-    <footer className="footer">
+    <footer className={`footer ${isDarkTheme ? 'footer-dark' : ''}`}>
       <div className="footer-container">
         {/* Logo */}
         <Link to="/landingpage">
