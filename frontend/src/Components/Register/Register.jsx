@@ -1,6 +1,6 @@
-import React, { useState } from "react";
+import { useState } from "react";
 import "./Register.css";
-import { Link, useNavigate } from "react-router-dom";
+import { Link } from "react-router-dom";
 // import { registerUser } from "api";
 import axios from "axios";
 
@@ -51,9 +51,13 @@ const Register = () => {
     } catch (error) {
       setResponseMessage("Error submitting data.");
       console.log("Error:", error);
-      alert(
-        "Cannot register. Either invalid information (username, email, and/or phone), or a user with same information could already exist"
-      );
+
+      // Show specific error message from backend
+      const errorMessage =
+        error.response?.data?.error ||
+        "Cannot register. Either invalid information (username, email, and/or phone), or a user with same information could already exist";
+
+      alert(errorMessage);
     }
 
     // on success navigate to dashboard (landing for now)
@@ -169,7 +173,8 @@ const Register = () => {
                         onChange={handleChange}
                     />
                 </div> */}
-
+        {/* Error */}
+        {responseMessage && <p className="error">{responseMessage}</p>}
         {/* Submit  */}
         <button type="submit">Create Account</button>
 

@@ -1,8 +1,10 @@
-import React, { useEffect, useState } from "react";
-import { data, Link } from "react-router-dom";
+import React, { useEffect } from "react";
+import { Link } from "react-router-dom";
 import logo from "../Assets/divy-logo-t.png";
 import "./Nav.css";
 import { useNavigate } from "react-router-dom";
+import PropTypes from "prop-types";
+import { isJwtExpired } from "../../utils";
 import Cookies from "js-cookie";
 import axios from "axios";
 
@@ -10,37 +12,25 @@ import axios from "axios";
 const Nav = ({ isLoggedIn, setIsLoggedIn }) => {
   const navigate = useNavigate();
 
-  // const [responseMessage, setResponseMessage] = useState('');
+  // PropTypes
+  Nav.propTypes = {
+    isLoggedIn: PropTypes.bool.isRequired,
+    setIsLoggedIn: PropTypes.func.isRequired,
+  };
 
   useEffect(() => {
     console.log("navbar useEffect");
 
     let jwt_token = Cookies.get("jwt_token");
 
-    if (jwt_token) {
-      (async () => {
-        // console.log(token)
-
-        // let token = JSON.parse(jwt_token)
-        try {
-          const response = await axios.post("http://localhost:8000/auth/user_info", {
-            jwt_token: jwt_token,
-          });
-
-          if (response.status === 200) {
-            console.log(response.data["message"]);
-          }
-
-          setIsLoggedIn(true);
-        } catch (error) {
-          // setResponseMessage('Error with navbar useEffect and jwt.');
-          console.log("Error:", error);
-          alert("Error with navbar useEffect and jwt.");
-        }
-      })();
-    } else {
-      setIsLoggedIn(false);
-    }
+    (async () => {
+      if (isJwtExpired(jwt_token)) {
+        setIsLoggedIn(false);
+        return;
+      } else {
+        setIsLoggedIn(true);
+      }
+    })();
   }, [isLoggedIn]);
 
   const handleLogout = () => {
@@ -60,9 +50,28 @@ const Nav = ({ isLoggedIn, setIsLoggedIn }) => {
         <div className="nav-links">
           {/* Home/Profile */}
           {isLoggedIn ? (
-            <Link to="/profile" className="nav-link">
-              Profile
-            </Link>
+            <div className="nav-dropdown">
+              <Link to="/profile" className="nav-link nav-dropdown-trigger">
+                Profile ▾
+              </Link>
+              <div className="nav-dropdown-menu">
+                <Link to="/profile?tab=overview" className="dropdown-item">
+                  My Profile
+                </Link>
+                <Link to="/profile?tab=groups" className="dropdown-item">
+                  My Groups
+                </Link>
+                <Link to="/profile?tab=transactions" className="dropdown-item">
+                  Transactions
+                </Link>
+                <Link to="/profile?tab=wallet" className="dropdown-item">
+                  Wallet
+                </Link>
+                <button onClick={handleLogout} className="dropdown-item nav-logout-btn">
+                  Logout
+                </button>
+              </div>
+            </div>
           ) : (
             <Link to="/landingpage" className="nav-link">
               Home
@@ -74,19 +83,27 @@ const Nav = ({ isLoggedIn, setIsLoggedIn }) => {
             Listings
           </Link>
 
-          {/* Create Listing - only when logged in */}
+          {/* Group List - only when logged in */}
           {isLoggedIn && (
-            <Link to="/assetcreation" className="nav-link">
-              Create Listing
-            </Link>
-          )}
-
-          {/* Groups - only when logged in */}
-          {isLoggedIn && (
-            <Link to="/groups" className="nav-link">
+            <Link to="/grouplist" className="nav-link">
               Groups
             </Link>
           )}
+
+          {/* Create Listing - only when logged in */}
+          {isLoggedIn && (
+            <Link to="/assetform" className="nav-link">
+              Create Listing (Elle)
+            </Link>
+          )}
+
+          {/* Create Listing - only when logged in */}
+          {isLoggedIn && (
+            <Link to="/assetcreation" className="nav-link">
+              Create Listing (Srikar)
+            </Link>
+          )}
+
           {/* Auth Button */}
           <div className="nav-auth">
             {isLoggedIn ? (
