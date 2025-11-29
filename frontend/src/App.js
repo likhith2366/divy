@@ -60,9 +60,8 @@ function App() {
           <Routes>
             {/* Public routes */}
             <Route
-              // conditional if logged in vs not
               path="/"
-              element={isLoggedIn ? <Navigate to="/profile" replace /> : <LandingPage />}
+              element={<LandingPage isLoggedIn={isLoggedIn} />}
             />
             <Route path="/loginform" element={<LoginForm onLogin={handleLogin} />} />
             <Route path="/register" element={<Register />} />

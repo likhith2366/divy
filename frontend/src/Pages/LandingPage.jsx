@@ -1,7 +1,10 @@
 import React, { useState, useEffect, useRef } from "react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import PropTypes from "prop-types";
+import axios from "axios";
 import "./LandingPage.css";
+
+const API_BASE_URL = process.env.REACT_APP_API_BASE_URL || "http://localhost:8000";
 
 // Spark effect component
 const SparkEffect = ({ isActive }) => {
@@ -87,8 +90,11 @@ const GridBackground = () => (
 );
 
 const LandingPage = ({ isLoggedIn }) => {
+  const navigate = useNavigate();
   const [activeFeature, setActiveFeature] = useState(null);
   const [mousePosition, setMousePosition] = useState({ x: 0, y: 0 });
+  const [properties, setProperties] = useState([]);
+  const [loadingProperties, setLoadingProperties] = useState(true);
 
   useEffect(() => {
     const handleMouseMove = (e) => {
@@ -97,6 +103,47 @@ const LandingPage = ({ isLoggedIn }) => {
     window.addEventListener('mousemove', handleMouseMove);
     return () => window.removeEventListener('mousemove', handleMouseMove);
   }, []);
+
+  // Fetch properties
+  useEffect(() => {
+    const fetchProperties = async () => {
+      try {
+        setLoadingProperties(true);
+        const response = await axios.get(`${API_BASE_URL}/marketplace/assets/list`);
+        // Get first 3 properties
+        const topProperties = response.data.slice(0, 3);
+        setProperties(topProperties);
+      } catch (error) {
+        console.error("Error fetching properties:", error);
+      } finally {
+        setLoadingProperties(false);
+      }
+    };
+    fetchProperties();
+  }, []);
+
+  const getDefaultImage = (assetId) => {
+    const defaultImages = [
+      'beachfront-temp.jpg',
+      'condo-temp.jpg',
+      'loft-temp.jpg',
+      'temp-img.jpg',
+      'temp-img2.jpg',
+      'temp-img3.jpg',
+      'temp-img4.png',
+      'temp-img5.png'
+    ];
+    const index = assetId % defaultImages.length;
+    return defaultImages[index];
+  };
+
+  const handlePropertyClick = (propertyId) => {
+    if (isLoggedIn) {
+      navigate(`/assetdescription/${propertyId}`);
+    } else {
+      navigate('/loginform');
+    }
+  };
 
   const features = [
     {
@@ -299,6 +346,117 @@ const LandingPage = ({ isLoggedIn }) => {
               <div className="feature-glow" style={{ background: feature.gradient }}></div>
             </div>
           ))}
+        </div>
+      </section>
+
+      {/* Featured Properties Section */}
+      <section className="properties-dark">
+        <div className="section-header-dark">
+          <span className="section-tag">Properties</span>
+          <h2 className="section-title-dark">Featured Investment Opportunities</h2>
+          <p className="section-subtitle-dark">Explore premium real estate available for fractional ownership</p>
+        </div>
+
+        {loadingProperties ? (
+          <div className="properties-loading">
+            <div className="loading-spinner"></div>
+            <p>Loading properties...</p>
+          </div>
+        ) : properties.length > 0 ? (
+          <div className="properties-grid-dark">
+            {properties.map((property) => (
+              <div 
+                key={property.id} 
+                className="property-card-dark"
+                onClick={() => handlePropertyClick(property.id)}
+              >
+                <div className="property-image-container-dark">
+                  <img 
+                    src={`/images/${getDefaultImage(property.id)}`} 
+                    alt={property.title}
+                    className="property-image-dark"
+                    onError={(e) => {
+                      e.target.src = '/images/temp-img.jpg';
+                    }}
+                  />
+                  <div className="property-overlay-dark">
+                    <span className="property-status-dark">{property.status}</span>
+                  </div>
+                </div>
+                
+                <div className="property-content-dark">
+                  <div className="property-header-dark">
+                    <h3 className="property-title-dark">{property.title}</h3>
+                    <span className="property-location-dark">📍 {property.address}</span>
+                  </div>
+                  
+                  <div className="property-stats-dark">
+                    <div className="property-stat-item-dark">
+                      <span className="stat-label-dark">Total Value</span>
+                      <span className="stat-value-dark">${Math.round(property.total_price)?.toLocaleString()}</span>
+                    </div>
+                    <div className="property-stat-item-dark">
+                      <span className="stat-label-dark">Per Share</span>
+                      <span className="stat-value-dark">${Math.round(property.price_per_share)?.toLocaleString()}</span>
+                    </div>
+                    <div className="property-stat-item-dark">
+                      <span className="stat-label-dark">Progress</span>
+                      <span className="stat-value-dark">{Math.round(property.completion_percentage || 0)}%</span>
+                    </div>
+                  </div>
+
+                  <div className="property-progress-dark">
+                    <div className="progress-bar-dark">
+                      <div 
+                        className="progress-fill-dark" 
+                        style={{ width: `${property.completion_percentage || 0}%` }}
+                      ></div>
+                    </div>
+                  </div>
+
+                  <div className="property-actions-dark">
+                    <button 
+                      className="btn-glow primary small"
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        if (isLoggedIn) {
+                          navigate(`/assetdescription/${property.id}`);
+                        } else {
+                          navigate('/loginform');
+                        }
+                      }}
+                    >
+                      <span className="btn-text">View Details</span>
+                    </button>
+                    {isLoggedIn && (
+                      <button 
+                        className="btn-glow secondary small"
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          navigate(`/groups/${property.id}`);
+                        }}
+                      >
+                        <span className="btn-text">Invest Now</span>
+                      </button>
+                    )}
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+        ) : (
+          <div className="properties-empty">
+            <p>No properties available at the moment. Check back soon!</p>
+          </div>
+        )}
+
+        <div className="properties-cta">
+          <Link to="/properties" className="btn-glow secondary">
+            <span className="btn-text">View All Properties</span>
+            <svg className="btn-arrow" width="20" height="20" viewBox="0 0 20 20" fill="none">
+              <path d="M7.5 15L12.5 10L7.5 5" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+            </svg>
+          </Link>
         </div>
       </section>
 
