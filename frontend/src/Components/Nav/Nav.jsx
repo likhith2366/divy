@@ -92,15 +92,8 @@ const Nav = ({ isLoggedIn, setIsLoggedIn }) => {
 
           {/* Create Listing - only when logged in */}
           {isLoggedIn && (
-            <Link to="/assetform" className="nav-link">
-              Create Listing (Elle)
-            </Link>
-          )}
-
-          {/* Create Listing - only when logged in */}
-          {isLoggedIn && (
             <Link to="/assetcreation" className="nav-link">
-              Create Listing (Srikar)
+              Create Listing
             </Link>
           )}
 

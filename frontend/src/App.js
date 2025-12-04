@@ -5,7 +5,6 @@ import Footer from "./Components/Footer/Footer";
 import LoginForm from "./Components/LoginForm/LoginForm";
 import Register from "./Components/Register/Register";
 import Profile from "./Components/Profile/Profile";
-import AssetForm from "./Components/AssetForm/AssetForm";
 import AssetCreation from "./Components/AssetCreation/AssetCreation";
 import Listings from "./Components/Listings/Listings";
 import AssetDescription from "./Components/AssetDescription/AssetDescription";
@@ -65,14 +64,6 @@ function App() {
               element={
                 <ProtectedRoute isLoggedIn={isLoggedIn}>
                   <Profile />
-                </ProtectedRoute>
-              }
-            />
-            <Route
-              path="/assetform"
-              element={
-                <ProtectedRoute isLoggedIn={isLoggedIn}>
-                  <AssetForm />
                 </ProtectedRoute>
               }
             />
