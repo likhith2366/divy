@@ -31,6 +31,10 @@ class Asset(models.Model):
     shares_available = models.IntegerField()
     shares_sold = models.IntegerField(default=0)
 
+    bedrooms = models.IntegerField(default=0)
+    bathrooms = models.IntegerField(default=0)
+    sqft = models.IntegerField(default=0)
+
     # Asset owner/creator
     created_by = models.ForeignKey(
         User, on_delete=models.CASCADE, related_name="created_assets"
@@ -74,6 +78,9 @@ class Asset(models.Model):
             "total_shares": self.total_shares,
             "shares_available": self.shares_available,
             "shares_sold": self.shares_sold,
+            "bedrooms": self.bedrooms,
+            "bathrooms": self.bathrooms,
+            "sqft": self.sqft,
             "completion_percentage": self.completion_percentage,
             "status": self.status,
             "created_by": self.created_by.username,

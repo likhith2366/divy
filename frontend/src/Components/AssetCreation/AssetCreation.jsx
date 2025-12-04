@@ -22,6 +22,9 @@ const AssetCreation = () => {
     address: "",
     price: "",
     sharesAvailable: "",
+    bedrooms: "",
+    bathrooms: "",
+    sqft: "",
     propertyImage: null,
     titleDocument: null,
   });
@@ -81,6 +84,10 @@ const AssetCreation = () => {
         asset_type: "REAL_ESTATE", // Default to real estate
         total_price: parseFloat(form.price),
         total_shares: parseInt(form.sharesAvailable),
+
+        bedrooms: form.bedrooms,
+        bathrooms: form.bathrooms,
+        sqft: form.sqft,
       };
 
       const response = await axios.post(
@@ -105,6 +112,9 @@ const AssetCreation = () => {
           description: "",
           address: "",
           price: "",
+          bedrooms: "",
+          bathrooms: "",
+          sqft: "",
           sharesAvailable: "",
           propertyImage: null,
           titleDocument: null,
@@ -203,6 +213,23 @@ const AssetCreation = () => {
                   />
                 </div>
               </div>
+
+              {/* Shares Available */}
+              <div className="input-create">
+                <label htmlFor="sharesAvailable" className="form-label">
+                  Shares Available <span className="required">*</span>
+                </label>
+                <input
+                  name="sharesAvailable"
+                  type="number"
+                  id="sharesAvailable"
+                  placeholder="100"
+                  value={form.sharesAvailable}
+                  onChange={handleChange}
+                  className="create-field"
+                  required
+                />
+              </div>
             </div>
 
             {/* Right Column Fields */}
@@ -224,17 +251,51 @@ const AssetCreation = () => {
                 />
               </div>
 
-              {/* Shares Available */}
+              {/* Bedrooms */}
               <div className="input-create">
-                <label htmlFor="sharesAvailable" className="form-label">
-                  Shares Available <span className="required">*</span>
+                <label htmlFor="bedrooms" className="form-label">
+                  Bedrooms <span className="required">*</span>
                 </label>
                 <input
-                  name="sharesAvailable"
+                  name="bedrooms"
                   type="number"
-                  id="sharesAvailable"
-                  placeholder="100"
-                  value={form.sharesAvailable}
+                  id="bedrooms"
+                  placeholder="2"
+                  value={form.bedrooms}
+                  onChange={handleChange}
+                  className="create-field"
+                  required
+                />
+              </div>
+
+              {/* Bathrooms */}
+              <div className="input-create">
+                <label htmlFor="bathrooms" className="form-label">
+                  Bathrooms <span className="required">*</span>
+                </label>
+                <input
+                  name="bathrooms"
+                  type="number"
+                  id="bathrooms"
+                  placeholder="2"
+                  value={form.bathrooms}
+                  onChange={handleChange}
+                  className="create-field"
+                  required
+                />
+              </div>
+
+              {/* Square footage */}
+              <div className="input-create">
+                <label htmlFor="sqft" className="form-label">
+                  Square feet <span className="required">*</span>
+                </label>
+                <input
+                  name="sqft"
+                  type="number"
+                  id="sqft"
+                  placeholder="1000"
+                  value={form.sqft}
                   onChange={handleChange}
                   className="create-field"
                   required
