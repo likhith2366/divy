@@ -60,14 +60,11 @@ const AssetDescription = () => {
     fetchAsset();
   }, [id, state]);
 
-
   useEffect(() => {
     if (!asset) return;
 
     const images =
-      Array.isArray(asset?.images) && asset.images.length > 0
-        ? asset.images
-        : mockAssetData.images;
+      Array.isArray(asset?.images) && asset.images.length > 0 ? asset.images : mockAssetData.images;
 
     if (!images.length) return;
 
@@ -105,8 +102,8 @@ const AssetDescription = () => {
     Array.isArray(asset?.images) && asset.images.length > 0
       ? asset.images
       : asset?.property_image
-      ? [asset.property_image]
-      : mockAssetData.images;
+        ? [asset.property_image]
+        : mockAssetData.images;
 
   // Carousel buttons
   const nextSlide = () => {
@@ -116,9 +113,7 @@ const AssetDescription = () => {
 
   const prevSlide = () => {
     if (!imagesToShow.length) return;
-    setCurrentSlide(
-      (prev) => (prev - 1 + imagesToShow.length) % imagesToShow.length
-    );
+    setCurrentSlide((prev) => (prev - 1 + imagesToShow.length) % imagesToShow.length);
   };
 
   return (
@@ -195,7 +190,6 @@ const AssetDescription = () => {
 
         {/* Content Section */}
         <div className="asset-content-section">
-
           {/* Details Banner */}
           <div className="price-banner">
             <div className="price-item">
@@ -204,8 +198,7 @@ const AssetDescription = () => {
               </div>
               <div className="price-info">
                 <span className="price-label">Price</span>
-                <span className="price-amount">{asset.total_price}
-                </span>
+                <span className="price-amount">{asset.total_price}</span>
               </div>
             </div>
             <div className="price-item">
@@ -214,8 +207,7 @@ const AssetDescription = () => {
               </div>
               <div className="price-info">
                 <span className="price-label">Share Price</span>
-                <span className="price-amount">{asset.price_per_share}
-                </span>
+                <span className="price-amount">{asset.price_per_share}</span>
               </div>
             </div>
             <div className="price-item">
@@ -224,8 +216,7 @@ const AssetDescription = () => {
               </div>
               <div className="price-info">
                 <span className="price-label">Total Shares</span>
-                <span className="price-amount">{asset.total_shares}
-                </span>
+                <span className="price-amount">{asset.total_shares}</span>
               </div>
             </div>
           </div>
@@ -238,8 +229,7 @@ const AssetDescription = () => {
               </div>
               <div className="price-info">
                 <span className="price-label">Bedrooms</span>
-                <span className="price-amount">{asset.bedrooms}
-                </span>
+                <span className="price-amount">{asset.bedrooms}</span>
               </div>
             </div>
             <div className="price-item">
@@ -248,8 +238,7 @@ const AssetDescription = () => {
               </div>
               <div className="price-info">
                 <span className="price-label">Bathrooms</span>
-                <span className="price-amount">{asset.bathrooms}
-                </span>
+                <span className="price-amount">{asset.bathrooms}</span>
               </div>
             </div>
             <div className="price-item">
@@ -258,8 +247,7 @@ const AssetDescription = () => {
               </div>
               <div className="price-info">
                 <span className="price-label">Sqft</span>
-                <span className="price-amount">{asset.sqft}
-                </span>
+                <span className="price-amount">{asset.sqft}</span>
               </div>
             </div>
           </div>
@@ -277,10 +265,7 @@ const AssetDescription = () => {
               <i className="bi bi-heart"></i>
               Save for Later
             </button>
-            <button
-              className="btn-third-action"
-              onClick={() => navigate("/grouplist")}
-            >
+            <button className="btn-third-action" onClick={() => navigate("/grouplist")}>
               <i className="bi bi-people"></i>
               Join a Group
             </button>

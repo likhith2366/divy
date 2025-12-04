@@ -5,7 +5,6 @@ import { useNavigate } from "react-router-dom";
 
 const API_BASE_URL = "http://localhost:8000";
 
-
 const Listings = () => {
   const [assets, setAssets] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -191,8 +190,9 @@ const Listings = () => {
                       Sold Out
                     </button>
                   ) : (
-                    <button className="view-button" onClick={() =>
-                      navigate(`/asset/${asset.id}`) }>View Details</button>
+                    <button className="view-button" onClick={() => navigate(`/asset/${asset.id}`)}>
+                      View Details
+                    </button>
                   )}
                 </div>
 
