@@ -1,14 +1,18 @@
 import React, { useState, useEffect } from "react";
 import "./Listings.css";
 import axios from "axios";
+import { useNavigate } from "react-router-dom";
 
 const API_BASE_URL = "http://localhost:8000";
+
 
 const Listings = () => {
   const [assets, setAssets] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
   const [filter, setFilter] = useState("ALL"); // ALL, ACTIVE, PENDING
+
+  const navigate = useNavigate();
 
   useEffect(() => {
     fetchAssets();
@@ -182,16 +186,13 @@ const Listings = () => {
                 <div className="asset-actions">
                   {asset.status === "ACTIVE" && asset.shares_available > 0 ? (
                     <button className="invest-button">Invest Now</button>
-                  ) : asset.status === "PENDING" ? (
-                    <button className="pending-button" disabled>
-                      Pending Approval
-                    </button>
                   ) : asset.status === "SOLD_OUT" ? (
                     <button className="sold-out-button" disabled>
                       Sold Out
                     </button>
                   ) : (
-                    <button className="view-button">View Details</button>
+                    <button className="view-button" onClick={() =>
+                      navigate(`/asset/${asset.id}`) }>View Details</button>
                   )}
                 </div>
 
