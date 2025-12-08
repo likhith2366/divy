@@ -79,8 +79,8 @@ const Nav = ({ isLoggedIn, setIsLoggedIn }) => {
                 <Link to="/profile?tab=groups" className="dropdown-item">
                   My Groups
                 </Link>
-                <Link to="/profile?tab=transactions" className="dropdown-item">
-                  Transactions
+                <Link to="/transactions" className="dropdown-item">
+                  Transaction History
                 </Link>
                 <Link to="/profile?tab=wallet" className="dropdown-item">
                   Wallet

@@ -8,6 +8,8 @@ import Profile from "./Components/Profile/Profile";
 import AssetCreation from "./Components/AssetCreation/AssetCreation";
 import Listings from "./Components/Listings/Listings";
 import AssetDescription from "./Components/AssetDescription/AssetDescription";
+import AssetDetails from "./Components/AssetDetails/AssetDetails";
+import TransactionHistory from "./Components/TransactionHistory/TransactionHistory";
 import GroupList from "./Components/GroupList/GroupList";
 import AdminDashboard from "./Components/Admin/AdminDashboard";
 import LandingPage from "./Pages/LandingPage";
@@ -108,6 +110,24 @@ function App() {
               element={
                 <ProtectedRoute isLoggedIn={isLoggedIn}>
                   <AssetDescription />
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              // Asset details page with purchase functionality
+              path="/asset-details/:id"
+              element={
+                <ProtectedRoute isLoggedIn={isLoggedIn}>
+                  <AssetDetails />
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              // Transaction history page
+              path="/transactions"
+              element={
+                <ProtectedRoute isLoggedIn={isLoggedIn}>
+                  <TransactionHistory />
                 </ProtectedRoute>
               }
             />

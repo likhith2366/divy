@@ -23,7 +23,7 @@ class AssetSerializer(serializers.ModelSerializer):
         fields = [
             'id', 'title', 'description', 'address', 'asset_type',
             'total_price', 'price_per_share', 'total_shares', 'shares_available',
-            'shares_sold', 'bedrooms', 'bathrooms', 'sqft', 'status',
+            'shares_sold', 'bedrooms', 'bathrooms', 'sqft', 'property_type', 'status',
             'property_image', 'title_document', 'created_by', 'created_by_username',
             'completion_percentage', 'created_at', 'updated_at'
         ]
