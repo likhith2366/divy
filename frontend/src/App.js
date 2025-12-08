@@ -9,16 +9,42 @@ import AssetCreation from "./Components/AssetCreation/AssetCreation";
 import Listings from "./Components/Listings/Listings";
 import AssetDescription from "./Components/AssetDescription/AssetDescription";
 import GroupList from "./Components/GroupList/GroupList";
+import AdminDashboard from "./Components/Admin/AdminDashboard";
 import LandingPage from "./Pages/LandingPage";
 import React, { useState, useEffect } from "react";
 import Cookies from "js-cookie";
+import { jwtDecode } from "jwt-decode";
 import "./App.css";
 
 // redirects unauthenticated users to "/landing"
 const ProtectedRoute = ({ isLoggedIn, children }) =>
   isLoggedIn ? children : <Navigate to="/landingpage" replace />;
 
+// Admin-only route protection
+const AdminRoute = ({ isLoggedIn, children }) => {
+  if (!isLoggedIn) {
+    return <Navigate to="/landingpage" replace />;
+  }
+  
+  const token = Cookies.get("jwt_token");
+  if (token) {
+    try {
+      const decoded = jwtDecode(token);
+      const isAdmin = decoded.username === 'admin' || decoded.role === 1;
+      return isAdmin ? children : <Navigate to="/profile" replace />;
+    } catch (error) {
+      return <Navigate to="/landingpage" replace />;
+    }
+  }
+  return <Navigate to="/landingpage" replace />;
+};
+
 ProtectedRoute.propTypes = {
+  isLoggedIn: PropTypes.bool.isRequired,
+  children: PropTypes.node.isRequired,
+};
+
+AdminRoute.propTypes = {
   isLoggedIn: PropTypes.bool.isRequired,
   children: PropTypes.node.isRequired,
 };
@@ -91,6 +117,16 @@ function App() {
                 <ProtectedRoute isLoggedIn={isLoggedIn}>
                   <GroupList />
                 </ProtectedRoute>
+              }
+            />
+            
+            {/* Admin route */}
+            <Route
+              path="/admin"
+              element={
+                <AdminRoute isLoggedIn={isLoggedIn}>
+                  <AdminDashboard />
+                </AdminRoute>
               }
             />
 

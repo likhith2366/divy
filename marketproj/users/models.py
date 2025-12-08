@@ -1,4 +1,5 @@
 from django.db import models
+from django.contrib.auth.hashers import make_password, check_password
 
 
 # Create your models here.
@@ -22,12 +23,27 @@ class User(models.Model):
     def get_username(self):
         return self.username
 
+    def set_password(self, raw_password):
+        """Hash and set the password"""
+        self.password = make_password(raw_password)
+
+    def check_password(self, raw_password):
+        """Check if the provided password is correct"""
+        return check_password(raw_password, self.password)
+
+    @property
+    def is_admin(self):
+        """Check if user is admin"""
+        return self.role == 1
+
     def get_object(self):
         return {
             "id": self.id,
             "username": self.username,
             "email": self.email,
             "phone": self.phone,
+            "role": self.role,
+            "is_admin": self.is_admin,
             "created_at": self.created_at,
             "modified_at": self.modified_at,
         }
