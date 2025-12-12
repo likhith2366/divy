@@ -8,7 +8,7 @@ export const HeroSection = () => {
       <div className="hero-content">
         <div className="hero-badge">🚀 Fractional Investing Made Simple</div>
         <h1 className="hero-title">
-          Own Premium Assets avinash ,
+          Own Premium Assets avi ,
           <br />
           <span className="gradient-text">Without the Premium Price</span>
         </h1>
