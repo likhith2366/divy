@@ -33,11 +33,10 @@ jobs:
           context: .
           file: ./marketproj/Dockerfile
           push: true
+          no-cache: true
           tags: |
             ${{ env.DOCKER_USERNAME }}/${{ env.DOCKER_REPOSITORY }}:backend
             ${{ env.DOCKER_USERNAME }}/${{ env.DOCKER_REPOSITORY }}:backend-${{ github.sha }}
-          cache-from: type=registry,ref=${{ env.DOCKER_USERNAME }}/${{ env.DOCKER_REPOSITORY }}:backend
-          cache-to: type=inline
 
       - name: Build and push frontend image
         uses: docker/build-push-action@v5
@@ -45,11 +44,10 @@ jobs:
           context: .
           file: ./frontend/Dockerfile
           push: true
+          no-cache: true
           tags: |
             ${{ env.DOCKER_USERNAME }}/${{ env.DOCKER_REPOSITORY }}:frontend
             ${{ env.DOCKER_USERNAME }}/${{ env.DOCKER_REPOSITORY }}:frontend-${{ github.sha }}
-          cache-from: type=registry,ref=${{ env.DOCKER_USERNAME }}/${{ env.DOCKER_REPOSITORY }}:frontend
-          cache-to: type=inline
 
       - name: Image digest
         run: |
