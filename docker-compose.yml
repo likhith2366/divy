@@ -1,6 +1,7 @@
 services:
   backend:
     image: likhith2366/divy:backend
+    pull_policy: always
     container_name: marketplace-backend
     ports:
       - "8000:8000"
@@ -11,10 +12,12 @@ services:
       - PYTHONUNBUFFERED=1
     networks:
       - marketplace-network
+  
     
 
   frontend:
     image: likhith2366/divy:frontend
+    pull_policy: always
     container_name: marketplace-frontend
     ports:
       - "3000:3000"
