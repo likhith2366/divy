@@ -12,8 +12,6 @@ services:
       - PYTHONUNBUFFERED=1
     networks:
       - marketplace-network
-  
-    
 
   frontend:
     image: likhith2366/divy:frontend
@@ -26,7 +24,7 @@ services:
       - CHOKIDAR_USEPOLLING=true
     networks:
       - marketplace-network
-    
+
     stdin_open: true
     tty: true
 

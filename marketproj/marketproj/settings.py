@@ -29,7 +29,7 @@ JWT_EXP_DELTA_SECONDS = 3600  # token valid for 1 hour
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
-ALLOWED_HOSTS = ['*']  # For Docker - restrict in production
+ALLOWED_HOSTS = ["*"]  # For Docker - restrict in production
 
 
 # Application definition
@@ -62,7 +62,7 @@ MIDDLEWARE = [
 CORS_ALLOWED_ORIGINS = [
     "http://localhost:3000",  # React app's URL
     "http://localhost:3001",  # React app's alternate URL
-    "http://frontend:3000",   # Docker service name
+    "http://frontend:3000",  # Docker service name
 ]
 
 CORS_ALLOW_CREDENTIALS = True
