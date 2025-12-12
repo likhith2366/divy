@@ -9,6 +9,7 @@ docker-compose up --build
 ```
 
 This will:
+
 - Build and start the Django backend on `http://localhost:8000`
 - Build and start the React frontend on `http://localhost:3000`
 - Create a shared network for communication between services
@@ -17,11 +18,13 @@ This will:
 ## Individual Services
 
 Start only backend:
+
 ```bash
 docker-compose up backend
 ```
 
 Start only frontend:
+
 ```bash
 docker-compose up frontend
 ```
@@ -33,6 +36,7 @@ docker-compose down
 ```
 
 To remove volumes as well:
+
 ```bash
 docker-compose down -v
 ```
@@ -46,6 +50,7 @@ docker-compose down -v
 ## Development
 
 The volumes are mounted so changes to your code will be reflected:
+
 - Frontend: Hot reload enabled
 - Backend: Django development server auto-reloads
 
@@ -54,11 +59,13 @@ The volumes are mounted so changes to your code will be reflected:
 If you encounter issues:
 
 1. Rebuild containers:
+
    ```bash
    docker-compose up --build --force-recreate
    ```
 
 2. Check logs:
+
    ```bash
    docker-compose logs backend
    docker-compose logs frontend
