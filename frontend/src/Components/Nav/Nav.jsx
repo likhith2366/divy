@@ -34,16 +34,16 @@ const Nav = ({ isLoggedIn, setIsLoggedIn }) => {
         return;
       } else {
         setIsLoggedIn(true);
-        
+
         // Decode JWT to check if user is admin
         if (jwt_token) {
           try {
             const decoded = jwtDecode(jwt_token);
             setUserInfo(decoded);
             // Check if user is admin (assuming role is in JWT payload)
-            setIsAdmin(decoded.username === 'admin' || decoded.role === 1);
+            setIsAdmin(decoded.username === "admin" || decoded.role === 1);
           } catch (error) {
-            console.error('Error decoding JWT:', error);
+            console.error("Error decoding JWT:", error);
             setIsAdmin(false);
           }
         }

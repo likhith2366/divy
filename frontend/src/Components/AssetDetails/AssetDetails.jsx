@@ -1,45 +1,45 @@
-import React, { useState, useEffect } from 'react';
-import axios from 'axios';
-import Cookies from 'js-cookie';
-import { useParams, useNavigate } from 'react-router-dom';
-import './AssetDetails.css';
+import React, { useState, useEffect } from "react";
+import axios from "axios";
+import Cookies from "js-cookie";
+import { useParams, useNavigate } from "react-router-dom";
+import "./AssetDetails.css";
 
 const AssetDetails = () => {
   const { id } = useParams();
   const navigate = useNavigate();
   const [asset, setAsset] = useState(null);
   const [loading, setLoading] = useState(true);
-  const [error, setError] = useState('');
+  const [error, setError] = useState("");
   const [purchaseShares, setPurchaseShares] = useState(1);
   const [userBalance, setUserBalance] = useState(0);
   const [purchasing, setPurchasing] = useState(false);
 
-  const API_BASE_URL = 'http://127.0.0.1:8000';
-  const token = Cookies.get('jwt_token');
+  const API_BASE_URL = "http://127.0.0.1:8000";
+  const token = Cookies.get("jwt_token");
 
   const axiosConfig = {
     headers: {
-      'Authorization': `Bearer ${token}`,
-      'Content-Type': 'application/json'
-    }
+      Authorization: `Bearer ${token}`,
+      "Content-Type": "application/json",
+    },
   };
 
   // Helper function to get property-specific placeholder image
   const getPropertyPlaceholderImage = (propertyType) => {
     const placeholders = {
-      'APARTMENT': '/images/apartment-placeholder.svg',
-      'HOUSE': '/images/house-placeholder.svg',
-      'LAND': '/images/land-placeholder.svg',
-      'COMMERCIAL': '/images/commercial-placeholder.svg',
-      'OTHER': '/images/other-placeholder.svg'
+      APARTMENT: "/images/apartment-placeholder.svg",
+      HOUSE: "/images/house-placeholder.svg",
+      LAND: "/images/land-placeholder.svg",
+      COMMERCIAL: "/images/commercial-placeholder.svg",
+      OTHER: "/images/other-placeholder.svg",
     };
-    return placeholders[propertyType] || placeholders['OTHER'];
+    return placeholders[propertyType] || placeholders["OTHER"];
   };
 
   useEffect(() => {
     // Scroll to top when component mounts
     window.scrollTo(0, 0);
-    
+
     fetchAssetDetails();
     if (token) {
       fetchUserWallet();
@@ -51,8 +51,8 @@ const AssetDetails = () => {
       const response = await axios.get(`${API_BASE_URL}/marketplace/assets/get/${id}`, axiosConfig);
       setAsset(response.data);
     } catch (err) {
-      setError('Failed to load asset details');
-      console.error('Error fetching asset:', err);
+      setError("Failed to load asset details");
+      console.error("Error fetching asset:", err);
     } finally {
       setLoading(false);
     }
@@ -63,64 +63,68 @@ const AssetDetails = () => {
       const response = await axios.get(`${API_BASE_URL}/marketplace/wallet/get`, axiosConfig);
       setUserBalance(response.data.balance);
     } catch (err) {
-      console.error('Error fetching wallet:', err);
+      console.error("Error fetching wallet:", err);
     }
   };
 
   const handlePurchase = async () => {
     if (!token) {
-      alert('Please log in to purchase shares');
+      alert("Please log in to purchase shares");
       return;
     }
 
     if (purchaseShares <= 0) {
-      alert('Please enter a valid number of shares');
+      alert("Please enter a valid number of shares");
       return;
     }
 
     if (purchaseShares > asset.shares_available) {
-      alert('Not enough shares available');
+      alert("Not enough shares available");
       return;
     }
 
     const totalCost = purchaseShares * parseFloat(asset.price_per_share);
     if (totalCost > userBalance) {
-      alert('Insufficient funds. Please add money to your wallet.');
+      alert("Insufficient funds. Please add money to your wallet.");
       return;
     }
 
     setPurchasing(true);
     try {
-      await axios.post(`${API_BASE_URL}/marketplace/trading/buy`, {
-        asset_id: asset.id,
-        shares: purchaseShares
-      }, axiosConfig);
+      await axios.post(
+        `${API_BASE_URL}/marketplace/trading/buy`,
+        {
+          asset_id: asset.id,
+          shares: purchaseShares,
+        },
+        axiosConfig
+      );
 
       alert(`Successfully purchased ${purchaseShares} shares!`);
       fetchAssetDetails();
       fetchUserWallet();
       setPurchaseShares(1);
     } catch (err) {
-      alert('Error purchasing shares: ' + (err.response?.data?.error || 'Unknown error'));
+      alert("Error purchasing shares: " + (err.response?.data?.error || "Unknown error"));
     } finally {
       setPurchasing(false);
     }
   };
 
   const formatCurrency = (amount) => {
-    return new Intl.NumberFormat('en-US', {
-      style: 'currency',
-      currency: 'USD'
+    return new Intl.NumberFormat("en-US", {
+      style: "currency",
+      currency: "USD",
     }).format(amount);
   };
 
   const getPropertyTypeDisplay = (propertyType) => {
     const types = {
-      'APARTMENT': 'Apartment',
-      'HOUSE': 'House',
-      'LAND': 'Land',
-      'COMMERCIAL': 'Commercial',
-      'OTHER': 'Other'
+      APARTMENT: "Apartment",
+      HOUSE: "House",
+      LAND: "Land",
+      COMMERCIAL: "Commercial",
+      OTHER: "Other",
     };
     return types[propertyType] || propertyType;
   };
@@ -141,8 +145,8 @@ const AssetDetails = () => {
       <div className="asset-details-container">
         <div className="error-state">
           <h2>Error</h2>
-          <p>{error || 'Asset not found'}</p>
-          <button onClick={() => navigate('/listings')} className="btn btn-primary">
+          <p>{error || "Asset not found"}</p>
+          <button onClick={() => navigate("/listings")} className="btn btn-primary">
             Back to Listings
           </button>
         </div>
@@ -151,13 +155,13 @@ const AssetDetails = () => {
   }
 
   const totalCost = purchaseShares * parseFloat(asset.price_per_share);
-  const canPurchase = asset.status === 'ACTIVE' && asset.shares_available > 0 && token;
+  const canPurchase = asset.status === "ACTIVE" && asset.shares_available > 0 && token;
 
   return (
     <div className="asset-details-container">
       <div className="asset-details-wrapper">
         <div className="asset-details-header">
-          <button onClick={() => navigate('/listings')} className="back-button">
+          <button onClick={() => navigate("/listings")} className="back-button">
             ← Back to Listings
           </button>
           <h1 className="asset-title">{asset.title}</h1>
@@ -172,14 +176,10 @@ const AssetDetails = () => {
           {/* Asset Image */}
           <div className="asset-image-section">
             {asset.property_image ? (
-              <img 
-                src={asset.property_image} 
-                alt={asset.title}
-                className="property-image"
-              />
+              <img src={asset.property_image} alt={asset.title} className="property-image" />
             ) : (
-              <img 
-                src={getPropertyPlaceholderImage(asset.property_type)} 
+              <img
+                src={getPropertyPlaceholderImage(asset.property_type)}
                 alt={`${asset.property_type} placeholder`}
                 className="property-image placeholder"
               />
@@ -211,7 +211,7 @@ const AssetDetails = () => {
             </div>
 
             {/* Property Details */}
-            {(asset.property_type === 'APARTMENT' || asset.property_type === 'HOUSE') && (
+            {(asset.property_type === "APARTMENT" || asset.property_type === "HOUSE") && (
               <div className="info-section">
                 <h3>Property Details</h3>
                 <div className="info-grid">
@@ -231,7 +231,7 @@ const AssetDetails = () => {
               </div>
             )}
 
-            {asset.property_type === 'LAND' && (
+            {asset.property_type === "LAND" && (
               <div className="info-section">
                 <h3>Land Details</h3>
                 <div className="info-grid">
@@ -317,28 +317,28 @@ const AssetDetails = () => {
                     disabled={purchasing || totalCost > userBalance}
                     className="btn btn-purchase"
                   >
-                    {purchasing ? 'Processing...' : 'Purchase Shares'}
+                    {purchasing ? "Processing..." : "Purchase Shares"}
                   </button>
                 </div>
               </div>
             </div>
           )}
 
-          {!token && asset.status === 'ACTIVE' && (
+          {!token && asset.status === "ACTIVE" && (
             <div className="login-prompt">
               <p>Please log in to purchase shares of this asset.</p>
-              <button onClick={() => navigate('/login')} className="btn btn-primary">
+              <button onClick={() => navigate("/login")} className="btn btn-primary">
                 Log In
               </button>
             </div>
           )}
 
-          {asset.status !== 'ACTIVE' && (
+          {asset.status !== "ACTIVE" && (
             <div className="status-message">
               <p>
-                {asset.status === 'PENDING' && 'This asset is pending approval.'}
-                {asset.status === 'SOLD_OUT' && 'This asset is sold out.'}
-                {asset.status === 'INACTIVE' && 'This asset is currently inactive.'}
+                {asset.status === "PENDING" && "This asset is pending approval."}
+                {asset.status === "SOLD_OUT" && "This asset is sold out."}
+                {asset.status === "INACTIVE" && "This asset is currently inactive."}
               </p>
             </div>
           )}

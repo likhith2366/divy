@@ -6,13 +6,25 @@ from django.db import migrations, models
 class Migration(migrations.Migration):
 
     dependencies = [
-        ('marketplace', '0002_asset_bathrooms_asset_bedrooms_asset_sqft'),
+        ("marketplace", "0002_asset_bathrooms_asset_bedrooms_asset_sqft"),
     ]
 
     operations = [
         migrations.AddField(
-            model_name='asset',
-            name='property_type',
-            field=models.CharField(blank=True, choices=[('APARTMENT', 'Apartment'), ('HOUSE', 'House'), ('LAND', 'Land'), ('COMMERCIAL', 'Commercial'), ('OTHER', 'Other')], default='OTHER', max_length=20, null=True),
+            model_name="asset",
+            name="property_type",
+            field=models.CharField(
+                blank=True,
+                choices=[
+                    ("APARTMENT", "Apartment"),
+                    ("HOUSE", "House"),
+                    ("LAND", "Land"),
+                    ("COMMERCIAL", "Commercial"),
+                    ("OTHER", "Other"),
+                ],
+                default="OTHER",
+                max_length=20,
+                null=True,
+            ),
         ),
     ]

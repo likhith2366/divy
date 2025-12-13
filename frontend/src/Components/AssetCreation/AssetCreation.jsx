@@ -315,7 +315,8 @@ const AssetCreation = () => {
               {/* Square footage */}
               <div className="input-create">
                 <label htmlFor="sqft" className="form-label">
-                  {form.propertyType === "LAND" ? "Land Area (sq ft)" : "Square Feet"} <span className="required">*</span>
+                  {form.propertyType === "LAND" ? "Land Area (sq ft)" : "Square Feet"}{" "}
+                  <span className="required">*</span>
                 </label>
                 <input
                   name="sqft"

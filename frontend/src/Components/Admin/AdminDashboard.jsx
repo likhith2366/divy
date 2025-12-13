@@ -1,26 +1,26 @@
-import React, { useState, useEffect } from 'react';
-import axios from 'axios';
-import Cookies from 'js-cookie';
-import './AdminDashboard.css';
+import React, { useState, useEffect } from "react";
+import axios from "axios";
+import Cookies from "js-cookie";
+import "./AdminDashboard.css";
 
 const AdminDashboard = () => {
-  const [activeTab, setActiveTab] = useState('pending');
+  const [activeTab, setActiveTab] = useState("pending");
   const [stats, setStats] = useState({});
   const [users, setUsers] = useState([]);
   const [assets, setAssets] = useState([]);
   const [pendingAssets, setPendingAssets] = useState([]);
   const [transactions, setTransactions] = useState([]);
   const [loading, setLoading] = useState(true);
-  const [error, setError] = useState('');
+  const [error, setError] = useState("");
 
-  const API_BASE_URL = 'http://127.0.0.1:8000';
-  const token = Cookies.get('jwt_token');
+  const API_BASE_URL = "http://127.0.0.1:8000";
+  const token = Cookies.get("jwt_token");
 
   const axiosConfig = {
     headers: {
-      'Authorization': `Bearer ${token}`,
-      'Content-Type': 'application/json'
-    }
+      Authorization: `Bearer ${token}`,
+      "Content-Type": "application/json",
+    },
   };
 
   useEffect(() => {
@@ -35,10 +35,10 @@ const AdminDashboard = () => {
         fetchUsers(),
         fetchAssets(),
         fetchPendingAssets(),
-        fetchTransactions()
+        fetchTransactions(),
       ]);
     } catch (err) {
-      setError('Failed to load admin data');
+      setError("Failed to load admin data");
     } finally {
       setLoading(false);
     }
@@ -49,7 +49,7 @@ const AdminDashboard = () => {
       const response = await axios.get(`${API_BASE_URL}/marketplace/admin/dashboard`, axiosConfig);
       setStats(response.data);
     } catch (err) {
-      console.error('Error fetching stats:', err);
+      console.error("Error fetching stats:", err);
     }
   };
 
@@ -58,7 +58,7 @@ const AdminDashboard = () => {
       const response = await axios.get(`${API_BASE_URL}/marketplace/admin/users`, axiosConfig);
       setUsers(response.data);
     } catch (err) {
-      console.error('Error fetching users:', err);
+      console.error("Error fetching users:", err);
     }
   };
 
@@ -67,82 +67,98 @@ const AdminDashboard = () => {
       const response = await axios.get(`${API_BASE_URL}/marketplace/admin/assets`, axiosConfig);
       setAssets(response.data);
     } catch (err) {
-      console.error('Error fetching assets:', err);
+      console.error("Error fetching assets:", err);
     }
   };
 
   const fetchPendingAssets = async () => {
     try {
-      const response = await axios.get(`${API_BASE_URL}/marketplace/admin/assets/pending`, axiosConfig);
+      const response = await axios.get(
+        `${API_BASE_URL}/marketplace/admin/assets/pending`,
+        axiosConfig
+      );
       setPendingAssets(response.data);
     } catch (err) {
-      console.error('Error fetching pending assets:', err);
+      console.error("Error fetching pending assets:", err);
     }
   };
 
   const fetchTransactions = async () => {
     try {
-      const response = await axios.get(`${API_BASE_URL}/marketplace/admin/transactions`, axiosConfig);
+      const response = await axios.get(
+        `${API_BASE_URL}/marketplace/admin/transactions`,
+        axiosConfig
+      );
       setTransactions(response.data);
     } catch (err) {
-      console.error('Error fetching transactions:', err);
+      console.error("Error fetching transactions:", err);
     }
   };
 
   const approveAsset = async (assetId) => {
     try {
-      await axios.put(`${API_BASE_URL}/marketplace/admin/assets/${assetId}/approve`, {}, axiosConfig);
-      alert('Asset approved successfully!');
+      await axios.put(
+        `${API_BASE_URL}/marketplace/admin/assets/${assetId}/approve`,
+        {},
+        axiosConfig
+      );
+      alert("Asset approved successfully!");
       await fetchPendingAssets();
       await fetchAssets();
       await fetchStats();
     } catch (err) {
-      alert('Error approving asset');
+      alert("Error approving asset");
     }
   };
 
   const rejectAsset = async (assetId) => {
     try {
-      await axios.put(`${API_BASE_URL}/marketplace/admin/assets/${assetId}/reject`, {}, axiosConfig);
-      alert('Asset rejected');
+      await axios.put(
+        `${API_BASE_URL}/marketplace/admin/assets/${assetId}/reject`,
+        {},
+        axiosConfig
+      );
+      alert("Asset rejected");
       await fetchPendingAssets();
       await fetchAssets();
       await fetchStats();
     } catch (err) {
-      alert('Error rejecting asset');
+      alert("Error rejecting asset");
     }
   };
 
   const updateUserRole = async (userId, newRole) => {
     try {
-      await axios.put(`${API_BASE_URL}/marketplace/admin/users/${userId}/role`, 
-        { role: newRole }, 
+      await axios.put(
+        `${API_BASE_URL}/marketplace/admin/users/${userId}/role`,
+        { role: newRole },
         axiosConfig
       );
-      alert('User role updated successfully!');
+      alert("User role updated successfully!");
       await fetchUsers();
     } catch (err) {
-      alert('Error updating user role');
+      alert("Error updating user role");
     }
   };
 
   const addFundsToUser = async (userId, amount) => {
     try {
-      await axios.post(`${API_BASE_URL}/marketplace/admin/users/${userId}/add-funds`, 
-        { amount }, 
+      await axios.post(
+        `${API_BASE_URL}/marketplace/admin/users/${userId}/add-funds`,
+        { amount },
         axiosConfig
       );
       alert(`Added $${amount} successfully!`);
       await fetchUsers();
     } catch (err) {
-      alert('Error adding funds');
+      alert("Error adding funds");
     }
   };
 
   const formatCurrency = (amount) => {
-    return new Intl.NumberFormat('en-US', {
-      style: 'currency',
-      currency: 'USD'
+    return new Intl.NumberFormat("en-US", {
+      style: "currency",
+      currency: "USD",
     }).format(amount);
   };
 
@@ -204,34 +220,34 @@ const AdminDashboard = () => {
 
       {/* Navigation Tabs */}
       <div className="admin-nav">
-        <button 
-          className={`admin-nav-btn ${activeTab === 'pending' ? 'active' : ''}`}
-          onClick={() => setActiveTab('pending')}
+        <button
+          className={`admin-nav-btn ${activeTab === "pending" ? "active" : ""}`}
+          onClick={() => setActiveTab("pending")}
         >
           Pending Assets ({pendingAssets.length})
         </button>
-        <button 
-          className={`admin-nav-btn ${activeTab === 'users' ? 'active' : ''}`}
-          onClick={() => setActiveTab('users')}
+        <button
+          className={`admin-nav-btn ${activeTab === "users" ? "active" : ""}`}
+          onClick={() => setActiveTab("users")}
         >
           Users
         </button>
-        <button 
-          className={`admin-nav-btn ${activeTab === 'assets' ? 'active' : ''}`}
-          onClick={() => setActiveTab('assets')}
+        <button
+          className={`admin-nav-btn ${activeTab === "assets" ? "active" : ""}`}
+          onClick={() => setActiveTab("assets")}
         >
           All Assets
         </button>
-        <button 
-          className={`admin-nav-btn ${activeTab === 'transactions' ? 'active' : ''}`}
-          onClick={() => setActiveTab('transactions')}
+        <button
+          className={`admin-nav-btn ${activeTab === "transactions" ? "active" : ""}`}
+          onClick={() => setActiveTab("transactions")}
         >
           Transactions
         </button>
       </div>
 
       {/* Pending Assets Tab */}
-      {activeTab === 'pending' && (
+      {activeTab === "pending" && (
         <div className="admin-section">
           <div className="section-header">
             <h2 className="section-title">Pending Asset Approvals</h2>
@@ -252,7 +268,7 @@ const AdminDashboard = () => {
                   </tr>
                 </thead>
                 <tbody>
-                  {pendingAssets.map(asset => (
+                  {pendingAssets.map((asset) => (
                     <tr key={asset.id}>
                       <td>
                         <strong>{asset.title}</strong>
@@ -265,16 +281,13 @@ const AdminDashboard = () => {
                       <td>{formatDate(asset.created_at)}</td>
                       <td>
                         <div className="action-buttons">
-                          <button 
+                          <button
                             className="btn btn-approve"
                             onClick={() => approveAsset(asset.id)}
                           >
                             Approve
                           </button>
-                          <button 
-                            className="btn btn-reject"
-                            onClick={() => rejectAsset(asset.id)}
-                          >
+                          <button className="btn btn-reject" onClick={() => rejectAsset(asset.id)}>
                             Reject
                           </button>
                         </div>
@@ -289,7 +302,7 @@ const AdminDashboard = () => {
       )}
 
       {/* Users Tab */}
-      {activeTab === 'users' && (
+      {activeTab === "users" && (
         <div className="admin-section">
           <div className="section-header">
             <h2 className="section-title">User Management</h2>
@@ -308,13 +321,15 @@ const AdminDashboard = () => {
                 </tr>
               </thead>
               <tbody>
-                {users.map(user => (
+                {users.map((user) => (
                   <tr key={user.id}>
-                    <td><strong>{user.username}</strong></td>
+                    <td>
+                      <strong>{user.username}</strong>
+                    </td>
                     <td>{user.email}</td>
                     <td>
-                      <span className={`role-badge ${user.is_admin ? 'role-admin' : 'role-user'}`}>
-                        {user.is_admin ? 'Admin' : 'User'}
+                      <span className={`role-badge ${user.is_admin ? "role-admin" : "role-user"}`}>
+                        {user.is_admin ? "Admin" : "User"}
                       </span>
                     </td>
                     <td>{formatCurrency(user.wallet_balance || 0)}</td>
@@ -322,16 +337,16 @@ const AdminDashboard = () => {
                     <td>{formatDate(user.created_at)}</td>
                     <td>
                       <div className="action-buttons">
-                        <button 
+                        <button
                           className="btn btn-edit"
                           onClick={() => updateUserRole(user.id, user.role === 1 ? 0 : 1)}
                         >
-                          {user.is_admin ? 'Make User' : 'Make Admin'}
+                          {user.is_admin ? "Make User" : "Make Admin"}
                         </button>
-                        <button 
+                        <button
                           className="btn btn-approve"
                           onClick={() => {
-                            const amount = prompt('Enter amount to add:');
+                            const amount = prompt("Enter amount to add:");
                             if (amount && !isNaN(amount)) {
                               addFundsToUser(user.id, parseFloat(amount));
                             }
@@ -350,7 +365,7 @@ const AdminDashboard = () => {
       )}
 
       {/* All Assets Tab */}
-      {activeTab === 'assets' && (
+      {activeTab === "assets" && (
         <div className="admin-section">
           <div className="section-header">
             <h2 className="section-title">All Assets</h2>
@@ -368,7 +383,7 @@ const AdminDashboard = () => {
                 </tr>
               </thead>
               <tbody>
-                {assets.map(asset => (
+                {assets.map((asset) => (
                   <tr key={asset.id}>
                     <td>
                       <strong>{asset.title}</strong>
@@ -377,7 +392,9 @@ const AdminDashboard = () => {
                     </td>
                     <td>{asset.created_by_username}</td>
                     <td>
-                      <span className={`status-badge status-${asset.status.toLowerCase().replace('_', '-')}`}>
+                      <span
+                        className={`status-badge status-${asset.status.toLowerCase().replace("_", "-")}`}
+                      >
                         {asset.status}
                       </span>
                     </td>
@@ -397,7 +414,7 @@ const AdminDashboard = () => {
       )}
 
       {/* Transactions Tab */}
-      {activeTab === 'transactions' && (
+      {activeTab === "transactions" && (
         <div className="admin-section">
           <div className="section-header">
             <h2 className="section-title">Recent Transactions</h2>
@@ -415,12 +432,12 @@ const AdminDashboard = () => {
                 </tr>
               </thead>
               <tbody>
-                {transactions.slice(0, 20).map(transaction => (
+                {transactions.slice(0, 20).map((transaction) => (
                   <tr key={transaction.id}>
                     <td>{transaction.username}</td>
                     <td>{transaction.transaction_type}</td>
                     <td>{formatCurrency(transaction.amount)}</td>
-                    <td>{transaction.asset_title || '-'}</td>
+                    <td>{transaction.asset_title || "-"}</td>
                     <td>
                       <span className={`status-badge status-${transaction.status.toLowerCase()}`}>
                         {transaction.status}

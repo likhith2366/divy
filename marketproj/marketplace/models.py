@@ -43,7 +43,11 @@ class Asset(models.Model):
     bathrooms = models.IntegerField(default=0)
     sqft = models.IntegerField(default=0)
     property_type = models.CharField(
-        max_length=20, choices=PROPERTY_TYPE_CHOICES, default="OTHER", blank=True, null=True
+        max_length=20,
+        choices=PROPERTY_TYPE_CHOICES,
+        default="OTHER",
+        blank=True,
+        null=True,
     )
 
     # Asset owner/creator

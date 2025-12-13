@@ -10,36 +10,36 @@ const Listings = () => {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
   const [filter, setFilter] = useState("ALL"); // ALL, ACTIVE, PENDING
-  const [priceRange, setPriceRange] = useState({ min: '', max: '' });
-  const [propertyType, setPropertyType] = useState('ALL');
-  const [bedrooms, setBedrooms] = useState('ALL');
-  const [bathrooms, setBathrooms] = useState('ALL');
-  const [sqftRange, setSqftRange] = useState({ min: '', max: '' });
+  const [priceRange, setPriceRange] = useState({ min: "", max: "" });
+  const [propertyType, setPropertyType] = useState("ALL");
+  const [bedrooms, setBedrooms] = useState("ALL");
+  const [bathrooms, setBathrooms] = useState("ALL");
+  const [sqftRange, setSqftRange] = useState({ min: "", max: "" });
 
   const navigate = useNavigate();
 
   // Helper function to get property-specific placeholder image
   const getPropertyPlaceholderImage = (propertyType) => {
     const placeholders = {
-      'APARTMENT': '/images/apartment-placeholder.svg',
-      'HOUSE': '/images/house-placeholder.svg',
-      'LAND': '/images/land-placeholder.svg',
-      'COMMERCIAL': '/images/commercial-placeholder.svg',
-      'OTHER': '/images/other-placeholder.svg'
+      APARTMENT: "/images/apartment-placeholder.svg",
+      HOUSE: "/images/house-placeholder.svg",
+      LAND: "/images/land-placeholder.svg",
+      COMMERCIAL: "/images/commercial-placeholder.svg",
+      OTHER: "/images/other-placeholder.svg",
     };
-    return placeholders[propertyType] || placeholders['OTHER'];
+    return placeholders[propertyType] || placeholders["OTHER"];
   };
 
   // Helper function to get property-specific icon
   const getPropertyIcon = (propertyType) => {
     const icons = {
-      'APARTMENT': '🏢',
-      'HOUSE': '🏠',
-      'LAND': '🌿',
-      'COMMERCIAL': '🏢',
-      'OTHER': '🏘️'
+      APARTMENT: "🏢",
+      HOUSE: "🏠",
+      LAND: "🌿",
+      COMMERCIAL: "🏢",
+      OTHER: "🏘️",
     };
-    return icons[propertyType] || icons['OTHER'];
+    return icons[propertyType] || icons["OTHER"];
   };
 
   useEffect(() => {
@@ -69,41 +69,52 @@ const Listings = () => {
     }
 
     // Price range filter
-    if (priceRange.min && priceRange.min !== '') {
-      filtered = filtered.filter((asset) => parseFloat(asset.total_price) >= parseFloat(priceRange.min));
+    if (priceRange.min && priceRange.min !== "") {
+      filtered = filtered.filter(
+        (asset) => parseFloat(asset.total_price) >= parseFloat(priceRange.min)
+      );
     }
-    if (priceRange.max && priceRange.max !== '') {
-      filtered = filtered.filter((asset) => parseFloat(asset.total_price) <= parseFloat(priceRange.max));
+    if (priceRange.max && priceRange.max !== "") {
+      filtered = filtered.filter(
+        (asset) => parseFloat(asset.total_price) <= parseFloat(priceRange.max)
+      );
     }
 
     // Property type filter
-    if (propertyType !== 'ALL') {
-      filtered = filtered.filter((asset) => asset.property_type === propertyType || (!asset.property_type && propertyType === 'OTHER'));
+    if (propertyType !== "ALL") {
+      filtered = filtered.filter(
+        (asset) =>
+          asset.property_type === propertyType || (!asset.property_type && propertyType === "OTHER")
+      );
     }
 
     // Bedrooms filter (only for apartments and houses)
-    if (bedrooms !== 'ALL') {
+    if (bedrooms !== "ALL") {
       filtered = filtered.filter((asset) => {
-        if (!asset.property_type || asset.property_type === 'OTHER') return true; // Show legacy assets
-        return (asset.property_type === 'APARTMENT' || asset.property_type === 'HOUSE') &&
-               asset.bedrooms === parseInt(bedrooms);
+        if (!asset.property_type || asset.property_type === "OTHER") return true; // Show legacy assets
+        return (
+          (asset.property_type === "APARTMENT" || asset.property_type === "HOUSE") &&
+          asset.bedrooms === parseInt(bedrooms)
+        );
       });
     }
 
     // Bathrooms filter (only for apartments and houses)
-    if (bathrooms !== 'ALL') {
+    if (bathrooms !== "ALL") {
       filtered = filtered.filter((asset) => {
-        if (!asset.property_type || asset.property_type === 'OTHER') return true; // Show legacy assets
-        return (asset.property_type === 'APARTMENT' || asset.property_type === 'HOUSE') &&
-               asset.bathrooms === parseInt(bathrooms);
+        if (!asset.property_type || asset.property_type === "OTHER") return true; // Show legacy assets
+        return (
+          (asset.property_type === "APARTMENT" || asset.property_type === "HOUSE") &&
+          asset.bathrooms === parseInt(bathrooms)
+        );
       });
     }
 
     // Square footage filter
-    if (sqftRange.min && sqftRange.min !== '') {
+    if (sqftRange.min && sqftRange.min !== "") {
       filtered = filtered.filter((asset) => asset.sqft >= parseInt(sqftRange.min));
     }
-    if (sqftRange.max && sqftRange.max !== '') {
+    if (sqftRange.max && sqftRange.max !== "") {
       filtered = filtered.filter((asset) => asset.sqft <= parseInt(sqftRange.max));
     }
 
@@ -112,29 +123,29 @@ const Listings = () => {
 
   const clearFilters = () => {
     setFilter("ALL");
-    setPriceRange({ min: '', max: '' });
-    setPropertyType('ALL');
-    setBedrooms('ALL');
-    setBathrooms('ALL');
-    setSqftRange({ min: '', max: '' });
+    setPriceRange({ min: "", max: "" });
+    setPropertyType("ALL");
+    setBedrooms("ALL");
+    setBathrooms("ALL");
+    setSqftRange({ min: "", max: "" });
   };
 
   const formatCurrency = (amount) => {
-    return new Intl.NumberFormat('en-US', {
-      style: 'currency',
-      currency: 'USD'
+    return new Intl.NumberFormat("en-US", {
+      style: "currency",
+      currency: "USD",
     }).format(amount);
   };
 
   const getPropertyTypeDisplay = (propertyType) => {
     const types = {
-      'APARTMENT': 'Apartment',
-      'HOUSE': 'House', 
-      'LAND': 'Land',
-      'COMMERCIAL': 'Commercial',
-      'OTHER': 'Other'
+      APARTMENT: "Apartment",
+      HOUSE: "House",
+      LAND: "Land",
+      COMMERCIAL: "Commercial",
+      OTHER: "Other",
     };
-    return types[propertyType] || 'Property';
+    return types[propertyType] || "Property";
   };
 
   const getStatusBadgeClass = (status) => {
@@ -203,21 +214,27 @@ const Listings = () => {
               onClick={() => setFilter("ACTIVE")}
             >
               <span className="filter-label">Active</span>
-              <span className="filter-count">{assets.filter((asset) => asset.status === "ACTIVE").length}</span>
+              <span className="filter-count">
+                {assets.filter((asset) => asset.status === "ACTIVE").length}
+              </span>
             </button>
             <button
               className={`status-filter-btn ${filter === "PENDING" ? "active" : ""}`}
               onClick={() => setFilter("PENDING")}
             >
               <span className="filter-label">Pending</span>
-              <span className="filter-count">{assets.filter((asset) => asset.status === "PENDING").length}</span>
+              <span className="filter-count">
+                {assets.filter((asset) => asset.status === "PENDING").length}
+              </span>
             </button>
             <button
               className={`status-filter-btn ${filter === "SOLD_OUT" ? "active" : ""}`}
               onClick={() => setFilter("SOLD_OUT")}
             >
               <span className="filter-label">Sold Out</span>
-              <span className="filter-count">{assets.filter((asset) => asset.status === "SOLD_OUT").length}</span>
+              <span className="filter-count">
+                {assets.filter((asset) => asset.status === "SOLD_OUT").length}
+              </span>
             </button>
           </div>
         </div>
@@ -225,7 +242,7 @@ const Listings = () => {
         {/* Property Type Filter */}
         <div className="filter-section">
           <h3>Property Type</h3>
-          <select 
+          <select
             className="sidebar-select"
             value={propertyType}
             onChange={(e) => setPropertyType(e.target.value)}
@@ -248,14 +265,14 @@ const Listings = () => {
               placeholder="Min Price"
               className="sidebar-input"
               value={priceRange.min}
-              onChange={(e) => setPriceRange({...priceRange, min: e.target.value})}
+              onChange={(e) => setPriceRange({ ...priceRange, min: e.target.value })}
             />
             <input
               type="number"
               placeholder="Max Price"
               className="sidebar-input"
               value={priceRange.max}
-              onChange={(e) => setPriceRange({...priceRange, max: e.target.value})}
+              onChange={(e) => setPriceRange({ ...priceRange, max: e.target.value })}
             />
           </div>
         </div>
@@ -266,7 +283,7 @@ const Listings = () => {
           <div className="property-filters">
             <div className="property-filter-group">
               <label>Bedrooms</label>
-              <select 
+              <select
                 className="sidebar-select-small"
                 value={bedrooms}
                 onChange={(e) => setBedrooms(e.target.value)}
@@ -278,10 +295,10 @@ const Listings = () => {
                 <option value="4">4+</option>
               </select>
             </div>
-            
+
             <div className="property-filter-group">
               <label>Bathrooms</label>
-              <select 
+              <select
                 className="sidebar-select-small"
                 value={bathrooms}
                 onChange={(e) => setBathrooms(e.target.value)}
@@ -305,14 +322,14 @@ const Listings = () => {
               placeholder="Min Sq Ft"
               className="sidebar-input"
               value={sqftRange.min}
-              onChange={(e) => setSqftRange({...sqftRange, min: e.target.value})}
+              onChange={(e) => setSqftRange({ ...sqftRange, min: e.target.value })}
             />
             <input
               type="number"
               placeholder="Max Sq Ft"
               className="sidebar-input"
               value={sqftRange.max}
-              onChange={(e) => setSqftRange({...sqftRange, max: e.target.value})}
+              onChange={(e) => setSqftRange({ ...sqftRange, max: e.target.value })}
             />
           </div>
         </div>
@@ -326,117 +343,130 @@ const Listings = () => {
       <div className="listings-main">
         <div className="listings-header">
           <h1 className="listings-title">Asset Listings</h1>
-          <p className="listings-subtitle">Browse and invest in fractional ownership opportunities</p>
+          <p className="listings-subtitle">
+            Browse and invest in fractional ownership opportunities
+          </p>
         </div>
 
         {/* Assets Grid */}
-      {filteredAssets.length === 0 ? (
-        <div className="empty-state">
-          <div className="empty-icon">📝</div>
-          <h3>No listings found</h3>
-          <p>
-            {filter === "ALL"
-              ? "No assets have been created yet."
-              : `No assets with status "${filter}" found.`}
-          </p>
-        </div>
-      ) : (
-        <div className="assets-grid">
-          {filteredAssets.map((asset) => (
-            <div key={asset.id} className="asset-card">
-              {/* Asset Image Placeholder */}
-              <div className="asset-image">
-                {asset.property_image ? (
-                  <img src={asset.property_image} alt={asset.title} />
-                ) : (
-                  <img 
-                    src={getPropertyPlaceholderImage(asset.property_type)} 
-                    alt={`${asset.property_type} placeholder`}
-                    style={{ width: '100%', height: '100%', objectFit: 'cover' }}
-                  />
-                )}
-                <div className={`status-badge ${getStatusBadgeClass(asset.status)}`}>
-                  {asset.status.replace("_", " ")}
-                </div>
-              </div>
-
-              {/* Asset Details */}
-              <div className="asset-content">
-                <h3 className="asset-title">{asset.title}</h3>
-                <p className="asset-address">{asset.address}</p>
-                
-                {/* Property Type and Details */}
-                <div className="property-info">
-                  <span className="property-type">{getPropertyTypeDisplay(asset.property_type)}</span>
-                  {(asset.property_type === 'APARTMENT' || asset.property_type === 'HOUSE') && asset.bedrooms && asset.bathrooms && (
-                    <div className="property-details">
-                      <span>{asset.bedrooms} bed</span>
-                      <span>•</span>
-                      <span>{asset.bathrooms} bath</span>
-                      {asset.sqft && (
-                        <>
-                          <span>•</span>
-                          <span>{asset.sqft.toLocaleString()} sq ft</span>
-                        </>
-                      )}
-                    </div>
+        {filteredAssets.length === 0 ? (
+          <div className="empty-state">
+            <div className="empty-icon">📝</div>
+            <h3>No listings found</h3>
+            <p>
+              {filter === "ALL"
+                ? "No assets have been created yet."
+                : `No assets with status "${filter}" found.`}
+            </p>
+          </div>
+        ) : (
+          <div className="assets-grid">
+            {filteredAssets.map((asset) => (
+              <div key={asset.id} className="asset-card">
+                {/* Asset Image Placeholder */}
+                <div className="asset-image">
+                  {asset.property_image ? (
+                    <img src={asset.property_image} alt={asset.title} />
+                  ) : (
+                    <img
+                      src={getPropertyPlaceholderImage(asset.property_type)}
+                      alt={`${asset.property_type} placeholder`}
+                      style={{ width: "100%", height: "100%", objectFit: "cover" }}
+                    />
                   )}
-                  {asset.property_type === 'LAND' && asset.sqft && (
-                    <div className="property-details">
-                      <span>{asset.sqft.toLocaleString()} sq ft</span>
-                    </div>
-                  )}
+                  <div className={`status-badge ${getStatusBadgeClass(asset.status)}`}>
+                    {asset.status.replace("_", " ")}
+                  </div>
                 </div>
 
-                <p className="asset-description">{asset.description.length > 100 ? asset.description.substring(0, 100) + '...' : asset.description}</p>
+                {/* Asset Details */}
+                <div className="asset-content">
+                  <h3 className="asset-title">{asset.title}</h3>
+                  <p className="asset-address">{asset.address}</p>
 
-                {/* Asset Stats */}
-                <div className="asset-stats">
-                  <div className="stat-item">
-                    <span className="stat-label">Total Value</span>
-                    <span className="stat-value">{formatCurrency(asset.total_price)}</span>
-                  </div>
-                  <div className="stat-item">
-                    <span className="stat-label">Price per Share</span>
-                    <span className="stat-value">{formatCurrency(asset.price_per_share)}</span>
-                  </div>
-                  <div className="stat-item">
-                    <span className="stat-label">Available Shares</span>
-                    <span className="stat-value">
-                      {asset.shares_available}/{asset.total_shares}
+                  {/* Property Type and Details */}
+                  <div className="property-info">
+                    <span className="property-type">
+                      {getPropertyTypeDisplay(asset.property_type)}
                     </span>
+                    {(asset.property_type === "APARTMENT" || asset.property_type === "HOUSE") &&
+                      asset.bedrooms &&
+                      asset.bathrooms && (
+                        <div className="property-details">
+                          <span>{asset.bedrooms} bed</span>
+                          <span>•</span>
+                          <span>{asset.bathrooms} bath</span>
+                          {asset.sqft && (
+                            <>
+                              <span>•</span>
+                              <span>{asset.sqft.toLocaleString()} sq ft</span>
+                            </>
+                          )}
+                        </div>
+                      )}
+                    {asset.property_type === "LAND" && asset.sqft && (
+                      <div className="property-details">
+                        <span>{asset.sqft.toLocaleString()} sq ft</span>
+                      </div>
+                    )}
                   </div>
-                  <div className="stat-item">
-                    <span className="stat-label">Progress</span>
-                    <span className="stat-value">{asset.completion_percentage.toFixed(1)}%</span>
+
+                  <p className="asset-description">
+                    {asset.description.length > 100
+                      ? asset.description.substring(0, 100) + "..."
+                      : asset.description}
+                  </p>
+
+                  {/* Asset Stats */}
+                  <div className="asset-stats">
+                    <div className="stat-item">
+                      <span className="stat-label">Total Value</span>
+                      <span className="stat-value">{formatCurrency(asset.total_price)}</span>
+                    </div>
+                    <div className="stat-item">
+                      <span className="stat-label">Price per Share</span>
+                      <span className="stat-value">{formatCurrency(asset.price_per_share)}</span>
+                    </div>
+                    <div className="stat-item">
+                      <span className="stat-label">Available Shares</span>
+                      <span className="stat-value">
+                        {asset.shares_available}/{asset.total_shares}
+                      </span>
+                    </div>
+                    <div className="stat-item">
+                      <span className="stat-label">Progress</span>
+                      <span className="stat-value">{asset.completion_percentage.toFixed(1)}%</span>
+                    </div>
                   </div>
-                </div>
 
-                {/* Progress Bar */}
-                <div className="progress-bar">
-                  <div
-                    className="progress-fill"
-                    style={{ width: `${asset.completion_percentage}%` }}
-                  ></div>
-                </div>
+                  {/* Progress Bar */}
+                  <div className="progress-bar">
+                    <div
+                      className="progress-fill"
+                      style={{ width: `${asset.completion_percentage}%` }}
+                    ></div>
+                  </div>
 
-                {/* Asset Actions */}
-                <div className="asset-actions">
-                  <button className="view-button" onClick={() => navigate(`/asset-details/${asset.id}`)}>
-                    View Details
-                  </button>
-                </div>
+                  {/* Asset Actions */}
+                  <div className="asset-actions">
+                    <button
+                      className="view-button"
+                      onClick={() => navigate(`/asset-details/${asset.id}`)}
+                    >
+                      View Details
+                    </button>
+                  </div>
 
-                {/* Creator Info */}
-                <div className="creator-info">
-                  <span className="creator-label">Listed by:</span>
-                  <span className="creator-name">{asset.created_by_username}</span>
+                  {/* Creator Info */}
+                  <div className="creator-info">
+                    <span className="creator-label">Listed by:</span>
+                    <span className="creator-name">{asset.created_by_username}</span>
+                  </div>
                 </div>
               </div>
-            </div>
-          ))}
-        </div>
-      )}
+            ))}
+          </div>
+        )}
       </div>
     </div>
   );

@@ -27,12 +27,12 @@ const AdminRoute = ({ isLoggedIn, children }) => {
   if (!isLoggedIn) {
     return <Navigate to="/landingpage" replace />;
   }
-  
+
   const token = Cookies.get("jwt_token");
   if (token) {
     try {
       const decoded = jwtDecode(token);
-      const isAdmin = decoded.username === 'admin' || decoded.role === 1;
+      const isAdmin = decoded.username === "admin" || decoded.role === 1;
       return isAdmin ? children : <Navigate to="/profile" replace />;
     } catch (error) {
       return <Navigate to="/landingpage" replace />;
@@ -139,7 +139,7 @@ function App() {
                 </ProtectedRoute>
               }
             />
-            
+
             {/* Admin route */}
             <Route
               path="/admin"
