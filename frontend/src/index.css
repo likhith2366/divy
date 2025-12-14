@@ -23,9 +23,13 @@ body {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   min-height: 100vh;
-  background-color: #ffffff;
   margin: 0;
   padding: 0;
+  background: url("./Components/Assets/backdrop.jpg") no-repeat;
+  background-size: cover;
+  background-position: top;
+  display: flex;
+  justify-content: right;
 }
 
 code {

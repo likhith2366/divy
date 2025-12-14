@@ -6,7 +6,6 @@ import { useNavigate } from "react-router-dom";
 import PropTypes from "prop-types";
 import { isJwtExpired } from "../../utils";
 import Cookies from "js-cookie";
-import axios from "axios";
 import { jwtDecode } from "jwt-decode";
 
 // Nav logic
