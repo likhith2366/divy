@@ -24,6 +24,7 @@ class AssetSerializer(serializers.ModelSerializer):
             "bedrooms",
             "bathrooms",
             "sqft",
+            "property_type",
             "total_price",
             "price_per_share",
             "total_shares",
