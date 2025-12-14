@@ -14,7 +14,7 @@ import Cookies from "js-cookie";
 const LoginForm = ({ onLogin }) => {
   const navigate = useNavigate();
 
-  const [setResponseMessage] = useState("");
+  const [responseMessage, setResponseMessage] = useState("");
 
   // Login useState
   const [form, setForm] = useState({
@@ -49,7 +49,7 @@ const LoginForm = ({ onLogin }) => {
     } catch (error) {
       setResponseMessage("Error submitting data.");
       console.log("Error:", error);
-      alert("No user fund");
+      alert("No user found");
     }
 
     // navigate("/landingpage"); // redirect to dashboard (temp landingPage) after login
