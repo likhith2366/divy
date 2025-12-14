@@ -31,8 +31,8 @@
 .nav-link {
   text-decoration: none;
   color: #333;
-  font-size: 15px;
-  font-weight: 500;
+  font-size: 15px !important;
+  font-weight: 500 !important;
   transition: all 0.3s ease;
   position: relative;
   margin: 15px;
@@ -75,7 +75,7 @@
 }
 
 .admin-link::after {
-  display: none; /* Remove the underline effect for admin link */
+  display: none;
 }
 
 /* Dropdown container */
@@ -131,6 +131,9 @@
 .dropdown-item:hover {
   background: #f2f2f2;
 }
+.disable {
+  color: gray;
+}
 
 /* Logout button matches link style */
 .nav-logout-btn {
@@ -181,7 +184,7 @@
   }
 
   .nav-link {
-    font-size: 14px;
+    font-size: 14px !important;
   }
 
   .nav-btn-login,

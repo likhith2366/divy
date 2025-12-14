@@ -75,7 +75,7 @@ const Nav = ({ isLoggedIn, setIsLoggedIn }) => {
                 <Link to="/profile?tab=overview" className="dropdown-item">
                   My Profile
                 </Link>
-                <Link to="/profile?tab=groups" className="dropdown-item">
+                <Link to="#" onClick={(e) => e.preventDefault()} className="dropdown-item disable">
                   My Groups
                 </Link>
                 <Link to="/transactions" className="dropdown-item">
@@ -102,7 +102,7 @@ const Nav = ({ isLoggedIn, setIsLoggedIn }) => {
 
           {/* Group List - only when logged in */}
           {isLoggedIn && (
-            <Link to="/grouplist" className="nav-link">
+            <Link to="#" onClick={(e) => e.preventDefault()} className="nav-link disable">
               Groups
             </Link>
           )}

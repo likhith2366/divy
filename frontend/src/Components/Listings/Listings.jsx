@@ -381,7 +381,7 @@ const Listings = () => {
 
                 {/* Asset Details */}
                 <div className="asset-content">
-                  <h3 className="asset-title">{asset.title}</h3>
+                  <h3 className="listing-title">{asset.title}</h3>
                   <p className="asset-address">{asset.address}</p>
 
                   {/* Property Type and Details */}
@@ -421,21 +421,27 @@ const Listings = () => {
                   <div className="asset-stats">
                     <div className="stat-item">
                       <span className="stat-label">Total Value</span>
-                      <span className="stat-value">{formatCurrency(asset.total_price)}</span>
+                      <span className="listing-stat-value">
+                        {formatCurrency(asset.total_price)}
+                      </span>
                     </div>
                     <div className="stat-item">
                       <span className="stat-label">Price per Share</span>
-                      <span className="stat-value">{formatCurrency(asset.price_per_share)}</span>
+                      <span className="listing-stat-value">
+                        {formatCurrency(asset.price_per_share)}
+                      </span>
                     </div>
                     <div className="stat-item">
                       <span className="stat-label">Available Shares</span>
-                      <span className="stat-value">
+                      <span className="listing-stat-value">
                         {asset.shares_available}/{asset.total_shares}
                       </span>
                     </div>
                     <div className="stat-item">
                       <span className="stat-label">Progress</span>
-                      <span className="stat-value">{asset.completion_percentage.toFixed(1)}%</span>
+                      <span className="listing-stat-value">
+                        {asset.completion_percentage.toFixed(1)}%
+                      </span>
                     </div>
                   </div>
 

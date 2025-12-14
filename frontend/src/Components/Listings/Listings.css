@@ -304,10 +304,10 @@
   padding: 20px;
 }
 
-.asset-title {
-  font-size: 20px;
+.listing-title {
+  font-size: 1.7rem;
   font-weight: 700;
-  color: #1a1a1a;
+  color: #374151;
   margin: 0 0 8px 0;
   line-height: 1.3;
 }
@@ -386,10 +386,10 @@
   font-weight: 500;
 }
 
-.stat-value {
-  font-size: 14px;
+.listing-stat-value {
+  font-size: 1.3rem;
   font-weight: 700;
-  color: #1a1a1a;
+  color: #374151;
 }
 
 /* Progress Bar */
