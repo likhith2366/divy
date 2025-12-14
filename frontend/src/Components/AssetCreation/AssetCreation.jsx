@@ -22,6 +22,10 @@ const AssetCreation = () => {
     address: "",
     price: "",
     sharesAvailable: "",
+    bedrooms: "",
+    bathrooms: "",
+    sqft: "",
+    propertyType: "APARTMENT",
     propertyImage: null,
     titleDocument: null,
   });
@@ -79,12 +83,16 @@ const AssetCreation = () => {
         description: form.description,
         address: form.address,
         asset_type: "REAL_ESTATE", // Default to real estate
+        property_type: form.propertyType,
         total_price: parseFloat(form.price),
         total_shares: parseInt(form.sharesAvailable),
+        bedrooms: parseInt(form.bedrooms) || 0,
+        bathrooms: parseInt(form.bathrooms) || 0,
+        sqft: parseInt(form.sqft) || 0,
       };
 
       const response = await axios.post(
-        "http://localhost:8000/marketplace/assets/create",
+        "http://127.0.0.1:8000/marketplace/assets/create",
         assetData,
         {
           headers: {
@@ -105,6 +113,10 @@ const AssetCreation = () => {
           description: "",
           address: "",
           price: "",
+          bedrooms: "",
+          bathrooms: "",
+          sqft: "",
+          propertyType: "APARTMENT",
           sharesAvailable: "",
           propertyImage: null,
           titleDocument: null,
@@ -184,6 +196,27 @@ const AssetCreation = () => {
                 />
               </div>
 
+              {/* Property Type */}
+              <div className="input-create">
+                <label htmlFor="propertyType" className="form-label">
+                  Property Type <span className="required">*</span>
+                </label>
+                <select
+                  name="propertyType"
+                  id="propertyType"
+                  value={form.propertyType}
+                  onChange={handleChange}
+                  className="create-field"
+                  required
+                >
+                  <option value="APARTMENT">Apartment</option>
+                  <option value="HOUSE">House</option>
+                  <option value="LAND">Land</option>
+                  <option value="COMMERCIAL">Commercial</option>
+                  <option value="OTHER">Other</option>
+                </select>
+              </div>
+
               {/* Price */}
               <div className="input-create">
                 <label htmlFor="price" className="form-label">
@@ -202,6 +235,23 @@ const AssetCreation = () => {
                     required
                   />
                 </div>
+              </div>
+
+              {/* Shares Available */}
+              <div className="input-create">
+                <label htmlFor="sharesAvailable" className="form-label">
+                  Shares Available <span className="required">*</span>
+                </label>
+                <input
+                  name="sharesAvailable"
+                  type="number"
+                  id="sharesAvailable"
+                  placeholder="100"
+                  value={form.sharesAvailable}
+                  onChange={handleChange}
+                  className="create-field"
+                  required
+                />
               </div>
             </div>
 
@@ -224,17 +274,56 @@ const AssetCreation = () => {
                 />
               </div>
 
-              {/* Shares Available */}
+              {/* Bedrooms - Only for Apartments and Houses */}
+              {(form.propertyType === "APARTMENT" || form.propertyType === "HOUSE") && (
+                <div className="input-create">
+                  <label htmlFor="bedrooms" className="form-label">
+                    Bedrooms <span className="required">*</span>
+                  </label>
+                  <input
+                    name="bedrooms"
+                    type="number"
+                    id="bedrooms"
+                    placeholder="2"
+                    value={form.bedrooms}
+                    onChange={handleChange}
+                    className="create-field"
+                    required
+                  />
+                </div>
+              )}
+
+              {/* Bathrooms - Only for Apartments and Houses */}
+              {(form.propertyType === "APARTMENT" || form.propertyType === "HOUSE") && (
+                <div className="input-create">
+                  <label htmlFor="bathrooms" className="form-label">
+                    Bathrooms <span className="required">*</span>
+                  </label>
+                  <input
+                    name="bathrooms"
+                    type="number"
+                    id="bathrooms"
+                    placeholder="2"
+                    value={form.bathrooms}
+                    onChange={handleChange}
+                    className="create-field"
+                    required
+                  />
+                </div>
+              )}
+
+              {/* Square footage */}
               <div className="input-create">
-                <label htmlFor="sharesAvailable" className="form-label">
-                  Shares Available <span className="required">*</span>
+                <label htmlFor="sqft" className="form-label">
+                  {form.propertyType === "LAND" ? "Land Area (sq ft)" : "Square Feet"}{" "}
+                  <span className="required">*</span>
                 </label>
                 <input
-                  name="sharesAvailable"
+                  name="sqft"
                   type="number"
-                  id="sharesAvailable"
-                  placeholder="100"
-                  value={form.sharesAvailable}
+                  id="sqft"
+                  placeholder={form.propertyType === "LAND" ? "5000" : "1000"}
+                  value={form.sqft}
                   onChange={handleChange}
                   className="create-field"
                   required

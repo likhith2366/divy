@@ -1,0 +1,29 @@
+<!-- House placeholder SVG -->
+<svg width="400" height="200" viewBox="0 0 400 200" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="houseGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#22c55e;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#16a34a;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+  <rect width="400" height="200" fill="#f8f9fa"/>
+  
+  <!-- House base -->
+  <rect x="80" y="90" width="240" height="80" fill="url(#houseGradient)" opacity="0.1" stroke="#22c55e" stroke-width="2"/>
+  
+  <!-- Roof -->
+  <polygon points="60,90 200,40 340,90" fill="#22c55e" opacity="0.3"/>
+  
+  <!-- Door -->
+  <rect x="180" y="130" width="40" height="40" fill="#22c55e" opacity="0.8"/>
+  
+  <!-- Windows -->
+  <rect x="110" y="110" width="30" height="25" fill="#22c55e" opacity="0.6"/>
+  <rect x="260" y="110" width="30" height="25" fill="#22c55e" opacity="0.6"/>
+  
+  <!-- Chimney -->
+  <rect x="280" y="50" width="20" height="40" fill="#22c55e" opacity="0.6"/>
+  
+  <!-- House icon -->
+  <text x="200" y="105" font-family="Arial, sans-serif" font-size="24" fill="#22c55e" text-anchor="middle">🏠</text>
+</svg>

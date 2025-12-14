@@ -1,0 +1,35 @@
+<!-- Apartment placeholder SVG -->
+<svg width="400" height="200" viewBox="0 0 400 200" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="apartmentGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#667eea;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#764ba2;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+  <rect width="400" height="200" fill="#f8f9fa"/>
+  
+  <!-- Building outline -->
+  <rect x="50" y="30" width="300" height="140" fill="url(#apartmentGradient)" opacity="0.1" stroke="#667eea" stroke-width="2"/>
+  
+  <!-- Windows -->
+  <rect x="70" y="50" width="20" height="20" fill="#667eea" opacity="0.6"/>
+  <rect x="100" y="50" width="20" height="20" fill="#667eea" opacity="0.6"/>
+  <rect x="130" y="50" width="20" height="20" fill="#667eea" opacity="0.6"/>
+  <rect x="160" y="50" width="20" height="20" fill="#667eea" opacity="0.6"/>
+  
+  <rect x="70" y="80" width="20" height="20" fill="#667eea" opacity="0.6"/>
+  <rect x="100" y="80" width="20" height="20" fill="#667eea" opacity="0.6"/>
+  <rect x="130" y="80" width="20" height="20" fill="#667eea" opacity="0.6"/>
+  <rect x="160" y="80" width="20" height="20" fill="#667eea" opacity="0.6"/>
+  
+  <rect x="70" y="110" width="20" height="20" fill="#667eea" opacity="0.6"/>
+  <rect x="100" y="110" width="20" height="20" fill="#667eea" opacity="0.6"/>
+  <rect x="130" y="110" width="20" height="20" fill="#667eea" opacity="0.6"/>
+  <rect x="160" y="110" width="20" height="20" fill="#667eea" opacity="0.6"/>
+  
+  <!-- Door -->
+  <rect x="250" y="140" width="25" height="30" fill="#667eea" opacity="0.8"/>
+  
+  <!-- Apartment icon -->
+  <text x="200" y="105" font-family="Arial, sans-serif" font-size="24" fill="#667eea" text-anchor="middle">🏢</text>
+</svg>

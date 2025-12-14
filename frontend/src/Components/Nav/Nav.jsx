@@ -1,4 +1,4 @@
-import React, { useEffect } from "react";
+import React, { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import logo from "../Assets/divy-logo-t.png";
 import "./Nav.css";
@@ -6,11 +6,13 @@ import { useNavigate } from "react-router-dom";
 import PropTypes from "prop-types";
 import { isJwtExpired } from "../../utils";
 import Cookies from "js-cookie";
-import axios from "axios";
+import { jwtDecode } from "jwt-decode";
 
 // Nav logic
 const Nav = ({ isLoggedIn, setIsLoggedIn }) => {
   const navigate = useNavigate();
+  const [isAdmin, setIsAdmin] = useState(false);
+  const [userInfo, setUserInfo] = useState(null);
 
   // PropTypes
   Nav.propTypes = {
@@ -26,12 +28,27 @@ const Nav = ({ isLoggedIn, setIsLoggedIn }) => {
     (async () => {
       if (isJwtExpired(jwt_token)) {
         setIsLoggedIn(false);
+        setIsAdmin(false);
+        setUserInfo(null);
         return;
       } else {
         setIsLoggedIn(true);
+
+        // Decode JWT to check if user is admin
+        if (jwt_token) {
+          try {
+            const decoded = jwtDecode(jwt_token);
+            setUserInfo(decoded);
+            // Check if user is admin (assuming role is in JWT payload)
+            setIsAdmin(decoded.username === "admin" || decoded.role === 1);
+          } catch (error) {
+            console.error("Error decoding JWT:", error);
+            setIsAdmin(false);
+          }
+        }
       }
     })();
-  }, [isLoggedIn]);
+  }, [isLoggedIn, setIsLoggedIn]);
 
   const handleLogout = () => {
     setIsLoggedIn(false);
@@ -58,11 +75,11 @@ const Nav = ({ isLoggedIn, setIsLoggedIn }) => {
                 <Link to="/profile?tab=overview" className="dropdown-item">
                   My Profile
                 </Link>
-                <Link to="/profile?tab=groups" className="dropdown-item">
+                <Link to="#" onClick={(e) => e.preventDefault()} className="dropdown-item disable">
                   My Groups
                 </Link>
-                <Link to="/profile?tab=transactions" className="dropdown-item">
-                  Transactions
+                <Link to="/transactions" className="dropdown-item">
+                  Transaction History
                 </Link>
                 <Link to="/profile?tab=wallet" className="dropdown-item">
                   Wallet
@@ -85,22 +102,22 @@ const Nav = ({ isLoggedIn, setIsLoggedIn }) => {
 
           {/* Group List - only when logged in */}
           {isLoggedIn && (
-            <Link to="/grouplist" className="nav-link">
+            <Link to="#" onClick={(e) => e.preventDefault()} className="nav-link disable">
               Groups
             </Link>
           )}
 
           {/* Create Listing - only when logged in */}
           {isLoggedIn && (
-            <Link to="/assetform" className="nav-link">
-              Create Listing (Elle)
+            <Link to="/assetcreation" className="nav-link">
+              Create Listing
             </Link>
           )}
 
-          {/* Create Listing - only when logged in */}
-          {isLoggedIn && (
-            <Link to="/assetcreation" className="nav-link">
-              Create Listing (Srikar)
+          {/* Admin Dashboard - only for admins */}
+          {isLoggedIn && isAdmin && (
+            <Link to="/admin" className="nav-link admin-link">
+              Admin Dashboard
             </Link>
           )}
 

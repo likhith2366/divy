@@ -41,7 +41,7 @@ const Register = () => {
     // POST Request
 
     try {
-      const response = await axios.post("http://localhost:8000/users/create", form);
+      const response = await axios.post("http://127.0.0.1:8000/users/create", form);
       setResponseMessage("Data submitted successfully!");
       // console.log(response.data); // Log the response from Django
 
