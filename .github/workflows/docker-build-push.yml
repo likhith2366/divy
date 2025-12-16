@@ -4,6 +4,7 @@ on:
   push:
     branches:
       - docker_files
+      - main
   workflow_dispatch:
 
 env:
