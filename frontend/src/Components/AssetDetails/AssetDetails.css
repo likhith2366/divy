@@ -93,7 +93,7 @@
 }
 
 .property-image {
-  max-width: 100%;
+  width: 80%;
   height: 400px;
   object-fit: cover;
   border-radius: 15px;
@@ -102,7 +102,6 @@
 
 .property-image.placeholder {
   background: #f8f9fa;
-  border: 2px dashed #dee2e6;
 }
 
 .asset-info-grid {
