@@ -8,14 +8,14 @@ export const HeroSection = () => {
     <div className="hero-bg" style={{ backgroundImage: `url(${heroImg})` }}>
       <div className="hero-overlay">
         <h1 className="hero-title-new">
-          Find Your <br />
-          New Home <br />
-          With Us
+          Own Premium Assets <br />
+          Without the Premium Price <br />
         </h1>
 
         <p className="hero-subtext">
-          Chosen For Our Service. <br />
-          Famous For Our Results.
+          Own a piece of premium assets with ease. DIVY lets you invest in high-value items through
+          fractional ownership. <br />
+          Join others, pool funds, and trade your shares securely anytime.
         </p>
 
         <Link to="../register" className="hero-btn-primary">
