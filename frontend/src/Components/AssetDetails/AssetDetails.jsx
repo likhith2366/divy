@@ -14,7 +14,7 @@ const AssetDetails = () => {
   const [userBalance, setUserBalance] = useState(0);
   const [purchasing, setPurchasing] = useState(false);
 
-  const API_BASE_URL = "http://127.0.0.1:8000";
+  const API_BASE_URL = "http://3.146.69.136:8000";
   const token = Cookies.get("jwt_token");
 
   const axiosConfig = {
