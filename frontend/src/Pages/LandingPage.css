@@ -260,7 +260,7 @@
 /* Testimonials Section */
 .testimonials-wrapper {
   background: #f8f9fa;
-  margin-bottom: 5%;
+  padding-bottom: 5%;
 }
 
 .testimonials-grid {
@@ -415,13 +415,13 @@
 /* CTA Section */
 .cta-wrapper {
   background: linear-gradient(135deg, rgb(117, 152, 180) 0%, rgb(43, 120, 162) 100%);
-  padding: 0 60px !important;
   min-height: 40vh;
   max-height: 40vh;
   display: flex;
   align-items: center;
   justify-content: center;
   overflow: hidden;
+  padding: 10%;
 }
 
 .cta-container {

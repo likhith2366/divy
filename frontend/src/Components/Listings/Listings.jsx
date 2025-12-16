@@ -21,10 +21,10 @@ const Listings = () => {
   // Helper function to get property-specific placeholder image
   const getPropertyPlaceholderImage = (propertyType) => {
     const placeholders = {
-      APARTMENT: "/images/apartment-placeholder.svg",
-      HOUSE: "/images/house-placeholder.svg",
-      LAND: "/images/land-placeholder.svg",
-      COMMERCIAL: "/images/commercial-placeholder.svg",
+      APARTMENT: "/images/apartment-placeholder.jpg",
+      HOUSE: "/images/house-placeholder.jpg",
+      LAND: "/images/land-placeholder.jpg",
+      COMMERCIAL: "/images/commercial-placeholder.jpg",
       OTHER: "/images/other-placeholder.svg",
     };
     return placeholders[propertyType] || placeholders["OTHER"];
