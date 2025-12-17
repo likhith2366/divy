@@ -11,6 +11,8 @@ https://docs.djangoproject.com/en/5.2/ref/settings/
 """
 
 from pathlib import Path
+from corsheaders.defaults import default_headers
+from corsheaders.defaults import default_methods
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
@@ -35,6 +37,7 @@ ALLOWED_HOSTS = ["*"]  # For Docker - restrict in production
 # Application definition
 
 INSTALLED_APPS = [
+    "corsheaders",
     "users.apps.UsersConfig",
     "userauth.apps.AuthConfig",
     "marketplace.apps.MarketplaceConfig",
@@ -45,7 +48,6 @@ INSTALLED_APPS = [
     "django.contrib.messages",
     "django.contrib.staticfiles",
     "rest_framework",
-    "corsheaders",
 ]
 
 MIDDLEWARE = [
@@ -63,9 +65,15 @@ CORS_ALLOWED_ORIGINS = [
     "http://3.146.69.136:3000",  # React app's URL
     "http://3.146.69.136:3001",  # React app's alternate URL
     "http://frontend:3000",  # Docker service name
+    "http://localhost:3000",  # This is the client's address.
 ]
 
 CORS_ALLOW_CREDENTIALS = True
+
+CORS_ALLOW_HEADERS = list(default_headers)
+CORS_ALLOW_METHODS = list(default_methods)
+
+CORS_ALLOW_ALL_METHODS = True
 
 ROOT_URLCONF = "marketproj.urls"
 
