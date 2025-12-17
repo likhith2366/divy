@@ -1,8 +1,9 @@
 django
 djangorestframework
-django-cors-headers
+django-cors-headers>=4.0
 markdown      
 django-filter 
 pyjwt
 flake8
 black
+gunicorn
