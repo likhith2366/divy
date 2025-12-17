@@ -40,8 +40,8 @@ const LoginForm = ({ onLogin }) => {
       if (response.status === 200) {
         Cookies.set("jwt_token", response.data["token"], {
           expires: 1, // days until it expires
-          secure: true, // only sent over HTTPS
-          sameSite: "strict", // prevents CSRF
+          secure: false, // set to false for HTTP development
+          sameSite: "lax", // less strict for development
         });
 
         onLogin();

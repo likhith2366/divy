@@ -51,6 +51,7 @@ INSTALLED_APPS = [
 ]
 
 MIDDLEWARE = [
+    "cors_middleware.CorsMiddleware",  # Custom CORS middleware first
     "corsheaders.middleware.CorsMiddleware",
     "django.middleware.security.SecurityMiddleware",
     "django.contrib.sessions.middleware.SessionMiddleware",
@@ -67,16 +68,56 @@ CORS_ALLOWED_ORIGINS = [
     "http://frontend:3000",  # Docker service name
     "http://3.146.69.136:3000",  # Public IP address
     "https://3.146.69.136:3000",  # Public IP address with HTTPS
-    "http://3.146.69.136:8000",  # Backend public IP
-    "https://3.146.69.136:8000",  # Backend public IP with HTTPS
 ]
 
-CORS_ALLOW_CREDENTIALS = True
+# For debugging - you can remove this in production
+CORS_ALLOW_ALL_ORIGINS = True
 
-CORS_ALLOW_HEADERS = list(default_headers)
+CORS_ALLOW_CREDENTIALS = False
+
+# Additional debugging settings
+LOGGING = {
+    'version': 1,
+    'disable_existing_loggers': False,
+    'handlers': {
+        'console': {
+            'class': 'logging.StreamHandler',
+        },
+    },
+    'loggers': {
+        'corsheaders': {
+            'handlers': ['console'],
+            'level': 'DEBUG',
+        },
+    },
+}
+
+CORS_ALLOW_HEADERS = list(default_headers) + [
+    'accept',
+    'accept-encoding',
+    'authorization',
+    'content-type',
+    'dnt',
+    'origin',
+    'user-agent',
+    'x-csrftoken',
+    'x-requested-with',
+]
+
 CORS_ALLOW_METHODS = list(default_methods)
 
 CORS_ALLOW_ALL_METHODS = True
+
+# Additional CORS debugging settings
+CORS_PREFLIGHT_MAX_AGE = 86400
+CORS_EXPOSE_HEADERS = []
+
+# Disable CSRF for API endpoints (temporary for debugging)
+CSRF_TRUSTED_ORIGINS = [
+    "http://localhost:3000",
+    "http://3.146.69.136:3000",
+    "https://3.146.69.136:3000",
+]
 
 ROOT_URLCONF = "marketproj.urls"
 
@@ -153,4 +194,9 @@ DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 REST_FRAMEWORK = {
     "DEFAULT_PAGINATION_CLASS": "rest_framework.pagination.PageNumberPagination",
     "PAGE_SIZE": 10,
+    "DEFAULT_RENDERER_CLASSES": [
+        "rest_framework.renderers.JSONRenderer",
+    ],
+    "DEFAULT_AUTHENTICATION_CLASSES": [],
+    "DEFAULT_PERMISSION_CLASSES": [],
 }

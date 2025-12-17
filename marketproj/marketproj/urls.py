@@ -18,9 +18,12 @@ Including another URLconf
 from django.contrib import admin
 from django.urls import path, include
 
+from test_cors import test_cors
+
 urlpatterns = [
     path("users/", include("users.urls")),
     path("auth/", include("userauth.urls")),
     path("marketplace/", include("marketplace.urls")),
     path("admin/", admin.site.urls),
+    path("test-cors", test_cors, name="test_cors"),  # Test endpoint
 ]
