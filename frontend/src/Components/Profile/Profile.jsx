@@ -6,7 +6,7 @@ import Cookies from "js-cookie";
 import axios from "axios";
 
 // API Configuration
-const API_BASE_URL = "http://3.146.69.136:8000";
+const API_BASE_URL = "http://localhost:8000";
 
 // Connected to real backend API
 export const Profile = () => {

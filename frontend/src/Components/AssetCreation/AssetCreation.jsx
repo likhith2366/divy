@@ -92,7 +92,7 @@ const AssetCreation = () => {
       };
 
       const response = await axios.post(
-        "http://3.146.69.136:8000/marketplace/assets/create",
+        "http://localhost:8000/marketplace/assets/create",
         assetData,
         {
           headers: {

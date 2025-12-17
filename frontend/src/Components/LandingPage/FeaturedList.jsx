@@ -3,7 +3,7 @@ import { Link, useNavigate } from "react-router-dom";
 import axios from "axios";
 import "../../Pages/LandingPage.css";
 
-const API_BASE_URL = "http://3.146.69.136:8000";
+const API_BASE_URL = "http://localhost:8000";
 
 export const FeaturedList = () => {
   const [assets, setAssets] = useState([]);

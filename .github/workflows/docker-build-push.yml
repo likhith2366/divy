@@ -37,7 +37,7 @@ jobs:
           no-cache: true
           tags: |
             ${{ env.DOCKER_USERNAME }}/${{ env.DOCKER_REPOSITORY }}:backend
-            ${{ env.DOCKER_USERNAME }}/${{ env.DOCKER_REPOSITORY }}:backend-${{ github.sha }}
+           
 
       - name: Build and push frontend image
         uses: docker/build-push-action@v5
@@ -48,7 +48,7 @@ jobs:
           no-cache: true
           tags: |
             ${{ env.DOCKER_USERNAME }}/${{ env.DOCKER_REPOSITORY }}:frontend
-            ${{ env.DOCKER_USERNAME }}/${{ env.DOCKER_REPOSITORY }}:frontend-${{ github.sha }}
+           
 
       - name: Image digest
         run: |
