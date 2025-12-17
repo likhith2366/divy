@@ -3,6 +3,7 @@ import "./Register.css";
 import { Link } from "react-router-dom";
 // import { registerUser } from "api";
 import axios from "axios";
+import { API_BASE_URL } from "../../config";
 
 // Register Component
 const Register = () => {
@@ -41,7 +42,7 @@ const Register = () => {
     // POST Request
 
     try {
-      const response = await axios.post("http://127.0.0.1:8000/users/create", form);
+      const response = await axios.post(`${API_BASE_URL}/users/create`, form);
       setResponseMessage("Data submitted successfully!");
       // console.log(response.data); // Log the response from Django
 

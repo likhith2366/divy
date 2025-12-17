@@ -3,6 +3,7 @@ import "./AssetCreation.css";
 // import Nav from '../Components/Nav/Nav';
 import axios from "axios";
 import Cookies from "js-cookie";
+import { API_BASE_URL } from "../../config";
 
 // Asset Creation
 const AssetCreation = () => {
@@ -92,7 +93,7 @@ const AssetCreation = () => {
       };
 
       const response = await axios.post(
-        "http://127.0.0.1:8000/marketplace/assets/create",
+        `${API_BASE_URL}/marketplace/assets/create`,
         assetData,
         {
           headers: {

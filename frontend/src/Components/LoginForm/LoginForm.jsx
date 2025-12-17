@@ -3,6 +3,7 @@ import "./LoginForm.css";
 import { Link, useNavigate } from "react-router-dom";
 import axios from "axios";
 import Cookies from "js-cookie";
+import { API_BASE_URL } from "../../config";
 
 // Stylesheet for icons
 <link
@@ -32,7 +33,7 @@ const LoginForm = ({ onLogin }) => {
     e.preventDefault();
 
     try {
-      const response = await axios.post("http://localhost:8000/auth/login", form);
+      const response = await axios.post(`${API_BASE_URL}/auth/login`, form);
       setResponseMessage("Data submitted successfully!");
       // console.log(response.data); // Log the response from Django
 

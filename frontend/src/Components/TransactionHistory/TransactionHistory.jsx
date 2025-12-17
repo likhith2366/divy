@@ -2,14 +2,13 @@ import React, { useState, useEffect } from "react";
 import axios from "axios";
 import Cookies from "js-cookie";
 import "./TransactionHistory.css";
+import { API_BASE_URL } from "../../config";
 
 const TransactionHistory = () => {
   const [transactions, setTransactions] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
   const [filter, setFilter] = useState("ALL"); // ALL, DEPOSIT, WITHDRAWAL, ASSET_PURCHASE, ASSET_SALE
-
-  const API_BASE_URL = "http://127.0.0.1:8000";
   const token = Cookies.get("jwt_token");
 
   const axiosConfig = {

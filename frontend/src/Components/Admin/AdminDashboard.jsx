@@ -2,6 +2,7 @@ import React, { useState, useEffect } from "react";
 import axios from "axios";
 import Cookies from "js-cookie";
 import "./AdminDashboard.css";
+import { API_BASE_URL } from "../../config";
 
 const AdminDashboard = () => {
   const [activeTab, setActiveTab] = useState("pending");
@@ -12,8 +13,6 @@ const AdminDashboard = () => {
   const [transactions, setTransactions] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
-
-  const API_BASE_URL = "http://127.0.0.1:8000";
   const token = Cookies.get("jwt_token");
 
   const axiosConfig = {

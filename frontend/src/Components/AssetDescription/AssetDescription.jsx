@@ -2,8 +2,7 @@ import React, { useState, useEffect } from "react";
 import { useParams, useLocation, useNavigate } from "react-router-dom";
 import axios from "axios";
 import "./AssetDescription.css";
-
-const API_BASE_URL = "http://127.0.0.1:8000";
+import { API_BASE_URL } from "../../config";
 
 // Temporarily hard coded for placement
 const mockAssetData = {

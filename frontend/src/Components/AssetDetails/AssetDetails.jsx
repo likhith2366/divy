@@ -3,6 +3,7 @@ import axios from "axios";
 import Cookies from "js-cookie";
 import { useParams, useNavigate } from "react-router-dom";
 import "./AssetDetails.css";
+import { API_BASE_URL } from "../../config";
 
 const AssetDetails = () => {
   const { id } = useParams();
@@ -13,8 +14,6 @@ const AssetDetails = () => {
   const [purchaseShares, setPurchaseShares] = useState(1);
   const [userBalance, setUserBalance] = useState(0);
   const [purchasing, setPurchasing] = useState(false);
-
-  const API_BASE_URL = "http://localhost:8000";
   const token = Cookies.get("jwt_token");
 
   const axiosConfig = {

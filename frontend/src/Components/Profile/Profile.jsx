@@ -4,9 +4,7 @@ import { Link, useNavigate, useLocation } from "react-router-dom";
 import { useAuthUser } from "../../utils.js";
 import Cookies from "js-cookie";
 import axios from "axios";
-
-// API Configuration
-const API_BASE_URL = "http://127.0.0.1:8000";
+import { API_BASE_URL } from "../../config";
 
 // Connected to real backend API
 export const Profile = () => {

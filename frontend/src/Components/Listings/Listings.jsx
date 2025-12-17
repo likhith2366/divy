@@ -2,8 +2,7 @@ import React, { useState, useEffect } from "react";
 import "./Listings.css";
 import axios from "axios";
 import { useNavigate } from "react-router-dom";
-
-const API_BASE_URL = "http://localhost:8000";
+import { API_BASE_URL } from "../../config";
 
 const Listings = () => {
   const [assets, setAssets] = useState([]);
