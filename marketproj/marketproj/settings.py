@@ -60,8 +60,8 @@ MIDDLEWARE = [
 ]
 
 CORS_ALLOWED_ORIGINS = [
-    "http://localhost:3000",  # React app's URL
-    "http://localhost:3001",  # React app's alternate URL
+    "http://3.146.69.136:3000",  # React app's URL
+    "http://3.146.69.136:3001",  # React app's alternate URL
     "http://frontend:3000",  # Docker service name
 ]
 
