@@ -19,4 +19,4 @@ COPY . .
 EXPOSE 8000
 
 # Start server (you can keep migrations here or move to entrypoint)
-CMD ["sh", "-c", "python manage.py migrate && python manage.py create_admin &&  gunicorn marketproj.wsgi:application --bind 0.0.0.0:8000"]
+CMD ["sh", "-c", "python manage.py migrate && python manage.py runserver 0.0.0.0:8000"]

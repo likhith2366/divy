@@ -65,7 +65,10 @@ CORS_ALLOWED_ORIGINS = [
     "http://localhost:3000",  # React app's URL
     "http://localhost:3001",  # React app's alternate URL
     "http://frontend:3000",  # Docker service name
-    "http://localhost:3000",  # This is the client's address.
+    "http://3.146.69.136:3000",  # Public IP address
+    "https://3.146.69.136:3000",  # Public IP address with HTTPS
+    "http://3.146.69.136:8000",  # Backend public IP
+    "https://3.146.69.136:8000",  # Backend public IP with HTTPS
 ]
 
 CORS_ALLOW_CREDENTIALS = True
