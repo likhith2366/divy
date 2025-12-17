@@ -5,21 +5,48 @@ import Footer from "./Components/Footer/Footer";
 import LoginForm from "./Components/LoginForm/LoginForm";
 import Register from "./Components/Register/Register";
 import Profile from "./Components/Profile/Profile";
-import AssetForm from "./Components/AssetForm/AssetForm";
 import AssetCreation from "./Components/AssetCreation/AssetCreation";
 import Listings from "./Components/Listings/Listings";
 import AssetDescription from "./Components/AssetDescription/AssetDescription";
+import AssetDetails from "./Components/AssetDetails/AssetDetails";
+import TransactionHistory from "./Components/TransactionHistory/TransactionHistory";
 import GroupList from "./Components/GroupList/GroupList";
+import AdminDashboard from "./Components/Admin/AdminDashboard";
 import LandingPage from "./Pages/LandingPage";
 import React, { useState, useEffect } from "react";
 import Cookies from "js-cookie";
+import { jwtDecode } from "jwt-decode";
 import "./App.css";
 
 // redirects unauthenticated users to "/landing"
 const ProtectedRoute = ({ isLoggedIn, children }) =>
   isLoggedIn ? children : <Navigate to="/landingpage" replace />;
 
+// Admin-only route protection
+const AdminRoute = ({ isLoggedIn, children }) => {
+  if (!isLoggedIn) {
+    return <Navigate to="/landingpage" replace />;
+  }
+
+  const token = Cookies.get("jwt_token");
+  if (token) {
+    try {
+      const decoded = jwtDecode(token);
+      const isAdmin = decoded.username === "admin" || decoded.role === 1;
+      return isAdmin ? children : <Navigate to="/profile" replace />;
+    } catch (error) {
+      return <Navigate to="/landingpage" replace />;
+    }
+  }
+  return <Navigate to="/landingpage" replace />;
+};
+
 ProtectedRoute.propTypes = {
+  isLoggedIn: PropTypes.bool.isRequired,
+  children: PropTypes.node.isRequired,
+};
+
+AdminRoute.propTypes = {
   isLoggedIn: PropTypes.bool.isRequired,
   children: PropTypes.node.isRequired,
 };
@@ -69,14 +96,6 @@ function App() {
               }
             />
             <Route
-              path="/assetform"
-              element={
-                <ProtectedRoute isLoggedIn={isLoggedIn}>
-                  <AssetForm />
-                </ProtectedRoute>
-              }
-            />
-            <Route
               path="/assetcreation"
               element={
                 <ProtectedRoute isLoggedIn={isLoggedIn}>
@@ -87,10 +106,28 @@ function App() {
             <Route path="/listings" element={<Listings />} />
             <Route
               // Connect trhough Asset's ID
-              path="/assetdescription/:id"
+              path="/asset/:id"
               element={
                 <ProtectedRoute isLoggedIn={isLoggedIn}>
                   <AssetDescription />
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              // Asset details page with purchase functionality
+              path="/asset-details/:id"
+              element={
+                <ProtectedRoute isLoggedIn={isLoggedIn}>
+                  <AssetDetails />
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              // Transaction history page
+              path="/transactions"
+              element={
+                <ProtectedRoute isLoggedIn={isLoggedIn}>
+                  <TransactionHistory />
                 </ProtectedRoute>
               }
             />
@@ -100,6 +137,16 @@ function App() {
                 <ProtectedRoute isLoggedIn={isLoggedIn}>
                   <GroupList />
                 </ProtectedRoute>
+              }
+            />
+
+            {/* Admin route */}
+            <Route
+              path="/admin"
+              element={
+                <AdminRoute isLoggedIn={isLoggedIn}>
+                  <AdminDashboard />
+                </AdminRoute>
               }
             />
 

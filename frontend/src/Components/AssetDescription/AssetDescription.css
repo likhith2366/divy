@@ -1,8 +1,7 @@
 /* Container */
 .asset-info-container {
   min-height: 100vh;
-  background: url(../Assets/backdrop2.jpg) no-repeat;
-  background-size: cover;
+  background-color: #ffffff;
   padding: 5%;
 }
 

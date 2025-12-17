@@ -1,5 +1,4 @@
 import React, { useState } from "react";
-import PropTypes from "prop-types";
 import "./LoginForm.css";
 import { Link, useNavigate } from "react-router-dom";
 import axios from "axios";
@@ -33,7 +32,7 @@ const LoginForm = ({ onLogin }) => {
     e.preventDefault();
 
     try {
-      const response = await axios.post("http://localhost:8000/auth/login", form);
+      const response = await axios.post("http://3.146.69.136:8000/auth/login", form);
       setResponseMessage("Data submitted successfully!");
       // console.log(response.data); // Log the response from Django
 
@@ -50,6 +49,7 @@ const LoginForm = ({ onLogin }) => {
     } catch (error) {
       setResponseMessage("Error submitting data.");
       console.log("Error:", error);
+      alert("No user found");
     }
 
     // navigate("/landingpage"); // redirect to dashboard (temp landingPage) after login
@@ -87,7 +87,6 @@ const LoginForm = ({ onLogin }) => {
         <div className="forgot-pwd">
           <a href="#">Forgot password?</a>
         </div>
-        {responseMessage && <p className="error">{responseMessage}</p>}
         {/* Submit  */}
         <button type="submit">Login</button>
         {/* Register Link */}
@@ -97,10 +96,6 @@ const LoginForm = ({ onLogin }) => {
       </form>
     </div>
   );
-};
-
-LoginForm.propTypes = {
-  onLogin: PropTypes.func.isRequired,
 };
 
 export default LoginForm;
