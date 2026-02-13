@@ -14,18 +14,8 @@ from .jwtutils import generate_jwt, get_user_from_jwt
 
 
 # LOGIN user
-@csrf_exempt
-@api_view(["POST", "OPTIONS"])
+@api_view(["POST"])
 def login(request):
-    # Handle preflight OPTIONS request
-    if request.method == "OPTIONS":
-        response = Response(status=status.HTTP_200_OK)
-        response["Access-Control-Allow-Origin"] = "*"
-        response["Access-Control-Allow-Methods"] = "POST, OPTIONS"
-        response["Access-Control-Allow-Headers"] = "Content-Type, Authorization, X-Requested-With"
-        response["Access-Control-Max-Age"] = "86400"
-        return response
-    
     username = request.data.get("username")
     password = request.data.get("password")
 
@@ -33,31 +23,25 @@ def login(request):
     try:
         user = User.objects.get(username=username)
     except User.DoesNotExist:
-        response = Response(
+        return Response(
             {"error": "Invalid username or password"},
             status=status.HTTP_401_UNAUTHORIZED,
         )
-        response["Access-Control-Allow-Origin"] = "*"
-        return response
 
     if check_password(password, user.password):
         # Successful login
         token = generate_jwt(user)
 
-        response = Response(
+        return Response(
             {
                 "message": "Login successful",
                 "token": token,
             },
             status=status.HTTP_200_OK,
         )
-        response["Access-Control-Allow-Origin"] = "*"
-        return response
     else:
         # Invalid password
-        response = Response(
+        return Response(
             {"error": "Invalid username or password"},
             status=status.HTTP_401_UNAUTHORIZED,
         )
-        response["Access-Control-Allow-Origin"] = "*"
-        return response
